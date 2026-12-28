@@ -37,6 +37,25 @@
       text-underline-offset: 4px;
       text-decoration-color: #0284c7;
     }
+    .match-tile {
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 48%, #cbd5e1 100%);
+      border: 2px solid #f8fafc;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+    .match-tile.selected {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 10px 18px rgba(2, 132, 199, 0.25);
+      transform: translateY(-2px);
+    }
+    .match-tile.matched {
+      background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #16a34a;
+      opacity: 0.72;
+    }
+    .match-tile.wrong {
+      background: linear-gradient(145deg, #fee2e2 0%, #fecaca 100%);
+      border-color: #dc2626;
+    }
   </style>
 </head>
 <body class="text-slate-800">
@@ -67,6 +86,25 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
+    <!-- Logo nổi bật ở giữa trang web -->
+    <div class="mb-6 flex flex-col items-center justify-center text-center">
+      <div class="inline-flex items-center gap-3.5 px-6 py-3 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-700 via-violet-600 to-indigo-700 text-amber-300 flex items-center justify-center shadow ring-4 ring-purple-100">
+          <svg viewBox="0 0 120 120" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE">
+            <circle cx="60" cy="60" r="52" stroke="#fde047" stroke-width="5" stroke-dasharray="10 6" />
+            <circle cx="60" cy="60" r="41" fill="#4c1d95" stroke="#ffffff" stroke-width="3" />
+            <text x="60" y="71" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Inter, sans-serif">IPE</text>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</div>
+          <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-800 via-violet-700 to-indigo-700 bg-clip-text text-transparent">
+            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- MÀN HÌNH CHỌN ĐỀ -->
     <section id="homeScreen" class="space-y-6">
       <!-- Thông tin học sinh & Kỷ lục -->
@@ -176,6 +214,11 @@
             class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-left transition">
             <div class="font-extrabold text-indigo-900">🏰 Bài 4: Pháo đài điền từ</div>
             <div class="text-xs text-indigo-700 mt-0.5">✍️⭐ 10 câu × 10 điểm • 100đ</div>
+          </button>
+          <button type="button" onclick="startMatchRound()"
+            class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left transition sm:col-span-2 lg:col-span-4">
+            <div class="font-extrabold text-emerald-900">🖼️ Bài 5: Nối từ tiếng Anh với hình ảnh (Match word/phrase with picture)</div>
+            <div class="text-xs text-emerald-700 mt-0.5">☂️🎅🎂🏊🪁💬 Ghép 6 cặp thẻ kiểu IOE • Có âm thanh đọc từ • 100đ</div>
           </button>
         </div>
       </div>
@@ -331,6 +374,14 @@
         { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: My father is a ___.', hint: 'bác sĩ', answer: 'doctor' },
         { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: Don’t forget to bring your ___.', hint: 'ô / dù', answer: 'umbrella' },
         { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: We are ___ for the English test.', hint: 'chuẩn bị / học', answer: 'studying' }
+      ],
+      matchPairs: [
+        { id: 'umbrellas', word: 'umbrellas', art: '☂️🌂☂️', label: 'Umbrellas' },
+        { id: 'santa', word: 'Santa Claus', art: '🎅🎄🎁', label: 'Santa Claus' },
+        { id: 'cake', word: 'make a wedding cake', art: '🎂💍🍰', label: 'Wedding cake' },
+        { id: 'pool', word: 'swimming-pool', art: '🏊‍♂️🌊🏖️', label: 'Swimming pool' },
+        { id: 'kites', word: 'kites', art: '🪁☁️🌈', label: 'Kites' },
+        { id: 'dialogue', word: 'dialogue', art: '💬🗣️💭', label: 'Dialogue' }
       ]
     };
 
@@ -715,6 +766,95 @@
     }
 
     // ================== KHỞI TẠO BÀI THI ==================
+    let matchState = {
+      cards: [],
+      selectedId: null,
+      matchedPairs: new Set(),
+      wrongIds: new Set()
+    };
+
+    function startMatchRound() {
+      startBgm();
+      state.mode = 'match';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 900;
+
+      // Tạo 12 thẻ (6 từ + 6 hình/biểu tượng) và xáo trộn
+      const cards = [];
+      ROUND_DATA.matchPairs.forEach((p) => {
+        cards.push({ uid: `${p.id}-word`, pairId: p.id, kind: 'word', text: p.word });
+        cards.push({ uid: `${p.id}-pic`, pairId: p.id, kind: 'pic', art: p.art, label: p.label });
+      });
+      cards.sort(() => Math.random() - 0.5);
+
+      matchState = {
+        cards,
+        selectedId: null,
+        matchedPairs: new Set(),
+        wrongIds: new Set()
+      };
+
+      // Gán 1 câu hỏi tổng hợp để nộp bài/chấm điểm đồng bộ
+      state.questions = [{
+        id: 1,
+        type: 'match',
+        points: 100,
+        prompt: 'Match an English word/phrase with a relevant picture.',
+        answer: '6/6'
+      }];
+
+      beginQuizScreen('🖼️ Bài 5: Nối từ – Hình ảnh');
+    }
+
+    function selectMatchCard(uid) {
+      if (state.mode !== 'match') return;
+      const card = matchState.cards.find(c => c.uid === uid);
+      if (!card || matchState.matchedPairs.has(card.pairId)) return;
+
+      // Đọc từ tiếng Anh khi bấm thẻ chữ
+      if (card.kind === 'word' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(card.text);
+        utter.lang = 'en-US';
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (!matchState.selectedId) {
+        matchState.selectedId = uid;
+        renderQuestion();
+        return;
+      }
+
+      if (matchState.selectedId === uid) {
+        matchState.selectedId = null;
+        renderQuestion();
+        return;
+      }
+
+      const first = matchState.cards.find(c => c.uid === matchState.selectedId);
+      matchState.selectedId = null;
+
+      if (first && first.pairId === card.pairId && first.kind !== card.kind) {
+        matchState.matchedPairs.add(card.pairId);
+        state.answers[0] = `${matchState.matchedPairs.size}/6`;
+        showToast(`✅ Ghép đúng: ${card.pairId}!`);
+        if (matchState.matchedPairs.size === ROUND_DATA.matchPairs.length) {
+          showToast('🎉 Hoàn thành đủ 6/6 cặp! Bạn có thể bấm Nộp bài.');
+        }
+      } else if (first) {
+        matchState.wrongIds = new Set([first.uid, card.uid]);
+        showToast('❌ Chưa khớp, thử lại nhé!');
+        renderQuestion();
+        setTimeout(() => {
+          matchState.wrongIds.clear();
+          renderQuestion();
+        }, 550);
+        return;
+      }
+      renderQuestion();
+    }
+
     function startDailyRound(num) {
       startBgm();
       state.mode = 'round';
@@ -828,6 +968,9 @@
 
     // ================== HIỂN THỊ & CHẤM ĐIỂM ==================
     function calculateScore() {
+      if (state.mode === 'match') {
+        return Math.round((matchState.matchedPairs.size / ROUND_DATA.matchPairs.length) * 100);
+      }
       let score = 0;
       state.questions.forEach((q, idx) => {
         const userAns = state.answers[idx];
@@ -841,8 +984,10 @@
     function updateHud() {
       const mins = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
       const secs = String(state.secondsLeft % 60).padStart(2, '0');
-      const total = state.questions.length;
-      const done = Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
+      const total = state.mode === 'match' ? ROUND_DATA.matchPairs.length : state.questions.length;
+      const done = state.mode === 'match'
+        ? matchState.matchedPairs.size
+        : Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
       document.getElementById('hudTimer').textContent = `${mins}:${secs}`;
       document.getElementById('hudScore').textContent = `🔒 Đã làm: ${done}/${total}`;
 
@@ -853,6 +998,37 @@
     function renderQuestion() {
       const q = state.questions[state.currentIndex];
       if (!q) return;
+
+      if (state.mode === 'match' || q.type === 'match') {
+        document.getElementById('quizProgressText').textContent =
+          `Ghép ${matchState.matchedPairs.size}/${ROUND_DATA.matchPairs.length} cặp • 100 điểm`;
+        document.getElementById('speakBtn').classList.add('hidden');
+        const area = document.getElementById('questionArea');
+        area.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 font-extrabold text-slate-900">
+            ${q.prompt}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-1">
+            ${matchState.cards.map(c => {
+              const isMatched = matchState.matchedPairs.has(c.pairId);
+              const isSelected = matchState.selectedId === c.uid;
+              const isWrong = matchState.wrongIds.has(c.uid);
+              const cls = isMatched ? 'matched' : isWrong ? 'wrong' : isSelected ? 'selected' : '';
+              return `
+                <button type="button" onclick="selectMatchCard('${c.uid}')"
+                  class="match-tile ${cls} rounded-2xl p-4 min-h-[112px] flex flex-col items-center justify-center text-center transition cursor-pointer">
+                  ${
+                    c.kind === 'word'
+                      ? `<span class="text-base md:text-lg font-extrabold text-slate-900 leading-snug">${c.text}</span>`
+                      : `<span class="text-3xl mb-1">${c.art}</span><span class="text-xs font-bold text-slate-600">${c.label}</span>`
+                  }
+                </button>`;
+            }).join('')}
+          </div>`;
+        updateHud();
+        return;
+      }
+
       document.getElementById('quizProgressText').textContent =
         `Câu ${state.currentIndex + 1}/${state.questions.length} • ${q.points} điểm`;
 
