@@ -340,7 +340,13 @@
         text: 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.',
         blanks: [
           { num: 1, hint: 'thị trấn / làng', answer: 'village', choices: ['village', 'city', 'forest', 'school', 'market', 'river', 'island', 'garden'] },
-          { num: 2, hint: 'bãi biển', answer: 'beach', choices: ['beach', 'mountain', 'street', 'bridge', 'desert', 'valley', 'harbor', 'tower'] },
+          {
+            num: 2,
+            hint: 'bãi biển / đường phố / núi',
+            answer: 'beach',
+            acceptedAnswers: ['beach', 'mountain', 'mountains', 'street', 'streets'],
+            choices: ['beach', 'mountain', 'street', 'bridge', 'desert', 'valley', 'harbor', 'tower']
+          },
           { num: 3, hint: 'chơi', answer: 'play', choices: ['play', 'cook', 'sleep', 'drive', 'write', 'paint', 'build', 'climb'] },
           { num: 4, hint: 'thuyền đánh cá', answer: 'fishing', choices: ['fishing', 'flying', 'sleeping', 'running', 'reading', 'singing', 'dancing', 'jumping'] },
           { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle', choices: ['gentle', 'noisy', 'angry', 'heavy', 'bitter', 'sharp', 'narrow', 'empty'] }
@@ -620,6 +626,28 @@
         .replace(/\s+/g, ' ');
     }
 
+    // Kiểm tra đáp án theo ngữ cảnh & ngữ pháp (hỗ trợ danh sách chấp nhận + số ít/số nhiều hợp lý)
+    function getAcceptedAnswers(q) {
+      const list = Array.isArray(q?.acceptedAnswers) ? [...q.acceptedAnswers] : [];
+      if (q?.answer) list.unshift(q.answer);
+      return [...new Set(list.map(normalizeAnswer).filter(Boolean))];
+    }
+
+    function isAnswerCorrect(q, userAns) {
+      const norm = normalizeAnswer(userAns);
+      if (!norm) return false;
+      const accepted = getAcceptedAnswers(q);
+      if (accepted.includes(norm)) return true;
+
+      // Chấp nhận biến thể ngữ pháp cơ bản nếu câu thuộc dạng đoạn văn/điền từ
+      if (q?.type === 'passage2col' || q?.type === 'fill') {
+        const singular = norm.endsWith('s') && !norm.endsWith('ss') ? norm.slice(0, -1) : norm;
+        const plural = norm.endsWith('y') ? `${norm.slice(0, -1)}ies` : `${norm}s`;
+        return accepted.some(a => a === singular || a === plural);
+      }
+      return false;
+    }
+
     function getStudentLabel() {
       const name = (document.getElementById('studentNameInput')?.value || '').trim();
       const cls = (document.getElementById('studentClassInput')?.value || '').trim();
@@ -813,6 +841,13 @@
       state.secondsLeft = 900;
 
       if (num === 1) {
+        const grammarAcceptedByBlank = {
+          1: ['village', 'town', 'hamlet'],
+          2: ['beach', 'coast', 'shore', 'mountain', 'mountains', 'street', 'streets', 'road', 'path'],
+          3: ['play', 'played'],
+          4: ['fishing', 'small', 'wooden', 'local'],
+          5: ['gentle', 'soft', 'calm', 'blue', 'quiet']
+        };
         state.questions = ROUND_DATA.passage.blanks.map(b => ({
           id: b.num,
           type: 'passage2col',
@@ -821,7 +856,8 @@
           passage: ROUND_DATA.passage.text,
           hint: `💡 Gợi ý: ${b.hint}`,
           choices: b.choices,
-          answer: b.answer
+          answer: b.answer,
+          acceptedAnswers: grammarAcceptedByBlank[b.num] || [b.answer]
         }));
       } else if (num === 2) {
         state.questions = ROUND_DATA.order.map((it, idx) => ({
@@ -917,6 +953,15 @@
     }
 
     // ================== HIỂN THỊ & CHẤM ĐIỂM ==================
+    function isQuestionCorrect(q, userAns) {
+      const normalizedUser = normalizeAnswer(userAns);
+      if (!normalizedUser) return false;
+      const validAnswers = Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length
+        ? q.acceptedAnswers
+        : [q.answer];
+      return validAnswers.some(ans => normalizeAnswer(ans) === normalizedUser);
+    }
+
     function calculateScore() {
       if (state.mode === 'match') {
         return Math.round((matchState.matchedPairs.size / ROUND_DATA.matchPairs.length) * 100);
@@ -924,7 +969,7 @@
       let score = 0;
       state.questions.forEach((q, idx) => {
         const userAns = state.answers[idx];
-        if (userAns && normalizeAnswer(userAns) === normalizeAnswer(q.answer)) {
+        if (isAnswerCorrect(q, userAns)) {
           score += q.points || 10;
         }
       });
@@ -1187,12 +1232,13 @@
       const list = document.getElementById('reviewList');
       list.innerHTML = state.questions.map((q, i) => {
         const userAns = state.answers[i] || '(Chưa trả lời)';
-        const ok = normalizeAnswer(userAns) === normalizeAnswer(q.answer);
+        const ok = isAnswerCorrect(q, userAns);
+        const acceptedText = getAcceptedAnswers(q).join(' / ');
         return `
           <div class="p-4 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}">
             <div class="font-bold text-sm text-slate-900">${ok ? '✅' : '❌'} Câu ${i + 1}: ${q.prompt}</div>
             <div class="text-xs mt-1">
-              Bạn trả lời: <b>${userAns}</b> • Đáp án đúng: <b class="text-emerald-700">${q.answer}</b>
+              Bạn trả lời: <b>${userAns}</b> • Đáp án hợp lệ: <b class="text-emerald-700">${acceptedText || q.answer}</b>
             </div>
           </div>`;
       }).join('');
