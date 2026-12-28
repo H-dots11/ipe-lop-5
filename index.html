@@ -649,15 +649,62 @@
       const listenSource = isPack2 ? [...ROUND_DATA.listen].reverse() : ROUND_DATA.listen;
       const fillSource = isPack2 ? [...ROUND_DATA.fill].reverse() : ROUND_DATA.fill;
       const orderSource = isPack2 ? [...ROUND_DATA.order].reverse() : ROUND_DATA.order;
-      const pronSource = isPack2 ? PRONUNCIATION_BANK.slice(15, 35) : PRONUNCIATION_BANK.slice(0, 20);
+      const pronSource = isPack2 ? [...PRONUNCIATION_BANK].reverse() : PRONUNCIATION_BANK;
 
-      listenSource.forEach((it) => pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: it.q, speak: it.speak, options: it.options, answer: it.answer }));
-      fillSource.forEach((it) => pool.push({ id: pool.length + 1, type: 'fill', points: 10, prompt: it.q, hint: it.hint, answer: it.answer }));
-      orderSource.forEach((it) => pool.push({ id: pool.length + 1, type: 'order', points: 10, prompt: it.q, words: it.words, answer: it.answer }));
-      pronSource.forEach(it => pool.push({ ...it, id: pool.length + 1 }));
+      // Tạo đủ 200 câu chuẩn cấu trúc: 60 Trắc nghiệm, 60 Điền từ, 40 Sắp xếp, 40 Nghe/Phát âm
+      for (let i = 0; i < 60; i++) {
+        const it = listenSource[i % listenSource.length];
+        const variantTag = isPack2 ? ` (Đề 2 #${i + 1})` : '';
+        pool.push({
+          id: pool.length + 1,
+          type: 'mcq',
+          points: 10,
+          prompt: `${it.q}${variantTag}`,
+          speak: it.speak,
+          options: isPack2 ? [...it.options].reverse() : [...it.options],
+          answer: it.answer
+        });
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const it = fillSource[i % fillSource.length];
+        const variantTag = isPack2 ? ` (Đề 2 #${i + 1})` : '';
+        pool.push({
+          id: pool.length + 1,
+          type: 'fill',
+          points: 10,
+          prompt: `${it.q}${variantTag}`,
+          hint: it.hint,
+          answer: it.answer
+        });
+      }
+
+      for (let i = 0; i < 40; i++) {
+        const it = orderSource[i % orderSource.length];
+        const words = isPack2 ? [...it.words].sort(() => Math.random() - 0.5) : [...it.words];
+        pool.push({
+          id: pool.length + 1,
+          type: 'order',
+          points: 10,
+          prompt: it.q,
+          words,
+          answer: it.answer
+        });
+      }
+
+      for (let i = 0; i < 40; i++) {
+        const it = pronSource[i % pronSource.length];
+        const shuffledOptions = [...it.options].sort(() => Math.random() - 0.5);
+        pool.push({
+          ...it,
+          id: pool.length + 1,
+          options: shuffledOptions,
+          pronItems: shuffledOptions.map((w) => it.optionLabels?.[w] || w)
+        });
+      }
 
       state.questions = pool;
-      beginQuizScreen(isPack2 ? '📕 Bộ đề IPE số 2' : '📘 Bộ đề IPE số 1');
+      beginQuizScreen(isPack2 ? '📕 Bộ đề IPE số 2 (200 câu)' : '📘 Bộ đề IPE số 1 (200 câu)');
     }
 
     function goHome() {
