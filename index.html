@@ -416,6 +416,8 @@
     let audioCtx = null;
     let bgmTimer = null;
     let bgmEnabled = true;
+    let bgmMasterGain = null;
+    const activeBgmNodes = new Set();
 
     function toggleBgm() {
       bgmEnabled = !bgmEnabled;
@@ -423,6 +425,136 @@
       btn.textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
       if (bgmEnabled) startBgm();
       else stopBgm();
+    }
+
+    function ensureBgmBus() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (!bgmMasterGain) {
+        bgmMasterGain = audioCtx.createGain();
+        bgmMasterGain.gain.setValueAtTime(1, audioCtx.currentTime);
+        bgmMasterGain.connect(audioCtx.destination);
+      }
+      return bgmMasterGain;
+    }
+
+    function playPianoNote(freq, duration = 1.6, peakGain = 0.018, delay = 0) {
+      if (!audioCtx || !bgmEnabled || !bgmMasterGain) return;
+      const now = audioCtx.currentTime + delay;
+
+      // Dao động chính (sine) + bội âm nhẹ (triangle) cho tiếng piano êm
+      const oscMain = audioCtx.createOscillator();
+      const oscHarm = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      oscMain.type = 'sine';
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscHarm.type = 'triangle';
+      oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+      // Lọc tần số cao để tạo cảm giác lo-fi / pomodoro dễ chịu
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1450, now);
+      filter.Q.setValueAtTime(0.7, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.16, now);
+
+      // Envelope: tấn công nhanh nhẹ, ngân dài và tắt mượt
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(peakGain * 0.45, now + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      oscMain.connect(filter);
+      oscHarm.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(bgmMasterGain);
+
+      const entry = { oscMain, oscHarm, gain };
+      activeBgmNodes.add(entry);
+
+      const cleanup = () => {
+        activeBgmNodes.delete(entry);
+        try { oscMain.disconnect(); } catch (_) {}
+        try { oscHarm.disconnect(); } catch (_) {}
+        try { gain.disconnect(); } catch (_) {}
+      };
+
+      oscMain.onended = cleanup;
+      oscMain.start(now);
+      oscHarm.start(now);
+      oscMain.stop(now + duration + 0.05);
+      oscHarm.stop(now + duration + 0.05);
+    }
+
+    function startBgm() {
+      if (!bgmEnabled || bgmTimer) return;
+      try {
+        const master = ensureBgmBus();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(1, now);
+
+        // Vòng hợp âm Pomodoro: Fmaj7 -> Em7 -> Dm7 -> Cmaj7 (rải arpeggio chậm)
+        const progressions = [
+          { bass: 174.61, arp: [349.23, 440.00, 523.25, 659.25] }, // Fmaj7
+          { bass: 164.81, arp: [329.63, 392.00, 493.88, 587.33] }, // Em7
+          { bass: 146.83, arp: [293.66, 349.23, 440.00, 523.25] }, // Dm7
+          { bass: 130.81, arp: [261.63, 329.63, 392.00, 493.88] }  // Cmaj7
+        ];
+
+        let bar = 0;
+        const triggerBar = () => {
+          if (!bgmEnabled || !audioCtx) return;
+          const chord = progressions[bar % progressions.length];
+
+          // Nốt trầm giữ nền
+          playPianoNote(chord.bass, 2.8, 0.015, 0);
+
+          // Rải từng nốt piano lệch nhịp nhẹ kiểu lo-fi
+          chord.arp.forEach((freq, idx) => {
+            const jitter = (Math.random() - 0.5) * 0.03;
+            playPianoNote(freq, 1.5, 0.012, idx * 0.42 + Math.max(0, jitter));
+          });
+
+          // Thêm 1 nốt điểm xuyết ở phách cuối
+          const topNote = chord.arp[(bar + 2) % chord.arp.length] * (bar % 2 === 0 ? 1 : 0.5);
+          playPianoNote(topNote, 1.1, 0.009, 1.95);
+
+          bar++;
+        };
+
+        triggerBar();
+        bgmTimer = setInterval(triggerBar, 2400);
+      } catch (_) {}
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+      if (audioCtx && bgmMasterGain) {
+        const now = audioCtx.currentTime;
+        bgmMasterGain.gain.cancelScheduledValues(now);
+        bgmMasterGain.gain.setValueAtTime(0.0001, now);
+      }
+      activeBgmNodes.forEach(({ oscMain, oscHarm, gain }) => {
+        try {
+          gain.gain.cancelScheduledValues(audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          oscMain.stop();
+          oscHarm.stop();
+        } catch (_) {}
+      });
+      activeBgmNodes.clear();
     }
 
     function playPianoNote(freq, duration = 1.6, peakGain = 0.018, delay = 0) {
@@ -594,40 +726,40 @@
       if (num === 1) {
         state.questions = ROUND_DATA.passage.blanks.map(b => ({
           id: b.num,
-          type: 'fill',
+          type: 'tile',
           points: 20,
-          prompt: `🧩 Điền từ còn thiếu cho chỗ trống (${b.num}) trong đoạn văn:`,
+          prompt: `🧩 Bấm các chữ cái để ghép từ cho chỗ trống (${b.num}):`,
           passage: ROUND_DATA.passage.text,
           hint: `💡 Gợi ý: ${b.hint}`,
           answer: b.answer
         }));
       } else if (num === 2) {
-        state.questions = ROUND_DATA.order.map((item, i) => ({
-          id: i + 1,
+        state.questions = ROUND_DATA.order.map((it, idx) => ({
+          id: idx + 1,
           type: 'order',
           points: 10,
-          prompt: item.q,
-          words: item.words,
-          answer: item.answer
+          prompt: it.q,
+          words: it.words,
+          answer: it.answer
         }));
       } else if (num === 3) {
-        state.questions = ROUND_DATA.listen.map((item, i) => ({
-          id: i + 1,
+        state.questions = ROUND_DATA.listen.map((it, idx) => ({
+          id: idx + 1,
           type: 'mcq',
           points: 10,
-          prompt: item.q,
-          speak: item.speak,
-          options: item.options,
-          answer: item.answer
+          prompt: it.q,
+          speak: it.speak,
+          options: it.options,
+          answer: it.answer
         }));
       } else {
-        state.questions = ROUND_DATA.fill.map((item, i) => ({
-          id: i + 1,
+        state.questions = ROUND_DATA.fill.map((it, idx) => ({
+          id: idx + 1,
           type: 'fill',
           points: 10,
-          prompt: item.q,
-          hint: item.hint,
-          answer: item.answer
+          prompt: it.q,
+          hint: it.hint,
+          answer: it.answer
         }));
       }
 
@@ -642,17 +774,18 @@
 
     function startPronunciationSet() {
       startBgm();
-      state.mode = 'pron';
+      state.mode = 'pronunciation';
       state.answers = {};
       state.currentIndex = 0;
-      state.secondsLeft = 1800;
-      state.questions = PRONUNCIATION_BANK.map(q => {
-        const shuffledOptions = [...q.options];
-        for (let i = shuffledOptions.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
-        }
-        return { ...q, options: shuffledOptions };
+      state.secondsLeft = 1200;
+
+      state.questions = PRONUNCIATION_BANK.map((q) => {
+        const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+        return {
+          ...q,
+          options: shuffledOptions,
+          pronItems: shuffledOptions.map((w) => q.optionLabels?.[w] || w)
+        };
       });
       beginQuizScreen('🗣️ Phát âm (40 câu)');
     }
@@ -771,6 +904,70 @@
               placeholder="✨ Ghép câu tiếng Anh..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold focus:outline-none" />
             <button type="button" onclick="setAnswer('')" class="px-4 py-3 rounded-2xl bg-slate-100 font-bold text-sm">🧹 Xóa</button>
           </div>`;
+      } else if (q.type === 'tile') {
+        // Tạo bộ chữ cái bị xáo trộn (ổn định theo từng câu hỏi để không nhảy lung tung khi bấm)
+        const target = String(q.answer || '').toLowerCase();
+        const seed = (state.currentIndex + 1) * 17 + target.length * 31;
+        const extraPool = ['a', 'e', 'i', 'o', 'u', 's', 't', 'n', 'r', 'l', 'd', 'c'];
+        const letters = target.split('').map((ch, idx) => ({ ch, key: `${idx}-${ch}` }));
+        const extraCount = Math.min(3, Math.max(1, Math.floor(target.length / 3)));
+        for (let k = 0; k < extraCount; k++) {
+          const ch = extraPool[(seed + k * 7) % extraPool.length];
+          letters.push({ ch, key: `extra-${k}-${ch}` });
+        }
+        // Xáo trộn theo seed cố định cho câu này
+        letters.sort((a, b) => {
+          const ha = (a.key.charCodeAt(0) * 131 + a.key.length * 17 + seed) % 97;
+          const hb = (b.key.charCodeAt(0) * 131 + b.key.length * 17 + seed) % 97;
+          return ha - hb;
+        });
+
+        // Đếm số lần mỗi chữ cái đã dùng trong đáp án hiện tại
+        const usedCounts = {};
+        saved.toLowerCase().split('').forEach(ch => {
+          if (ch.trim()) usedCounts[ch] = (usedCounts[ch] || 0) + 1;
+        });
+        const remainingCounts = { ...usedCounts };
+        const activeKeys = new Set();
+        letters.forEach(item => {
+          if ((remainingCounts[item.ch] || 0) > 0) {
+            remainingCounts[item.ch]--;
+            activeKeys.add(item.key);
+          }
+        });
+
+        if (q.hint) html += `<p class="text-sm font-semibold text-slate-500">${q.hint}</p>`;
+        html += `
+          <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-h-[42px]">
+              ${
+                saved
+                  ? saved.split('').map((ch, idx) =>
+                      `<button type="button" onclick="removeTileAt(${idx})"
+                        class="w-10 h-10 rounded-xl bg-sky-600 text-white font-black text-lg shadow hover:bg-sky-700 transition">${ch}</button>`
+                    ).join('')
+                  : `<span class="text-slate-400 font-semibold text-sm">✨ Bấm từng ô chữ bên dưới để ghép từ...</span>`
+              }
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="backspaceTile()"
+                class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs">⌫ Xóa 1 chữ</button>
+              <button type="button" onclick="setAnswer('')"
+                class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs">🧹 Làm lại</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${letters.map(item => {
+              const isUsed = activeKeys.has(item.key);
+              return `
+                <button type="button" ${isUsed ? 'disabled' : ''} onclick="appendTile('${item.ch}')"
+                  class="w-12 h-12 rounded-2xl font-black text-lg border-2 transition ${
+                    isUsed
+                      ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-not-allowed'
+                      : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-amber-300 shadow-xs active:scale-95'
+                  }">${item.ch}</button>`;
+            }).join('')}
+          </div>`;
       } else {
         if (q.hint) html += `<p class="text-sm font-semibold text-slate-500">${q.hint}</p>`;
         html += `<input id="answerInput" type="text" value="${saved.replace(/"/g, '&quot;')}" oninput="setAnswer(this.value)"
@@ -781,12 +978,29 @@
       updateHud();
     }
 
+    function appendTile(ch) {
+      const current = state.answers[state.currentIndex] || '';
+      setAnswer(current + ch);
+    }
+
+    function removeTileAt(index) {
+      const chars = (state.answers[state.currentIndex] || '').split('');
+      chars.splice(index, 1);
+      setAnswer(chars.join(''));
+    }
+
+    function backspaceTile() {
+      const current = state.answers[state.currentIndex] || '';
+      setAnswer(current.slice(0, -1));
+    }
+
     function setAnswer(val) {
       state.answers[state.currentIndex] = val;
       const input = document.getElementById('answerInput');
       if (input && input.value !== val) input.value = val;
       updateHud();
-      if (state.questions[state.currentIndex]?.type === 'mcq') renderQuestion();
+      const qType = state.questions[state.currentIndex]?.type;
+      if (qType === 'mcq' || qType === 'tile') renderQuestion();
     }
 
     function appendWord(word) {
