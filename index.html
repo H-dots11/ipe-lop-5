@@ -135,11 +135,11 @@
         </div>
       </div>
 
-      <!-- Chọn bộ đề thi IPE Lớp 5 -->
+      <!-- Chọn bộ đề thi IPE Lớp 5 (Chỉ hiển thị 2 đề, giấu 4 đề dự phòng để bốc xoay vòng) -->
       <div class="bg-purple-50/80 rounded-3xl p-5 border border-purple-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-purple-950">📚 Chọn bộ đề thi IPE Lớp 5</h2>
-          <span class="text-xs font-semibold text-purple-700">Mỗi bộ chuẩn cấu trúc • Có bộ 40 câu phát âm</span>
+          <span class="text-xs font-semibold text-purple-700">Mỗi bộ 200 câu • Bốc thăm xoay vòng khi làm lại</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -147,7 +147,7 @@
             class="text-left bg-white p-4 rounded-2xl border-2 border-purple-500 shadow-sm transition">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-extrabold text-slate-900">📘 Bộ đề IPE số 1</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Chuẩn Phường/Xã</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Xoay vòng</span>
             </div>
             <p class="text-xs text-slate-600">60 Trắc nghiệm • 60 Điền từ • 40 Sắp xếp • 40 Nghe</p>
           </button>
@@ -156,7 +156,7 @@
             class="text-left bg-white p-4 rounded-2xl border-2 border-purple-200 hover:border-purple-400 transition">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="font-extrabold text-slate-900">📕 Bộ đề IPE số 2</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">Mở rộng</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700">Xoay vòng</span>
             </div>
             <p class="text-xs text-slate-600">Đảo cấu trúc lựa chọn &amp; luyện phản xạ 200 câu</p>
           </button>
@@ -234,7 +234,6 @@
     <!-- MÀN HÌNH LÀM BÀI -->
     <section id="quizScreen" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- Ô Đồng hồ / Tiến độ kiểu khung viền xanh (ẩn điểm khi đang làm) -->
         <div class="lg:col-span-3 sea-hud rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
           <div id="hudScore" class="text-lg font-black tracking-wide drop-shadow">🔒 Đã làm: 0/0</div>
           <div class="w-full max-w-[190px] timer-frame py-1.5 px-4">
@@ -243,7 +242,6 @@
           <div id="hudStudent" class="text-sm font-bold text-sky-50 truncate max-w-full">🐢 Học sinh IPE</div>
         </div>
 
-        <!-- Khung câu hỏi chính -->
         <div class="lg:col-span-9 bg-white/95 rounded-3xl p-5 md:p-6 border-2 border-sky-200 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -313,7 +311,7 @@
     </section>
   </main>
 
-  <!-- Modal Nộp bài (CHỈ CÓ NÚT NỘP NGAY, ĐÃ XÓA "Làm tiếp") -->
+  <!-- Modal Nộp bài -->
   <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-purple-100 space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">
@@ -462,9 +460,14 @@
       };
     });
 
+    // 4 đề dự phòng ẩn (pack3 - pack6) để xoay vòng ngẫu nhiên khi bấm Đề 1 hoặc Đề 2
+    const HIDDEN_PACK_POOL = ['pack3', 'pack4', 'pack5', 'pack6'];
+    let lastDrawnPack = null;
+
     const savedBestScore = Number(localStorage.getItem('ipe_best_score') || '100');
     const state = {
       pack: 'pack1',
+      drawnPack: 'pack3',
       mode: 'exam',
       roundNum: 1,
       questions: [],
@@ -626,7 +629,6 @@
         .replace(/\s+/g, ' ');
     }
 
-    // Kiểm tra đáp án theo ngữ cảnh & ngữ pháp (hỗ trợ danh sách chấp nhận + số ít/số nhiều hợp lý)
     function getAcceptedAnswers(q) {
       const list = Array.isArray(q?.acceptedAnswers) ? [...q.acceptedAnswers] : [];
       if (q?.answer) list.unshift(q.answer);
@@ -639,7 +641,6 @@
       const accepted = getAcceptedAnswers(q);
       if (accepted.includes(norm)) return true;
 
-      // Chấp nhận biến thể ngữ pháp cơ bản nếu câu thuộc dạng đoạn văn/điền từ
       if (q?.type === 'passage2col' || q?.type === 'fill') {
         const singular = norm.endsWith('s') && !norm.endsWith('ss') ? norm.slice(0, -1) : norm;
         const plural = norm.endsWith('y') ? `${norm.slice(0, -1)}ies` : `${norm}s`;
@@ -654,54 +655,72 @@
       return name ? (cls ? `${name} • ${cls}` : name) : 'Học sinh IPE';
     }
 
+    function drawHiddenPack(slot) {
+      const candidates = slot === 'pack1'
+        ? ['pack3', 'pack4', 'pack5']
+        : ['pack4', 'pack5', 'pack6'];
+      const filtered = candidates.filter(p => p !== lastDrawnPack);
+      const pool = filtered.length ? filtered : HIDDEN_PACK_POOL;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      lastDrawnPack = chosen;
+      return chosen;
+    }
+
     function selectPack(pack) {
       state.pack = pack;
+      const drawn = drawHiddenPack(pack);
+      state.drawnPack = drawn;
+
       document.getElementById('pack1Btn').className =
         `text-left bg-white p-4 rounded-2xl border-2 ${pack === 'pack1' ? 'border-purple-500 shadow-sm' : 'border-purple-200'} transition`;
       document.getElementById('pack2Btn').className =
         `text-left bg-white p-4 rounded-2xl border-2 ${pack === 'pack2' ? 'border-purple-500 shadow-sm' : 'border-purple-200'} transition`;
-      showToast(`📚 Đang mở ${pack === 'pack1' ? 'Bộ đề IPE số 1' : 'Bộ đề IPE số 2'}...`);
-      startPackExam(pack);
+
+      const slotLabel = pack === 'pack1' ? 'Đề 1' : 'Đề 2';
+      showToast(`🎲 ${slotLabel} bốc trúng đề ẩn (${drawn.toUpperCase()})!`);
+      startPackExam(pack, drawn);
     }
 
-    function startPackExam(pack) {
+    function startPackExam(pack, drawnPack = null) {
       startBgm();
       state.mode = 'exam';
       state.answers = {};
       state.currentIndex = 0;
       state.secondsLeft = 1800;
 
-      const isPack2 = pack === 'pack2';
+      const actualPack = drawnPack || state.drawnPack || 'pack3';
+      const shiftMap = { pack3: 1, pack4: 2, pack5: 3, pack6: 4 };
+      const shift = shiftMap[actualPack] ?? 1;
+      const reverseOrder = actualPack === 'pack4' || actualPack === 'pack6';
+
+      const rotateArr = (arr, k) => arr.map((_, idx) => arr[(idx + k) % arr.length]);
+      const listenSource = reverseOrder ? rotateArr(ROUND_DATA.listen, shift).reverse() : rotateArr(ROUND_DATA.listen, shift);
+      const fillSource = reverseOrder ? rotateArr(ROUND_DATA.fill, shift).reverse() : rotateArr(ROUND_DATA.fill, shift);
+      const orderSource = reverseOrder ? rotateArr(ROUND_DATA.order, shift).reverse() : rotateArr(ROUND_DATA.order, shift);
+      const pronSource = reverseOrder ? rotateArr(PRONUNCIATION_BANK, shift).reverse() : rotateArr(PRONUNCIATION_BANK, shift);
+
       const pool = [];
 
-      const listenSource = isPack2 ? [...ROUND_DATA.listen].reverse() : ROUND_DATA.listen;
-      const fillSource = isPack2 ? [...ROUND_DATA.fill].reverse() : ROUND_DATA.fill;
-      const orderSource = isPack2 ? [...ROUND_DATA.order].reverse() : ROUND_DATA.order;
-      const pronSource = isPack2 ? [...PRONUNCIATION_BANK].reverse() : PRONUNCIATION_BANK;
-
-      // Tạo đủ 200 câu chuẩn cấu trúc: 60 Trắc nghiệm, 60 Điền từ, 40 Sắp xếp, 40 Nghe/Phát âm
       for (let i = 0; i < 60; i++) {
         const it = listenSource[i % listenSource.length];
-        const variantTag = isPack2 ? ` (Đề 2 #${i + 1})` : '';
         pool.push({
           id: pool.length + 1,
           type: 'mcq',
           points: 10,
-          prompt: `${it.q}${variantTag}`,
+          prompt: `${it.q} (${actualPack.toUpperCase()} #${i + 1})`,
           speak: it.speak,
-          options: isPack2 ? [...it.options].reverse() : [...it.options],
+          options: rotateArr(it.options, (i + shift) % it.options.length),
           answer: it.answer
         });
       }
 
       for (let i = 0; i < 60; i++) {
         const it = fillSource[i % fillSource.length];
-        const variantTag = isPack2 ? ` (Đề 2 #${i + 1})` : '';
         pool.push({
           id: pool.length + 1,
           type: 'fill',
           points: 10,
-          prompt: `${it.q}${variantTag}`,
+          prompt: `${it.q} (${actualPack.toUpperCase()} #${i + 1})`,
           hint: it.hint,
           answer: it.answer
         });
@@ -709,7 +728,7 @@
 
       for (let i = 0; i < 40; i++) {
         const it = orderSource[i % orderSource.length];
-        const words = isPack2 ? [...it.words].sort(() => Math.random() - 0.5) : [...it.words];
+        const words = [...it.words].sort(() => Math.random() - 0.5);
         pool.push({
           id: pool.length + 1,
           type: 'order',
@@ -732,7 +751,8 @@
       }
 
       state.questions = pool;
-      beginQuizScreen(isPack2 ? '📕 Bộ đề IPE số 2 (200 câu)' : '📘 Bộ đề IPE số 1 (200 câu)');
+      const slotName = pack === 'pack1' ? '📘 Bộ đề IPE số 1' : '📕 Bộ đề IPE số 2';
+      beginQuizScreen(`${slotName} • Bốc ${actualPack.toUpperCase()} (200 câu)`);
     }
 
     function goHome() {
@@ -953,15 +973,6 @@
     }
 
     // ================== HIỂN THỊ & CHẤM ĐIỂM ==================
-    function isQuestionCorrect(q, userAns) {
-      const normalizedUser = normalizeAnswer(userAns);
-      if (!normalizedUser) return false;
-      const validAnswers = Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length
-        ? q.acceptedAnswers
-        : [q.answer];
-      return validAnswers.some(ans => normalizeAnswer(ans) === normalizedUser);
-    }
-
     function calculateScore() {
       if (state.mode === 'match') {
         return Math.round((matchState.matchedPairs.size / ROUND_DATA.matchPairs.length) * 100);
@@ -1202,7 +1213,7 @@
       }
     }
 
-    // ================== NỘP BÀI (CHỈ CÓ "NỘP NGAY") ==================
+    // ================== NỘP BÀI ==================
     function openSubmitModal() {
       const total = state.questions.length;
       const done = Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
