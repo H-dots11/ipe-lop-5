@@ -31,6 +31,12 @@
     .wave-anim {
       animation: waveMove 4.5s ease-in-out infinite;
     }
+    .pron-u {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      text-decoration-color: #0284c7;
+    }
   </style>
 </head>
 <body class="text-slate-800">
@@ -178,9 +184,9 @@
     <!-- MÀN HÌNH LÀM BÀI -->
     <section id="quizScreen" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- Ô Score / Đồng hồ kiểu khung viền xanh -->
+        <!-- Ô Đồng hồ / Tiến độ kiểu khung viền xanh (ẩn điểm khi đang làm) -->
         <div class="lg:col-span-3 sea-hud rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
-          <div id="hudScore" class="text-xl font-black tracking-wide drop-shadow">⭐ Score: 0</div>
+          <div id="hudScore" class="text-lg font-black tracking-wide drop-shadow">🔒 Đã làm: 0/0</div>
           <div class="w-full max-w-[190px] timer-frame py-1.5 px-4">
             <div id="hudTimer" class="text-2xl font-black tracking-wider">30:00</div>
           </div>
@@ -274,90 +280,148 @@
     </div>
   </div>
 
-  <!-- Thông báo nhỏ thay thế alert() -->
-  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl"></div>
+  <!-- Toast thông báo -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl"></div>
 
   <script>
-    // ================== DỮ LIỆU CÂU HỎI ==================
+    // Dữ liệu mẫu cho các vòng tự luyện (đảm bảo không bị thiếu khi chạy độc lập)
     const ROUND_DATA = {
       passage: {
-        title: '🧩 Bài 1: Đảo từ vựng (Đoạn văn)',
-        text: 'Last weekend, Hoa visited her grandparents in the countryside. She went there by (1) 🚂______, picked fresh (2) 🍎______ in the garden, and helped her grandma cook (3) 🍲______. In the afternoon, they flew a (4) 🪁______ on the hill and listened to (5) 🎶______ before going home.',
+        text: 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.',
         blanks: [
-          { num: 1, hint: '🚂 phương tiện', answer: 'train' },
-          { num: 2, hint: '🍎 trái cây', answer: 'fruits' },
-          { num: 3, hint: '🍲 bữa tối', answer: 'dinner' },
-          { num: 4, hint: '🪁 diều', answer: 'kite' },
-          { num: 5, hint: '🎶 nhạc', answer: 'music' }
+          { num: 1, hint: 'thị trấn / làng', answer: 'village' },
+          { num: 2, hint: 'bãi biển', answer: 'beach' },
+          { num: 3, hint: 'chơi', answer: 'play' },
+          { num: 4, hint: 'thuyền đánh cá', answer: 'fishing' },
+          { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle' }
         ]
       },
       order: [
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['often', 'She', 'library', 'the', 'visits', 'school.'], answer: 'She often visits the school library.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['did', 'Where', 'go', 'you', 'yesterday?'], answer: 'Where did you go yesterday?' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['is', 'My', 'taller', 'brother', 'than', 'me.'], answer: 'My brother is taller than me.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['will', 'We', 'Ha Long Bay', 'visit', 'next', 'summer.'], answer: 'We will visit Ha Long Bay next summer.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['playing', 'They', 'are', 'football', 'the', 'in', 'yard.'], answer: 'They are playing football in the yard.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['favorite', 'What’s', 'subject?', 'your'], answer: 'What’s your favorite subject?' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['has', 'He', 'a', 'toothache', 'today.'], answer: 'He has a toothache today.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['can', 'birds', 'Some', 'fly', 'very', 'high.'], answer: 'Some birds can fly very high.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['always', 'I', 'brush', 'teeth', 'my', 'twice', 'a', 'day.'], answer: 'I always brush my teeth twice a day.' },
-        { q: '🌉 Sắp xếp thành câu đúng:', words: ['going', 'Is', 'to', 'she', 'camping?'], answer: 'Is she going camping?' }
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['often', 'She', 'to', 'goes', 'school', 'by', 'bike.'], answer: 'She often goes to school by bike.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['is', 'What', 'your', 'address', 'home?'], answer: 'What is your home address?' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['like', 'I', 'sea', 'turtles', 'swimming.'], answer: 'I like swimming sea turtles.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['sunny', 'It', 'today', 'is', 'and', 'windy.'], answer: 'It is sunny and windy today.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['will', 'We', 'visit', 'island', 'tomorrow.'], answer: 'We will visit the island tomorrow.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['reads', 'He', 'books', 'every', 'evening.'], answer: 'He reads books every evening.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['are', 'There', 'shells', 'on', 'beach.'], answer: 'There are shells on the beach.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['can', 'Dolphins', 'very', 'swim', 'fast.'], answer: 'Dolphins can swim very fast.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['my', 'This', 'is', 'new', 'classmate.'], answer: 'This is my new classmate.' },
+        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['clean', 'Keep', 'the', 'ocean', 'blue.'], answer: 'Keep the ocean clean and blue.' }
       ],
       listen: [
-        { q: '🐢 Listen and choose the correct word: The girl lost her ___.', speak: 'The girl lost her backpack.', options: ['camera', 'backpack', 'coat', 'notebook'], answer: 'backpack' },
-        { q: '🐢 Listen and choose: He goes to school by ___.', speak: 'He goes to school by bus.', options: ['bike', 'bus', 'boat', 'plane'], answer: 'bus' },
-        { q: '🐢 Listen and choose: My birthday is in ___.', speak: 'My birthday is in October.', options: ['April', 'June', 'August', 'October'], answer: 'October' },
-        { q: '🐢 Listen and choose: She has a ___.', speak: 'She has a sore throat.', options: ['fever', 'headache', 'sore throat', 'stomachache'], answer: 'sore throat' },
-        { q: '🐢 Listen and choose: We are going to the ___.', speak: 'We are going to the aquarium.', options: ['museum', 'aquarium', 'theater', 'stadium'], answer: 'aquarium' },
-        { q: '🐢 Listen and choose: The weather is ___ today.', speak: 'The weather is stormy today.', options: ['sunny', 'windy', 'stormy', 'cloudy'], answer: 'stormy' },
-        { q: '🐢 Listen and choose: He wants a glass of ___.', speak: 'He wants a glass of lemonade.', options: ['milk', 'juice', 'lemonade', 'tea'], answer: 'lemonade' },
-        { q: '🐢 Listen and choose: They saw a ___ at the zoo.', speak: 'They saw a dolphin at the zoo.', options: ['tiger', 'dolphin', 'panda', 'zebra'], answer: 'dolphin' },
-        { q: '🐢 Listen and choose: It’s a ___ story.', speak: 'It’s a funny story.', options: ['scary', 'funny', 'boring', 'sad'], answer: 'funny' },
-        { q: '🐢 Listen and choose: Please open the ___.', speak: 'Please open the window.', options: ['door', 'window', 'book', 'bag'], answer: 'window' }
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Where are you from? I am from Da Nang.', options: ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], answer: 'Da Nang' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'My favorite subject is English.', options: ['Maths', 'English', 'Art', 'Music'], answer: 'English' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'She goes to school at seven o clock.', options: ['6:00', '6:30', '7:00', '7:30'], answer: '7:00' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'There is a lighthouse near the port.', options: ['bridge', 'lighthouse', 'market', 'museum'], answer: 'lighthouse' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We planted trees along the coast.', options: ['forest', 'desert', 'coast', 'valley'], answer: 'coast' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'He has a sore throat today.', options: ['headache', 'toothache', 'sore throat', 'fever'], answer: 'sore throat' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'They went camping in the mountains.', options: ['beach', 'mountains', 'zoo', 'library'], answer: 'mountains' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The turtle laid eggs on the sand.', options: ['rocks', 'grass', 'sand', 'water'], answer: 'sand' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'I would like a glass of orange juice.', options: ['apple milk', 'orange juice', 'hot tea', 'lemonade'], answer: 'orange juice' },
+        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Please turn off the lights when leaving.', options: ['fans', 'doors', 'lights', 'windows'], answer: 'lights' }
       ],
-      // Bài 4: 10 câu điền từ (10đ/câu) - đã sửa câu đầu tiên không lặp "address"
       fill: [
-        { q: '🏰 What’s your ___? – It’s 25 Le Loi Street.', hint: '📍 Gợi ý: địa chỉ', answer: 'address' },
-        { q: '🏰 She ___ her homework every evening.', hint: '📝 Gợi ý: làm (hiện tại đơn)', answer: 'does' },
-        { q: '🏰 How ___ apples are there on the table?', hint: '🍎 Gợi ý: đếm được', answer: 'many' },
-        { q: '🏰 I ___ to Da Nang last summer.', hint: '✈️ Gợi ý: quá khứ của go', answer: 'went' },
-        { q: '🏰 A doctor works in a ___.', hint: '🏥 Gợi ý: bệnh viện', answer: 'hospital' },
-        { q: '🏰 ___ is your English teacher? – Ms. Lan.', hint: '🙋 Gợi ý: ai', answer: 'who' },
-        { q: '🏰 We should drink enough ___ every day.', hint: '💧 Gợi ý: nước', answer: 'water' },
-        { q: '🏰 The opposite of "big" is ___.', hint: '🐭 Gợi ý: nhỏ', answer: 'small' },
-        { q: '🏰 There are twelve ___ in a year.', hint: '🗓️ Gợi ý: tháng', answer: 'months' },
-        { q: '🏰 He is ___ than his younger sister.', hint: '📏 Gợi ý: cao hơn', answer: 'taller' }
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: What’s your ___? – It’s 25 Le Loi Street.', hint: 'địa chỉ', answer: 'address' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: I ___ breakfast at 6:30 every day.', hint: 'ăn', answer: 'eat' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: A ___ is a reptile that lives in the sea.', hint: 'rùa biển', answer: 'turtle' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: We should ___ plastic waste.', hint: 'giảm / hạn chế', answer: 'reduce' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: The sun rises in the ___.', hint: 'hướng Đông', answer: 'east' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: Can you ___ me with this exercise?', hint: 'giúp đỡ', answer: 'help' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: They ___ football every Sunday.', hint: 'chơi', answer: 'play' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: My father is a ___.', hint: 'bác sĩ', answer: 'doctor' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: Don’t forget to bring your ___.', hint: 'ô / dù', answer: 'umbrella' },
+        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: We are ___ for the English test.', hint: 'chuẩn bị / học', answer: 'studying' }
       ]
     };
 
-    // 40 câu phát âm khác nhau (mỗi câu 10 điểm)
-    const PRONUNCIATION_BANK = [
-      ['cat', 'map', 'hat', 'table'], ['ship', 'fish', 'milk', 'bike'], ['book', 'look', 'cook', 'food'],
-      ['sun', 'run', 'cup', 'put'], ['bed', 'pen', 'red', 'he'], ['cake', 'name', 'make', 'apple'],
-      ['tree', 'see', 'green', 'pen'], ['go', 'no', 'so', 'do'], ['play', 'day', 'say', 'sky'],
-      ['thin', 'think', 'thank', 'this'], ['chair', 'teacher', 'watch', 'school'], ['sing', 'ring', 'wing', 'hinge'],
-      ['stop', 'sport', 'shop', 'top'], ['clean', 'read', 'eat', 'bread'], ['cold', 'old', 'hold', 'hot'],
-      ['fly', 'sky', 'cry', 'happy'], ['near', 'hear', 'dear', 'bear'], ['snow', 'slow', 'show', 'cow'],
-      ['walk', 'talk', 'ball', 'shall'], ['warm', 'farm', 'car', 'star'], ['cloud', 'mouse', 'house', 'soup'],
-      ['boy', 'toy', 'joy', 'key'], ['moon', 'soon', 'noon', 'door'], ['cap', 'hat', 'bat', 'rat'],
-      ['kind', 'find', 'mind', 'wind'], ['live', 'give', 'five', 'sit'], ['head', 'bread', 'read', 'seat'],
-      ['foot', 'wood', 'good', 'boot'], ['coat', 'boat', 'goat', 'rot'], ['rain', 'train', 'paint', 'said'],
-      ['bird', 'girl', 'shirt', 'tired'], ['fork', 'park', 'dark', 'mark'], ['lake', 'take', 'bake', 'snake'],
-      ['desk', 'best', 'rest', 'forest'], ['sing', 'king', 'bring', 'finger'], ['rose', 'nose', 'close', 'lose'],
-      ['hand', 'land', 'sand', 'want'], ['room', 'zoo', 'pool', 'blood'], ['time', 'line', 'fine', 'thin'],
-      ['hill', 'pill', 'fill', 'smile']
-    ].map((group, idx) => {
-      const answer = group[3];
-      return {
-        id: idx + 1,
-        type: 'mcq',
-        points: 10,
-        prompt: `🗣️ Chọn từ có phần gạch chân phát âm KHÁC với các từ còn lại: (${group.join(', ')})`,
-        speak: group.join(', '),
-        options: group,
-        answer
-      };
-    });
+    // 40 câu phát âm khác nhau (mỗi câu 10 điểm) - có cặp [từ, phần gạch chân] & xáo trộn đáp án
+    const PRONUNCIATION_RAW = [
+      { items: [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a']], odd: 'table' },
+      { items: [['ship', 'i'], ['fish', 'i'], ['milk', 'i'], ['bike', 'i']], odd: 'bike' },
+      { items: [['book', 'oo'], ['look', 'oo'], ['cook', 'oo'], ['food', 'oo']], odd: 'food' },
+      { items: [['sun', 'u'], ['run', 'u'], ['cup', 'u'], ['put', 'u']], odd: 'put' },
+      { items: [['bed', 'e'], ['pen', 'e'], ['red', 'e'], ['he', 'e']], odd: 'he' },
+      { items: [['cake', 'a'], ['name', 'a'], ['make', 'a'], ['apple', 'a']], odd: 'apple' },
+      { items: [['tree', 'ee'], ['see', 'ee'], ['green', 'ee'], ['coffee', 'ee']], odd: 'coffee' },
+      { items: [['go', 'o'], ['no', 'o'], ['so', 'o'], ['do', 'o']], odd: 'do' },
+      { items: [['play', 'ay'], ['day', 'ay'], ['say', 'ay'], ['quay', 'ay']], odd: 'quay' },
+      { items: [['thin', 'th'], ['think', 'th'], ['thank', 'th'], ['this', 'th']], odd: 'this' },
+      { items: [['chair', 'ch'], ['teacher', 'ch'], ['watch', 'ch'], ['school', 'ch']], odd: 'school' },
+      { items: [['sing', 'ng'], ['ring', 'ng'], ['wing', 'ng'], ['orange', 'ng']], odd: 'orange' },
+      { items: [['stop', 's'], ['sport', 's'], ['shop', 's'], ['sugar', 's']], odd: 'sugar' },
+      { items: [['clean', 'ea'], ['read', 'ea'], ['eat', 'ea'], ['bread', 'ea']], odd: 'bread' },
+      { items: [['cold', 'o'], ['old', 'o'], ['hold', 'o'], ['hot', 'o']], odd: 'hot' },
+      { items: [['fly', 'y'], ['sky', 'y'], ['cry', 'y'], ['happy', 'y']], odd: 'happy' },
+      { items: [['near', 'ear'], ['hear', 'ear'], ['dear', 'ear'], ['bear', 'ear']], odd: 'bear' },
+      { items: [['snow', 'ow'], ['slow', 'ow'], ['show', 'ow'], ['cow', 'ow']], odd: 'cow' },
+      { items: [['walk', 'al'], ['talk', 'al'], ['ball', 'al'], ['shall', 'al']], odd: 'shall' },
+      { items: [['warm', 'ar'], ['farm', 'ar'], ['car', 'ar'], ['star', 'ar']], odd: 'star' },
+      { items: [['cloud', 'ou'], ['mouse', 'ou'], ['house', 'ou'], ['soup', 'ou']], odd: 'soup' },
+      { items: [['boy', 'oy'], ['toy', 'oy'], ['joy', 'oy'], ['lawyer', 'oy']], odd: 'lawyer' },
+      { items: [['moon', 'oo'], ['soon', 'oo'], ['noon', 'oo'], ['flood', 'oo']], odd: 'flood' },
+      { items: [['cap', 'a'], ['hat', 'a'], ['bat', 'a'], ['water', 'a']], odd: 'water' },
+      { items: [['kind', 'i'], ['find', 'i'], ['mind', 'i'], ['wind', 'i']], odd: 'wind' },
+      { items: [['live', 'i'], ['give', 'i'], ['sit', 'i'], ['five', 'i']], odd: 'five' },
+      { items: [['head', 'ea'], ['bread', 'ea'], ['weather', 'ea'], ['seat', 'ea']], odd: 'seat' },
+      { items: [['foot', 'oo'], ['wood', 'oo'], ['good', 'oo'], ['boot', 'oo']], odd: 'boot' },
+      { items: [['coat', 'oa'], ['boat', 'oa'], ['goat', 'oa'], ['broad', 'oa']], odd: 'broad' },
+      { items: [['rain', 'ai'], ['train', 'ai'], ['paint', 'ai'], ['said', 'ai']], odd: 'said' },
+      { items: [['bird', 'ir'], ['girl', 'ir'], ['shirt', 'ir'], ['fire', 'ir']], odd: 'fire' },
+      { items: [['fork', 'or'], ['short', 'or'], ['corn', 'or'], ['work', 'or']], odd: 'work' },
+      { items: [['lake', 'a'], ['take', 'a'], ['bake', 'a'], ['snake', 'a']], odd: 'snake' },
+      { items: [['desk', 'e'], ['best', 'e'], ['rest', 'e'], ['pretty', 'e']], odd: 'pretty' },
+      { items: [['sing', 'n'], ['king', 'n'], ['bring', 'n'], ['sun', 'n']], odd: 'sun' },
+      { items: [['rose', 's'], ['nose', 's'], ['close', 's'], ['lose', 's']], odd: 'lose' },
+      { items: [['hand', 'a'], ['land', 'a'], ['sand', 'a'], ['want', 'a']], odd: 'want' },
+      { items: [['room', 'oo'], ['zoo', 'oo'], ['pool', 'oo'], ['blood', 'oo']], odd: 'blood' },
+      { items: [['time', 'i'], ['line', 'i'], ['fine', 'i'], ['thin', 'i']], odd: 'thin' },
+      { items: [['hill', 'i'], ['pill', 'i'], ['fill', 'i'], ['smile', 'i']], odd: 'smile' }
+    ];
+
+    function underlinePart(word, part) {
+      const lowerW = word.toLowerCase();
+      const lowerP = part.toLowerCase();
+      const idx = lowerW.lastIndexOf(lowerP);
+      if (idx === -1) return `<span class="pron-u">${word}</span>`;
+      const before = word.slice(0, idx);
+      const target = word.slice(idx, idx + part.length);
+      const after = word.slice(idx + part.length);
+      return `${before}<span class="pron-u font-black text-sky-700">${target}</span>${after}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildPronunciationBank() {
+      return PRONUNCIATION_RAW.map((entry, idx) => {
+        const shuffled = shuffleArray(entry.items);
+        const optionMap = {};
+        const options = shuffled.map(([word, part]) => {
+          const htmlLabel = underlinePart(word, part);
+          optionMap[word] = htmlLabel;
+          return word;
+        });
+        return {
+          id: idx + 1,
+          type: 'mcq',
+          points: 10,
+          prompt: '🗣️ Chọn từ có phần <span class="pron-u text-sky-700">gạch chân</span> phát âm KHÁC với các từ còn lại:',
+          pronItems: shuffled.map(([word, part]) => underlinePart(word, part)),
+          optionLabels: optionMap,
+          speak: shuffled.map(([word]) => word).join(', '),
+          options,
+          answer: entry.odd
+        };
+      });
+    }
+
+    const PRONUNCIATION_BANK = buildPronunciationBank();
 
     // ================== TRẠNG THÁI ỨNG DỤNG ==================
     const state = {
@@ -523,7 +587,14 @@
       state.answers = {};
       state.currentIndex = 0;
       state.secondsLeft = 1800;
-      state.questions = PRONUNCIATION_BANK.map(q => ({ ...q }));
+      state.questions = PRONUNCIATION_BANK.map(q => {
+        const shuffledOptions = [...q.options];
+        for (let i = shuffledOptions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+        }
+        return { ...q, options: shuffledOptions };
+      });
       beginQuizScreen('🗣️ Phát âm (40 câu)');
     }
 
@@ -578,10 +649,12 @@
     function updateHud() {
       const mins = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
       const secs = String(state.secondsLeft % 60).padStart(2, '0');
+      const total = state.questions.length;
+      const done = Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
       document.getElementById('hudTimer').textContent = `${mins}:${secs}`;
-      document.getElementById('hudScore').textContent = `⭐ Score: ${calculateScore()}`;
+      document.getElementById('hudScore').textContent = `🔒 Đã làm: ${done}/${total}`;
 
-      const pct = state.questions.length ? ((state.currentIndex + 1) / state.questions.length) * 80 + 8 : 10;
+      const pct = total ? ((state.currentIndex + 1) / total) * 80 + 8 : 10;
       document.getElementById('turtleRunner').style.left = `${Math.min(86, pct)}%`;
     }
 
@@ -599,6 +672,13 @@
       const saved = state.answers[state.currentIndex] || '';
 
       let html = `<p class="text-lg font-extrabold text-slate-900">${q.prompt}</p>`;
+      if (q.pronItems && q.pronItems.length) {
+        html += `<div class="flex flex-wrap gap-2.5 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-lg font-bold text-slate-900">`;
+        q.pronItems.forEach((itemHtml, idx) => {
+          html += `<span class="px-3 py-1 rounded-xl bg-white border border-sky-200 shadow-2xs">${String.fromCharCode(65 + idx)}. ${itemHtml}</span>`;
+        });
+        html += `</div>`;
+      }
       if (q.passage) {
         html += `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-slate-800 leading-relaxed">${q.passage}</div>`;
       }
@@ -608,13 +688,14 @@
         const optIcons = ['🐚', '🐠', '🦀', '⭐'];
         q.options.forEach((opt, i) => {
           const active = saved === opt;
+          const displayLabel = q.optionLabels?.[opt] || opt;
           html += `
             <button type="button" onclick="setAnswer('${opt.replace(/'/g, "\\'")}')"
               class="p-3.5 rounded-2xl border-2 text-left font-bold transition ${
                 active ? 'border-sky-600 bg-sky-50 text-sky-950' : 'border-slate-200 bg-white hover:border-sky-300'
               }">
               <span class="mr-1.5 text-sky-600">${String.fromCharCode(65 + i)}.</span>
-              <span class="mr-1.5">${optIcons[i % optIcons.length]}</span>${opt}
+              <span class="mr-1.5">${optIcons[i % optIcons.length]}</span>${displayLabel}
             </button>`;
         });
         html += `</div>`;
@@ -702,6 +783,7 @@
 
       document.getElementById('quizScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('hudScore').textContent = `⭐ Score: ${score}`;
       document.getElementById('resultSummary').textContent =
         `🐢 ${getStudentLabel()} • 🏆 Điểm số: ${score}/${maxScore} điểm`;
 
