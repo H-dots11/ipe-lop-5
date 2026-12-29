@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPV TIẾNG VIỆT LỚP 5 Theo (GDPT 2026)</title>
+  <style>
+    :root {
+      --bg: #eef5fc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --indigo: #4f46e5;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 45%, #f8fafc 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 14px 86px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 18px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.08);
+    }
+    .update-badge {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border: 2px solid #facc15;
+    }
+    .brand h1 { margin: 0; font-size: clamp(17px, 2.4vw, 23px); }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 11px; padding: 9px 14px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      min-height: 40px;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .btn-cyan { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-orange { background: #ea580c; border-color: #ea580c; color: #fff; }
+    .btn-soft { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+
+    /* Lobby */
+    .lobby { margin-top: 16px; display: grid; gap: 14px; }
+    .profile-card, .exam-card {
+      background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 18px; padding: 16px;
+    }
+    .profile-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px;
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      border: 1px solid var(--line); background: #f8fafc; color: var(--ink);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .exams-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .exam-tile {
+      border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; background: #f8fafc;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .exam-tile.hidden-pair { opacity: 0.72; border-style: dashed; background: #f1f5f9; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #e0f2fe; color: var(--blue-dark); }
+    .tag-mode { background: #eef2ff; color: var(--indigo); }
+    .tag-vis-show { background: #dcfce7; color: #166534; }
+    .tag-vis-hide { background: #fef3c7; color: #92400e; }
+    .exam-tile h3 { margin: 2px 0 4px; font-size: 16px; }
+    .exam-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .tile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Arena */
+    .arena { margin-top: 16px; display: none; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
+    .arena.active { display: grid; }
+    .hud {
+      background: linear-gradient(160deg, #06b6d4 0%, #0284c7 55%, #1d4ed8 100%);
+      color: #fff; border-radius: 22px; padding: 22px 16px; text-align: center;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.25);
+    }
+    .hud-done { font-weight: 800; font-size: 15px; margin-bottom: 14px; }
+    .chevron-timer {
+      background: rgba(255, 255, 255, 0.2);
+      clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%, 12% 50%);
+      padding: 14px 10px; font-size: 28px; font-weight: 900; letter-spacing: 0.04em;
+      margin: 0 auto 14px;
+    }
+    .hud-sub { font-size: 13px; opacity: 0.95; margin-bottom: 10px; }
+    .hud-score { font-size: 13px; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; font-weight: 700; }
+    .hud .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+    .quiz-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 20px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+    .quiz-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quiz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .pill { background: #e0f2fe; color: var(--blue-dark); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .passage-box {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 14px; font-size: 14.5px; line-height: 1.6;
+    }
+    .passage-title { font-weight: 800; color: var(--blue-dark); margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .q-stage { transition: opacity 0.18s ease, transform 0.18s ease; }
+    .q-stage.swap { opacity: 0; transform: translateX(12px); }
+    .q-text { font-size: clamp(17px, 2.2vw, 21px); font-weight: 800; line-height: 1.45; margin: 6px 0 16px; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .opt {
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      border: 1.5px solid var(--line); border-radius: 15px; padding: 14px;
+      background: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .opt:hover { border-color: var(--blue); background: #f0f9ff; }
+    .opt.selected { border-color: var(--blue); background: #e0f2fe; }
+    .opt.correct { border-color: var(--ok); background: #dcfce7; color: #14532d; }
+    .opt.wrong { border-color: var(--bad); background: #fee2e2; color: #7f1d1d; }
+    .opt-key {
+      width: 30px; height: 30px; flex: 0 0 30px; border-radius: 9px;
+      display: grid; place-items: center; background: #eff6ff; color: var(--blue-dark); font-weight: 900;
+    }
+    .essay-box { display: none; margin-top: 10px; }
+    .essay-box textarea {
+      width: 100%; min-height: 150px; padding: 12px; border-radius: 14px;
+      border: 1.5px solid var(--line); font-size: 15px; line-height: 1.55; font-family: inherit;
+    }
+    .rubric-box {
+      margin-top: 10px; background: #fefce8; border: 1px solid #fde047; border-radius: 12px;
+      padding: 12px 14px; font-size: 13.5px; line-height: 1.5;
+    }
+    .explain {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: #f8fafc; border-left: 4px solid var(--indigo); font-size: 14px; display: none;
+    }
+    .quiz-foot {
+      margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; display: flex; gap: 12px; align-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (max-width: 820px) {
+      .arena.active { grid-template-columns: 1fr; }
+      .opts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="update-badge">UPDATE 1</div>
+      <div class="brand">
+        <div class="logo">IPV</div>
+        <div>
+          <h1>IPV TIẾNG VIỆT LỚP 5 Theo (GDPT 2026)</h1>
+          <p id="deckStatus">8 đề (4 khung × 2 bản: 1 Hiện / 1 Ẩn) • Đọc hiểu ngữ liệu ngoài &amp; Làm văn theo SGK</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Điều hướng hệ sinh thái">
+        <a class="btn" href="./">Sang IPE</a>
+        <a class="btn" href="ipt_toan_lop_5.html">Sang IPT</a>
+        <button class="btn btn-cyan" id="backLobbyBtn" type="button" style="display:none;">Danh sách đề</button>
+        <button class="btn" id="toggleHiddenBtn" type="button">Hiện cả bản Ẩn</button>
+      </nav>
+    </header>
+
+    <section class="lobby" id="lobby">
+      <div class="profile-card">
+        <div class="profile-grid">
+          <div class="field">
+            <label for="studentName">Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Trần Gia Hưng" />
+          </div>
+          <div class="field">
+            <label for="studentSchool">Trường / Lớp</label>
+            <input id="studentSchool" placeholder="Ví dụ: TH Hòa Cường - 5/2" />
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-card">
+        <div class="section-head">
+          <strong>Bộ 8 đề IPV Tiếng Việt Lớp 5 (2 Giữa HK2 + 2 Cuối HK2 • Mỗi đề 2 bản: 1 Hiện / 1 Ẩn)</strong>
+          <span id="pairSummary" style="font-size:13px;color:#475569;">Đang hiển thị: 4 bản Hiện</span>
+        </div>
+        <div class="filter-row">
+          <button class="chip active" type="button" data-filter="all">Tất cả (8 đề)</button>
+          <button class="chip" type="button" data-filter="mid">Giữa HK2</button>
+          <button class="chip" type="button" data-filter="end">Cuối HK2</button>
+          <button class="chip" type="button" data-filter="reading">Đọc hiểu (ngoài SGK)</button>
+          <button class="chip" type="button" data-filter="writing">Làm văn (theo SGK)</button>
+        </div>
+        <div class="exams-grid" id="examsGrid"></div>
+      </div>
+    </section>
+
+    <section class="arena" id="arena">
+      <aside class="hud">
+        <div class="hud-done" id="hudDone">Đã làm: 0/15</div>
+        <div class="chevron-timer" id="timerText">35:00</div>
+        <div class="hud-sub" id="hudStudent">Học sinh IPV</div>
+        <div class="hud-score" id="hudBest">Kỷ lục: --/15</div>
+        <button class="btn" id="togglePairBtn" type="button">Đổi sang bản Ẩn/Hiện</button>
+        <button class="btn" id="reviewWrongBtn" type="button" style="display:none;">Ôn câu sai</button>
+        <button class="btn" id="retryBtn" type="button">Làm lại đề</button>
+      </aside>
+
+      <main class="quiz-card">
+        <div class="quiz-top">
+          <div class="quiz-meta">
+            <span class="pill" id="examBadge">ĐỀ 1 • GIỮA HK2 • ĐỌC HIỂU</span>
+            <span id="qCounter">Câu 1/15 • 10 điểm</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-cyan" id="speakBtn" type="button">Nghe đọc</button>
+            <button class="btn btn-orange" id="submitBtn" type="button">Nộp bài</button>
+          </div>
+        </div>
+
+        <div class="passage-box" id="passageBox">
+          <div class="passage-title" id="passageTitle">NGỮ LIỆU ĐỌC HIỂU (NGOÀI SGK)</div>
+          <div id="passageText"></div>
+        </div>
+
+        <div class="q-stage" id="qStage">
+          <div class="q-text" id="qText"></div>
+          <div class="opts" id="optsBox"></div>
+          <div class="essay-box" id="essayBox">
+            <textarea id="essayInput" placeholder="Viết bài làm văn theo yêu cầu SGK GDPT 2026 tại đây..."></textarea>
+            <div class="rubric-box" id="rubricBox"></div>
+          </div>
+          <div class="explain" id="explainBox"></div>
+        </div>
+
+        <div class="quiz-foot">
+          <button class="btn" id="prevBtn" type="button">← Câu trước</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">Câu tiếp →</button>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="dock" id="dock">Sẵn sàng làm bài</div>
+
+  <script>
+    const STORAGE_KEY = "ipv_gdpt2026_8decks_state";
+
+    const PASSAGES = {
+      readMid1: {
+        title: "NGỮ LIỆU NGOÀI SGK • MÙA GIÓ CHƯỚNG Ở XÓM BIỂN",
+        text: "Khi những cơn gió chướng đầu tiên lướt qua rặng phi lao, xóm biển lại rộn ràng tiếng lưới kéo. Người dân không chỉ đọc con nước qua màu mây mà còn giữ gìn từng dải san hô ven bờ như giữ báu vật của con cháu."
+      },
+      readMid2: {
+        title: "NGỮ LIỆU NGOÀI SGK • THƯ VIỆN XE ĐẠP XANH",
+        text: "Mỗi sáng thứ Bảy, chiếc xe đạp chở đầy sách cũ lại dừng trước sân nhà văn hóa thôn. Những trang truyện về thiên nhiên và lòng tử tế mở ra cho lũ trẻ một thế giới rộng lớn không tốn một đồng phí."
+      },
+      readEnd1: {
+        title: "NGỮ LIỆU NGOÀI SGK • DÒNG SÔNG TRONG KÝ ỨC",
+        text: "Dòng sông quê tôi hiền hòa như dải lụa vắt ngang cánh đồng. Dưới bóng tre già, tiếng mái chèo khua nước đều đặn gợi nhớ bao mùa gặt hái và sự gắn bó của xóm làng."
+      },
+      readEnd2: {
+        title: "NGỮ LIỆU NGOÀI SGK • NGƯỜI GIỮ VƯỜN CÂY THUỐC NAM",
+        text: "Ở góc trạm y tế xã, luống húng chanh, sả, tía tô xanh mướt quanh năm. Bác y sĩ kiên nhẫn hướng dẫn bà con cách trồng và chăm sóc cây xanh để bảo vệ sức khỏe cộng đồng."
+      }
+    };
+
+    function readingQuestions(prefix, pKey) {
+      const p = PASSAGES[pKey];
+      return [
+        [`[${prefix}] Ý chính của đoạn văn trên là gì?`, ["Ca ngợi vẻ đẹp và trách nhiệm gìn giữ", "Kể chuyện đi du lịch xa", "Hướng dẫn nấu ăn", "Mô tả thời tiết bão lũ"], 0, "Đoạn văn nhấn mạnh vẻ đẹp và ý thức giữ gìn."],
+        [`[${prefix}] Từ ngữ nào gợi hình ảnh sinh động nhất trong đoạn?`, ["Rộn ràng tiếng lưới kéo", "Hôm qua", "Một số", "Vì vậy"], 0, "Cụm từ gợi âm thanh và nhịp sống."],
+        [`[${prefix}] Biện pháp nghệ thuật nổi bật ở câu mở đầu là gì?`, ["So sánh / Nhân hóa", "Liệt kê số liệu", "Điệp từ phủ định", "Câu hỏi tu từ"], 0, "Tác giả dùng hình ảnh giàu sức gợi."],
+        [`[${prefix}] Câu văn trong ngữ liệu chủ yếu dùng để làm gì?`, ["Miêu tả và bộc lộ cảm xúc", "Ra lệnh", "Lập bảng thống kê", "Kêu gọi mua hàng"], 0, "Văn bản thuộc mạch kể - tả giàu cảm xúc."],
+        [`[${prefix}] Từ đồng nghĩa gần nhất với 'gìn giữ' là:`, ["Bảo vệ", "Phá bỏ", "Lãng quên", "Bỏ mặc"], 0, "'Gìn giữ' đồng nghĩa với 'bảo vệ'."],
+        [`[${prefix}] Thái độ của nhân vật trong đoạn thể hiện điều gì?`, ["Trân trọng và có trách nhiệm", "Thờ ơ", "Nóng vội", "Bi quan"], 0, "Hành động chăm sóc thể hiện sự trân trọng."],
+        [`[${prefix}] Kết từ thích hợp nối hai vế có quan hệ tăng tiến là:`, ["Không những ... mà còn ...", "Nếu ... thì ...", "Tuy ... nhưng ...", "Vì ... nên ..."], 0, "'Không những... mà còn...' biểu thị quan hệ tăng tiến."],
+        [`[${prefix}] Dấu gạch ngang trong văn bản thường dùng để:`, ["Đánh dấu lời nói hoặc giải thích", "Thay dấu chấm hết câu", "Tách hai vế câu ghép đẳng lập", "Viết tắt tên riêng"], 0, "Dấu gạch ngang có chức năng chú thích/liệt kê."],
+        [`[${prefix}] Chủ ngữ trong câu 'Những trang truyện mở ra thế giới mới.' là:`, ["Những trang truyện", "mở ra thế giới mới", "thế giới mới", "truyện"], 0, "Chủ ngữ trả lời cho câu hỏi 'Cái gì?'."],
+        [`[${prefix}] Từ 'xanh mướt' thuộc từ loại nào?`, ["Tính từ", "Danh từ", "Động từ", "Quan hệ từ"], 0, "'Xanh mướt' chỉ mức độ màu sắc."],
+        [`[${prefix}] Thông điệp gửi tới học sinh lớp 5 qua ngữ liệu là:`, ["Sống có ý thức với cộng đồng", "Chỉ học thuộc lòng", "Tránh tham gia hoạt động tập thể", "Không cần đọc sách"], 0, "Bài đọc hướng tới lối sống tích cực."],
+        [`[${prefix}] Cặp đại từ xưng hô phù hợp với tình cảm thân mật là:`, ["Bác - cháu", "Ngài - hạ thần", "Bệ hạ - khanh", "Quý vị - chúng tôi"], 0, "Phù hợp ngữ cảnh gia đình, xóm làng."],
+        [`[${prefix}] Câu nào là câu cảm?`, ["Đẹp biết bao!", "Hôm nay trời nắng.", "Em hãy mở sách.", "Vì sao mưa?"], 0, "Câu cảm bộc lộ trực tiếp cảm xúc."],
+        [`[${prefix}] Khi tóm tắt ngữ liệu ngoài SGK, cần:`, ["Giữ đúng ý chính, ngắn gọn", "Sao chép nguyên văn toàn bộ", "Thêm chi tiết bịa đặt", "Bỏ hết tên sự vật"], 0, "Tóm tắt cần trung thực và cô đọng."],
+        [`[${prefix}] Nghĩa của từ 'báu vật' trong ngữ cảnh là:`, ["Thứ vô cùng quý giá", "Đồ bỏ đi", "Dụng cụ đo đạc", "Tiền lẻ"], 0, "'Báu vật' chỉ điều rất đáng trân quý."]
+      ];
+    }
+
+    function writingQuestions(prefix, topic, rubric) {
+      const base = [
+        [`[${prefix}] Yêu cầu trọng tâm của bài làm văn (${topic}) là gì?`, ["Đúng thể loại, đủ 3 phần, có cảm xúc", "Viết thật ngắn 1 câu", "Chỉ liệt kê gạch đầu dòng", "Không cần mở bài"], 0, "Bài văn SGK lớp 5 cần mở - thân - kết rõ ràng."],
+        [`[${prefix}] Mở bài gián tiếp có tác dụng gì?`, ["Dẫn dắt tự nhiên, tạo hứng thú", "Lặp lại nguyên văn đề bài", "Thay thế toàn bộ thân bài", "Kết thúc câu chuyện"], 0, "Mở bài gián tiếp giúp bài viết hấp dẫn."],
+        [`[${prefix}] Trong thân bài tả người/cảnh, nên sắp xếp theo trình tự nào?`, ["Từ khái quát đến chi tiết hoặc không gian", "Ngẫu nhiên không liên kết", "Đảo lộn thời gian khó hiểu", "Chỉ chép định nghĩa"], 0, "Trình tự hợp lý giúp người đọc dễ hình dung."],
+        [`[${prefix}] Kết bài mở rộng thường thể hiện điều gì?`, ["Suy nghĩ, bài học hoặc lời hứa", "Đặt câu hỏi bỏ ngỏ không đáp án", "Chép lại đề bài", "Liệt kê giá cả"], 0, "Kết bài mở rộng nâng tầm ý nghĩa bài viết."],
+        [`[${prefix}] Để câu văn giàu hình ảnh, em nên dùng:`, ["Hình ảnh so sánh, nhân hóa", "Từ ngữ tối nghĩa", "Câu cụt thiếu chủ ngữ", "Viết tắt tùy tiện"], 0, "So sánh, nhân hóa làm bài văn sinh động."],
+        [`[${prefix}] Khi viết đoạn văn nêu ý kiến, câu chủ đề thường đặt ở:`, ["Đầu đoạn hoặc cuối đoạn", "Giữa từ ngữ", "Trong ngoặc đơn", "Tiêu đề trang"], 0, "Câu chủ đề định hướng nội dung đoạn."],
+        [`[${prefix}] Dấu phẩy trong câu ghép có tác dụng:`, ["Ngăn cách các vế câu hoặc thành phần phụ", "Kết thúc đoạn văn", "Thay dấu chấm hỏi", "Báo hiệu lời thoại"], 0, "Dấu phẩy giúp ngắt nhịp hợp lý."],
+        [`[${prefix}] Từ nối nào phù hợp để chuyển ý sang luận điểm mới?`, ["Bên cạnh đó,", "Ê,", "À mà,", "Chắc là,"], 0, "'Bên cạnh đó,' là từ chuyển ý chuẩn mực."],
+        [`[${prefix}] Lỗi thường gặp khi viết bài văn tả cảnh là:`, ["Liệt kê khô khan, thiếu cảm xúc", "Dùng từ gợi tả", "Chia đoạn rõ ràng", "Có hình ảnh liên tưởng"], 0, "Cần kết hợp tả với bộc lộ tình cảm."],
+        [`[${prefix}] Bước quan trọng nhất sau khi viết xong bài văn là:`, ["Đọc lại, soát lỗi chính tả và diễn đạt", "Gập vở không kiểm tra", "Xóa hết mở bài", "Đổi sang đề khác"], 0, "Soát lỗi giúp hoàn thiện bài làm."],
+        [`[${prefix}] Viết đoạn văn ngắn (5-7 câu) trình bày ý kiến về ${topic}.`, ["Bài tự luận theo rubric SGK", "Chọn A nếu đã làm", "Chọn B nếu đã làm", "Chọn C nếu đã làm"], 0, rubric],
+        [`[${prefix}] Lập dàn ý chi tiết cho đề văn ${topic}.`, ["Bài tự luận theo rubric SGK", "Chọn A nếu đã làm", "Chọn B nếu đã làm", "Chọn C nếu đã làm"], 0, rubric],
+        [`[${prefix}] Viết đoạn mở bài và kết bài cho đề ${topic}.`, ["Bài tự luận theo rubric SGK", "Chọn A nếu đã làm", "Chọn B nếu đã làm", "Chọn C nếu đã làm"], 0, rubric],
+        [`[${prefix}] Viết 2 câu có sử dụng biện pháp so sánh về ${topic}.`, ["Bài tự luận theo rubric SGK", "Chọn A nếu đã làm", "Chọn B nếu đã làm", "Chọn C nếu đã làm"], 0, rubric],
+        [`[${prefix}] Hoàn chỉnh bài văn theo yêu cầu SGK GDPT 2026.`, ["Bài tự luận theo rubric SGK", "Chọn A nếu đã làm", "Chọn B nếu đã làm", "Chọn C nếu đã làm"], 0, rubric]
+      ];
+      return base.map((item, idx) => idx >= 10 ? { ...item, isEssay: true, rubric } : item);
+    }
+
+    const EXAMS = [
+      { id: "mid-r-show", pair: "mid-r", period: "mid", mode: "reading", visibility: "show", badge: "ĐỀ 1 • GIỮA HK2 • ĐỌC HIỂU (NGOÀI SGK)", title: "Đề 1 (Hiện) – Đọc hiểu Giữa HK2", passageKey: "readMid1", questions: readingQuestions("Đ1-Hiện", "readMid1") },
+      { id: "mid-r-hide", pair: "mid-r", period: "mid", mode: "reading", visibility: "hide", badge: "ĐỀ 1 • GIỮA HK2 • ĐỌC HIỂU (ẨN)", title: "Đề 1 (Ẩn) – Đọc hiểu Giữa HK2", passageKey: "readMid1", questions: readingQuestions("Đ1-Ẩn", "readMid1") },
+
+      { id: "mid-w-show", pair: "mid-w", period: "mid", mode: "writing", visibility: "show", badge: "ĐỀ 2 • GIỮA HK2 • LÀM VĂN (THEO SGK)", title: "Đề 2 (Hiện) – Làm văn Giữa HK2", passageKey: null, topic: "Tả người thân hoặc thầy cô", rubric: "Đủ 3 phần (Mở - Thân - Kết), tả ngoại hình gắn với hoạt động và tình cảm.", questions: writingQuestions("Đ2-Hiện", "Tả người thân / thầy cô", "Đủ 3 phần, có chi tiết ngoại hình - hoạt động - cảm xúc.") },
+      { id: "mid-w-hide", pair: "mid-w", period: "mid", mode: "writing", visibility: "hide", badge: "ĐỀ 2 • GIỮA HK2 • LÀM VĂN (ẨN)", title: "Đề 2 (Ẩn) – Làm văn Giữa HK2", passageKey: null, topic: "Tả người thân hoặc thầy cô", rubric: "Bản dự phòng: nhấn mạnh hình ảnh so sánh và kết bài mở rộng.", questions: writingQuestions("Đ2-Ẩn", "Tả người thân / thầy cô", "Bản dự phòng: nhấn mạnh hình ảnh so sánh và kết bài mở rộng.") },
+
+      { id: "end-r-show", pair: "end-r", period: "end", mode: "reading", visibility: "show", badge: "ĐỀ 3 • CUỐI HK2 • ĐỌC HIỂU (NGOÀI SGK)", title: "Đề 3 (Hiện) – Đọc hiểu Cuối HK2", passageKey: "readEnd1", questions: readingQuestions("Đ3-Hiện", "readEnd1") },
+      { id: "end-r-hide", pair: "end-r", period: "end", mode: "reading", visibility: "hide", badge: "ĐỀ 3 • CUỐI HK2 • ĐỌC HIỂU (ẨN)", title: "Đề 3 (Ẩn) – Đọc hiểu Cuối HK2", passageKey: "readEnd2", questions: readingQuestions("Đ3-Ẩn", "readEnd2") },
+
+      { id: "end-w-show", pair: "end-w", period: "end", mode: "writing", visibility: "show", badge: "ĐỀ 4 • CUỐI HK2 • LÀM VĂN (THEO SGK)", title: "Đề 4 (Hiện) – Làm văn Cuối HK2", passageKey: null, topic: "Tả phong cảnh quê hương hoặc viết bài nêu ý kiến", rubric: "Trình bày mạch lạc, dùng từ nối chuyển ý, đảm bảo chính tả GDPT 2026.", questions: writingQuestions("Đ4-Hiện", "Tả cảnh / Nêu ý kiến", "Trình bày mạch lạc, dùng từ nối chuyển ý, đảm bảo chính tả.") },
+      { id: "end-w-hide", pair: "end-w", period: "end", mode: "writing", visibility: "hide", badge: "ĐỀ 4 • CUỐI HK2 • LÀM VĂN (ẨN)", title: "Đề 4 (Ẩn) – Làm văn Cuối HK2", passageKey: null, topic: "Tả phong cảnh quê hương hoặc viết bài nêu ý kiến", rubric: "Bản dự phòng: tăng yêu cầu dẫn chứng thực tế và liên hệ bản thân.", questions: writingQuestions("Đ4-Ẩn", "Tả cảnh / Nêu ý kiến", "Bản dự phòng: tăng yêu cầu dẫn chứng thực tế và liên hệ bản thân.") }
+    ];
+
+    const state = {
+      name: "", school: "",
+      examId: "mid-r-show",
+      qIndex: 0,
+      filter: "all",
+      showHiddenInLobby: false,
+      answers: {},
+      essays: {},
+      submitted: {},
+      bestScores: {},
+      reviewWrongOnly: false,
+      secondsLeft: 2100,
+      inArena: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved) Object.assign(state, saved);
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function currentExam() {
+      return EXAMS.find(e => e.id === state.examId) || EXAMS[0];
+    }
+
+    function renderLobby() {
+      document.getElementById("studentName").value = state.name || "";
+      document.getElementById("studentSchool").value = state.school || "";
+
+      const filtered = EXAMS.filter(ex => {
+        if (!state.showHiddenInLobby && ex.visibility === "hide") return false;
+        if (state.filter === "mid") return ex.period === "mid";
+        if (state.filter === "end") return ex.period === "end";
+        if (state.filter === "reading") return ex.mode === "reading";
+        if (state.filter === "writing") return ex.mode === "writing";
+        return true;
+      });
+
+      document.getElementById("pairSummary").textContent = state.showHiddenInLobby
+        ? "Đang hiển thị: 8/8 bản (Hiện + Ẩn)"
+        : "Đang hiển thị: 4 bản Hiện (bấm 'Hiện cả bản Ẩn' để mở 4 bản Ẩn)";
+
+      const grid = document.getElementById("examsGrid");
+      grid.innerHTML = filtered.map(ex => {
+        const ans = state.answers[ex.id] || {};
+        const done = Object.keys(ans).length;
+        const best = state.bestScores[ex.id];
+        const isHide = ex.visibility === "hide";
+        return `
+          <div class="exam-tile ${isHide ? "hidden-pair" : ""}">
+            <div>
+              <div class="badges">
+                <span class="tag">${ex.period === "mid" ? "GIỮA HK2" : "CUỐI HK2"}</span>
+                <span class="tag tag-mode">${ex.mode === "reading" ? "ĐỌC HIỂU (NGOÀI SGK)" : "LÀM VĂN (SGK)"}</span>
+                <span class="tag ${isHide ? "tag-vis-hide" : "tag-vis-show"}">${isHide ? "ẨN" : "HIỆN"}</span>
+              </div>
+              <h3>${ex.title}</h3>
+              <div class="exam-sub">15 mục • Đã làm: ${done}/15${best !== undefined ? ` • Kỷ lục: ${best}/15` : ""}</div>
+            </div>
+            <div class="tile-actions">
+              <button class="btn btn-primary" type="button" data-open="${ex.id}">Vào làm bài</button>
+              <button class="btn btn-soft" type="button" data-swap="${ex.id}">Đổi Hiện/Ẩn</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openExam(btn.dataset.open));
+      });
+      grid.querySelectorAll("[data-swap]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = EXAMS.find(e => e.id === btn.dataset.swap);
+          if (!target) return;
+          const twin = EXAMS.find(e => e.pair === target.pair && e.id !== target.id);
+          if (twin) {
+            state.showHiddenInLobby = true;
+            openExam(twin.id);
+          }
+        });
+      });
+    }
+
+    function openExam(examId) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.examId = examId;
+      state.qIndex = 0;
+      state.reviewWrongOnly = false;
+      state.inArena = true;
+      saveState();
+      syncView();
+    }
+
+    function getQuestionIndices() {
+      const ex = currentExam();
+      const all = ex.questions.map((_, i) => i);
+      if (!state.submitted[ex.id] || !state.reviewWrongOnly) return all;
+      const ans = state.answers[ex.id] || {};
+      const wrong = all.filter((q, i) => !q.isEssay && ans[i] !== q[2]);
+      return wrong.length ? wrong : all;
+    }
+
+    function renderArena(animate = false) {
+      const ex = currentExam();
+      const indices = getQuestionIndices();
+      if (state.qIndex >= indices.length) state.qIndex = 0;
+      const realIdx = indices[state.qIndex];
+      const item = ex.questions[realIdx];
+      const isEssay = !!item.isEssay;
+
+      const ansMap = state.answers[ex.id] || {};
+      const essayMap = state.essays[ex.id] || {};
+      const isSub = !!state.submitted[ex.id];
+      const doneCount = Object.keys(ansMap).length;
+      const best = state.bestScores[ex.id];
+
+      document.getElementById("hudDone").textContent = `Đã làm: ${doneCount}/15`;
+      document.getElementById("hudStudent").textContent = state.name ? `${state.name} • Học sinh IPV` : "Học sinh IPV";
+      document.getElementById("hudBest").textContent = best !== undefined ? `Kỷ lục: ${best}/15` : "Kỷ lục: --/15";
+      document.getElementById("examBadge").textContent = ex.badge;
+      document.getElementById("qCounter").textContent = `Câu ${realIdx + 1}/15 • 10 điểm`;
+      document.getElementById("reviewWrongBtn").style.display = isSub ? "block" : "none";
+      document.getElementById("reviewWrongBtn").textContent = state.reviewWrongOnly ? "Xem đủ 15 câu" : "Ôn câu sai";
+
+      const pBox = document.getElementById("passageBox");
+      if (ex.passageKey && PASSAGES[ex.passageKey]) {
+        pBox.style.display = "block";
+        document.getElementById("passageTitle").textContent = PASSAGES[ex.passageKey].title;
+        document.getElementById("passageText").textContent = PASSAGES[ex.passageKey].text;
+      } else {
+        pBox.style.display = "none";
+      }
+
+      const stage = document.getElementById("qStage");
+      const apply = () => {
+        const qText = isEssay ? item[0] : item[0];
+        document.getElementById("qText").textContent = qText;
+
+        const optsBox = document.getElementById("optsBox");
+        const essayBox = document.getElementById("essayBox");
+        const exp = document.getElementById("explainBox");
+
+        if (isEssay) {
+          optsBox.style.display = "none";
+          essayBox.style.display = "block";
+          const ta = document.getElementById("essayInput");
+          ta.value = essayMap[realIdx] || "";
+          ta.oninput = () => {
+            essayMap[realIdx] = ta.value;
+            state.essays[ex.id] = essayMap;
+            if (ta.value.trim().length >= 10) ansMap[realIdx] = 0;
+            state.answers[ex.id] = ansMap;
+            saveState();
+          };
+          document.getElementById("rubricBox").innerHTML = `<strong>Tiêu chí chấm (SGK GDPT 2026):</strong> ${item.rubric}`;
+          exp.style.display = isSub ? "block" : "none";
+          exp.innerHTML = `<strong>Gợi ý làm bài:</strong> ${item.rubric}`;
+        } else {
+          essayBox.style.display = "none";
+          optsBox.style.display = "grid";
+          const opts = item[1];
+          const correctIdx = item[2];
+          const explain = item[3];
+          const keys = ["A", "B", "C", "D"];
+
+          optsBox.innerHTML = opts.map((opt, idx) => {
+            let cls = "opt";
+            if (isSub) {
+              if (idx === correctIdx) cls += " correct";
+              else if (ansMap[realIdx] === idx) cls += " wrong";
+            } else if (ansMap[realIdx] === idx) {
+              cls += " selected";
+            }
+            return `<button class="${cls}" type="button" data-idx="${idx}"><span class="opt-key">${keys[idx]}</span><span>${opt}</span></button>`;
+          }).join("");
+
+          optsBox.querySelectorAll(".opt").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (isSub) return;
+              ansMap[realIdx] = Number(btn.dataset.idx);
+              state.answers[ex.id] = ansMap;
+              saveState();
+              renderArena(false);
+            });
+          });
+
+          if (isSub) {
+            exp.style.display = "block";
+            exp.innerHTML = `<strong>Giải thích:</strong> ${explain}`;
+          } else {
+            exp.style.display = "none";
+          }
+        }
+      };
+
+      if (animate) {
+        stage.classList.add("swap");
+        setTimeout(() => { apply(); stage.classList.remove("swap"); }, 120);
+      } else {
+        apply();
+      }
+
+      document.getElementById("prevBtn").disabled = state.qIndex === 0;
+      document.getElementById("nextBtn").disabled = state.qIndex >= indices.length - 1;
+
+      if (isSub) {
+        let score = 0;
+        ex.questions.forEach((q, i) => {
+          if (q.isEssay) {
+            if ((essayMap[i] || "").trim().length >= 10) score++;
+          } else if (ansMap[i] === q[2]) {
+            score++;
+          }
+        });
+        document.getElementById("dock").textContent = `Kết quả ${ex.title}: ${score}/15`;
+      } else {
+        document.getElementById("dock").textContent = `${ex.title} • Đã làm ${doneCount}/15`;
+      }
+    }
+
+    function syncView() {
+      const lobby = document.getElementById("lobby");
+      const arena = document.getElementById("arena");
+      const backBtn = document.getElementById("backLobbyBtn");
+      if (state.inArena) {
+        lobby.style.display = "none";
+        arena.classList.add("active");
+        backBtn.style.display = "inline-flex";
+        renderArena(false);
+      } else {
+        lobby.style.display = "grid";
+        arena.classList.remove("active");
+        backBtn.style.display = "none";
+        renderLobby();
+      }
+    }
+
+    document.getElementById("studentName").addEventListener("input", e => { state.name = e.target.value; saveState(); });
+    document.getElementById("studentSchool").addEventListener("input", e => { state.school = e.target.value; saveState(); });
+    document.getElementById("toggleHiddenBtn").addEventListener("click", () => {
+      state.showHiddenInLobby = !state.showHiddenInLobby;
+      document.getElementById("toggleHiddenBtn").textContent = state.showHiddenInLobby ? "Chỉ hiện bản Hiện" : "Hiện cả bản Ẩn";
+      saveState();
+      renderLobby();
+    });
+    document.querySelectorAll("[data-filter]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        renderLobby();
+      });
+    });
+    document.getElementById("backLobbyBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.inArena = false; saveState(); syncView();
+    });
+    document.getElementById("togglePairBtn").addEventListener("click", () => {
+      const ex = currentExam();
+      const twin = EXAMS.find(e => e.pair === ex.pair && e.id !== ex.id);
+      if (twin) openExam(twin.id);
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.qIndex > 0) { state.qIndex--; renderArena(true); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const len = getQuestionIndices().length;
+      if (state.qIndex < len - 1) { state.qIndex++; renderArena(true); }
+    });
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const ex = currentExam();
+      const ansMap = state.answers[ex.id] || {};
+      const essayMap = state.essays[ex.id] || {};
+      let score = 0;
+      ex.questions.forEach((q, i) => {
+        if (q.isEssay) {
+          if ((essayMap[i] || "").trim().length >= 10) score++;
+        } else if (ansMap[i] === q[2]) {
+          score++;
+        }
+      });
+      const prevBest = state.bestScores[ex.id] ?? 0;
+      state.bestScores[ex.id] = Math.max(prevBest, score);
+      state.submitted[ex.id] = true;
+      state.reviewWrongOnly = false;
+      saveState(); renderArena(false);
+    });
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      delete state.answers[state.examId];
+      delete state.essays[state.examId];
+      delete state.submitted[state.examId];
+      state.reviewWrongOnly = false;
+      state.qIndex = 0;
+      state.secondsLeft = 2100;
+      saveState(); renderArena(false);
+    });
+    document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+      state.reviewWrongOnly = !state.reviewWrongOnly;
+      state.qIndex = 0;
+      renderArena(false);
+    });
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(document.getElementById("qText").textContent);
+      u.lang = "vi-VN";
+      window.speechSynthesis.speak(u);
+    });
+
+    setInterval(() => {
+      if (!state.inArena || state.submitted[state.examId]) return;
+      if (state.secondsLeft > 0) state.secondsLeft--;
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const s = String(state.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerText").textContent = `${m}:${s}`;
+    }, 1000);
+
+    document.getElementById("toggleHiddenBtn").textContent = state.showHiddenInLobby ? "Chỉ hiện bản Hiện" : "Hiện cả bản Ẩn";
+    syncView();
+  </script>
+</body>
+</html>
