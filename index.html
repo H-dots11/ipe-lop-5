@@ -117,7 +117,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</span>
             <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
-              40 Nghe • Điền từ 4 đáp án
+              50 Nghe • 50 Sắp xếp
             </span>
           </div>
           <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-800 via-violet-700 to-indigo-700 bg-clip-text text-transparent">
@@ -161,7 +161,7 @@
               <span class="font-extrabold text-slate-900">📘 Đề 1 • Giữa HK2</span>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Xoay vòng</span>
             </div>
-            <p class="text-xs text-slate-600">40 Nghe • 60 Điền từ • 40 Sắp xếp • 40 Phát âm</p>
+            <p class="text-xs text-slate-600">50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm</p>
           </button>
 
           <button id="pack2Btn" type="button" onclick="selectPack('pack2')"
@@ -203,8 +203,8 @@
           class="text-left bg-purple-50 hover:bg-purple-100/80 border-2 border-purple-600 rounded-3xl p-5 transition flex items-start gap-4">
           <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shrink-0">⏱</div>
           <div>
-            <div class="text-lg font-extrabold text-purple-950">🎯 Thi chính thức (180 câu)</div>
-            <div class="text-sm font-bold text-purple-700">30 phút đếm ngược • 40 Nghe • 60 Điền từ • 40 Sắp xếp • 40 Phát âm</div>
+            <div class="text-lg font-extrabold text-purple-950">🎯 Thi chính thức (200 câu)</div>
+            <div class="text-sm font-bold text-purple-700">30 phút đếm ngược • 50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm • 20 Đọc hiểu</div>
             <p class="text-xs text-slate-600 mt-1">Làm toàn bộ đề được xáo trộn, chấm điểm &amp; phân tích chi tiết.</p>
           </div>
         </button>
@@ -411,7 +411,17 @@
       ['A weather forecast says it will be foggy tomorrow morning.', ['foggy', 'snowy', 'stormy', 'icy'], 'foggy'],
       ['We bought fresh strawberries at the weekend market.', ['strawberries', 'pineapples', 'coconuts', 'watermelons'], 'strawberries'],
       ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water']
-    ];
+,
+      ['The ferry leaves the harbor at six thirty.', ['6:30', '6:00', '7:00', '7:30'], '6:30'],
+      ['Our school team won the swimming contest.', ['swimming', 'chess', 'running', 'volleyball'], 'swimming'],
+      ['Please put the empty bottles in the blue bin.', ['blue bin', 'red bag', 'wooden box', 'desk drawer'], 'blue bin'],
+      ['The guide showed us the ancient temple.', ['temple', 'castle', 'harbor', 'station'], 'temple'],
+      ['She takes a bus to the art club on Fridays.', ['art club', 'music room', 'gym', 'canteen'], 'art club'],
+      ['We saw colorful coral reefs while snorkeling.', ['coral reefs', 'snow peaks', 'sand dunes', 'rice terraces'], 'coral reefs'],
+      ['The bakery is famous for coconut cakes.', ['coconut cakes', 'apple pies', 'cheese rolls', 'egg tarts'], 'coconut cakes'],
+      ['He forgot his umbrella at the library.', ['umbrella', 'jacket', 'notebook', 'calculator'], 'umbrella'],
+      ['The wind turbine produces clean power.', ['wind turbine', 'diesel generator', 'coal stove', 'gas lamp'], 'wind turbine'],
+      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']    ];
 
     const FILL_BASE = [
       ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address', ['address', 'airport', 'animal', 'autumn']],
@@ -497,7 +507,37 @@
       [['opens', 'The', 'library', 'at', 'seven', 'thirty', 'am.'], 'The library opens at seven thirty am.'],
       [['need', 'We', 'a', 'compass', 'in', 'the', 'forest.'], 'We need a compass in the forest.'],
       [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.']
-    ];
+,
+      [['is', 'Where', 'the', 'lighthouse', 'located?'], 'Where is the lighthouse located?'],
+      [['like', 'Children', 'playing', 'on', 'the', 'beach.'], 'Children like playing on the beach.'],
+      [['should', 'We', 'recycle', 'plastic', 'bottles.'], 'We should recycle plastic bottles.'],
+      [['went', 'They', 'to', 'Ha', 'Long', 'Bay', 'yesterday.'], 'They went to Ha Long Bay yesterday.'],
+      [['has', 'My', 'brother', 'a', 'new', 'bicycle.'], 'My brother has a new bicycle.'],
+      [['are', 'There', 'many', 'trees', 'in', 'the', 'park.'], 'There are many trees in the park.'],
+      [['will', 'It', 'be', 'cloudy', 'tomorrow', 'morning.'], 'It will be cloudy tomorrow morning.'],
+      [['speaks', 'Lan', 'English', 'very', 'fluently.'], 'Lan speaks English very fluently.'],
+      [['bought', 'We', 'fresh', 'fruit', 'at', 'the', 'market.'], 'We bought fresh fruit at the market.'],
+      [['wear', 'Always', 'a', 'helmet', 'when', 'riding.'], 'Always wear a helmet when riding.'],
+      [['lives', 'Her', 'uncle', 'in', 'Ho', 'Chi', 'Minh', 'City.'], 'Her uncle lives in Ho Chi Minh City.'],
+      [['enjoy', 'Students', 'reading', 'stories', 'at', 'break.'], 'Students enjoy reading stories at break.'],
+      [['took', 'He', 'a', 'ferry', 'to', 'the', 'island.'], 'He took a ferry to the island.'],
+      [['must', 'We', 'protect', 'sea', 'turtles', 'together.'], 'We must protect sea turtles together.'],
+      [['is', 'The', 'museum', 'closed', 'on', 'Mondays.'], 'The museum is closed on Mondays.'],
+      [['drink', 'I', 'warm', 'water', 'every', 'morning.'], 'I drink warm water every morning.'],
+      [['flew', 'Seagulls', 'over', 'the', 'fishing', 'boat.'], 'Seagulls flew over the fishing boat.'],
+      [['cleaned', 'Volunteers', 'the', 'coast', 'last', 'weekend.'], 'Volunteers cleaned the coast last weekend.'],
+      [['can', 'You', 'spell', 'your', 'full', 'name?'], 'Can you spell your full name?'],
+      [['are', 'Solar', 'panels', 'good', 'for', 'nature.'], 'Solar panels are good for nature.'],
+      [['arrives', 'The', 'train', 'at', 'eight', 'o', 'clock.'], 'The train arrives at eight o clock.'],
+      [['wrote', 'Mai', 'a', 'postcard', 'to', 'her', 'friend.'], 'Mai wrote a postcard to her friend.'],
+      [['need', 'Farmers', 'rain', 'for', 'their', 'crops.'], 'Farmers need rain for their crops.'],
+      [['is', 'This', 'book', 'more', 'interesting', 'than', 'that.'], 'This book is more interesting than that.'],
+      [['visited', 'Our', 'class', 'the', 'aquarium', 'last', 'month.'], 'Our class visited the aquarium last month.'],
+      [['dont', 'Please', 'throw', 'trash', 'into', 'the', 'sea.'], 'Please dont throw trash into the sea.'],
+      [['practices', 'Nam', 'swimming', 'three', 'times', 'a', 'week.'], 'Nam practices swimming three times a week.'],
+      [['was', 'The', 'weather', 'foggy', 'early', 'this', 'morning.'], 'The weather was foggy early this morning.'],
+      [['bring', 'Remember', 'to', 'a', 'reusable', 'bag.'], 'Remember to bring a reusable bag.'],
+      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']    ];
 
     const PRON_RAW = [
       [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
@@ -769,14 +809,14 @@
       const pronSrc = rotateArray(PRONUNCIATION_BANK, shift);
 
       const pool = [];
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 50; i++) {
         const [speak, options, answer] = listenSrc[i % listenSrc.length];
         pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng (${drawnPack.toUpperCase()} #${i + 1}):`, speak, options: shuffle(options), answer });
       }
       for (let i = 0; i < 60; i++) {
         pool.push(makeFillQuestion(fillSrc[i % fillSrc.length], pool.length + 1, `(${drawnPack.toUpperCase()} #${i + 1})`));
       }
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 50; i++) {
         const [words, answer] = orderSrc[i % orderSrc.length];
         pool.push({ id: pool.length + 1, type: 'order', points: 10, prompt: '🌉 Sắp xếp từ thành câu đúng:', words: shuffle(words), answer });
       }
@@ -785,6 +825,7 @@
         const opts = shuffle(p.options);
         pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
       }
+
 
       state.questions = isMidterm ? pool : shuffle(pool);
       beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (${state.questions.length} câu)`);
