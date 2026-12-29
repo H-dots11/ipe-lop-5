@@ -70,7 +70,6 @@
   </style>
 </head>
 <body class="text-slate-800">
-  <!-- Thanh điều hướng trên cùng -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-indigo-100">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
@@ -88,9 +87,13 @@
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
           📐 Sang IPT Toán
         </button>
+        <a href="./ipv_tieng_viet_lop_5.html"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">
+          📖 Sang IPV Tiếng Việt
+        </a>
         <button id="bgmToggleBtn" type="button" onclick="toggleBgm()"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-          🎹 Piano: Bật
+          🎹 Piano Pomodoro: Bật
         </button>
         <button type="button" onclick="goHome()"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
@@ -101,7 +104,6 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
-    <!-- Logo nổi bật ở giữa trang web có nhãn chéo UPDATE 3 PATCH & FIX -->
     <div class="mb-6 flex flex-col items-center justify-center text-center">
       <div class="relative inline-flex items-center gap-3.5 px-6 py-3 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
         <span class="update2-ribbon absolute -top-3 -left-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black tracking-wider uppercase border border-white">
@@ -123,9 +125,7 @@
       </div>
     </div>
 
-    <!-- MÀN HÌNH CHỌN ĐỀ -->
     <section id="homeScreen" class="space-y-6">
-      <!-- Thông tin học sinh & Kỷ lục -->
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-purple-100 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div>
           <label class="block text-xs font-bold text-purple-700 mb-1">🎒 Họ và tên (Tùy chọn)</label>
@@ -146,7 +146,6 @@
         </div>
       </div>
 
-      <!-- Chọn bộ đề thi IPE Lớp 5 (Chỉ hiển thị 2 đề, giấu 4 đề dự phòng để bốc xoay vòng) -->
       <div class="bg-purple-50/80 rounded-3xl p-5 border border-purple-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-purple-950">📚 Chọn bộ đề thi IPE Lớp 5</h2>
@@ -160,7 +159,7 @@
               <span class="font-extrabold text-slate-900">📘 Đề 1 • Giữa HK2</span>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">Xoay vòng</span>
             </div>
-            <p class="text-xs text-slate-600">60 Trắc nghiệm • 60 Điền từ • 40 Sắp xếp • 40 Nghe</p>
+            <p class="text-xs text-slate-600">60 Nghe • 60 Điền từ • 40 Sắp xếp • 40 Phát âm</p>
           </button>
 
           <button id="pack2Btn" type="button" onclick="selectPack('pack2')"
@@ -183,15 +182,20 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-semibold text-purple-900">
-          <span>🔗 Chuyển sang môn Toán (Giữa HK2 &amp; Cuối HK2):</span>
-          <button type="button" onclick="openIptPage()"
-            class="underline font-extrabold text-indigo-700 hover:text-indigo-900 cursor-pointer">
-            Mở IPT Toán Lớp 5 →
-          </button>
+          <span>🔗 Chuyển sang môn khác (Giữa HK2 &amp; Cuối HK2):</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openIptPage()"
+              class="underline font-extrabold text-indigo-700 hover:text-indigo-900 cursor-pointer">
+              Mở IPT Toán Lớp 5 →
+            </button>
+            <a href="./ipv_tieng_viet_lop_5.html"
+              class="underline font-extrabold text-teal-700 hover:text-teal-900">
+              Mở IPV Tiếng Việt Lớp 5 →
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Chế độ thi chính thức & luyện nhanh -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button type="button" onclick="startExam('full')"
           class="text-left bg-purple-50 hover:bg-purple-100/80 border-2 border-purple-600 rounded-3xl p-5 transition flex items-start gap-4">
@@ -209,12 +213,11 @@
           <div>
             <div class="text-lg font-extrabold text-orange-950">🔥 Luyện nhanh (20 câu)</div>
             <div class="text-sm font-bold text-orange-700">5 câu mỗi dạng • Chọn ngẫu nhiên</div>
-            <p class="text-xs text-slate-600 mt-1">5 Trắc nghiệm, 5 Điền từ, 5 Sắp xếp, 5 Nghe hiểu.</p>
+            <p class="text-xs text-slate-600 mt-1">5 Nghe, 5 Điền từ, 5 Sắp xếp, 5 Phát âm.</p>
           </div>
         </button>
       </div>
 
-      <!-- 5 Bài tự luyện kiểu mini-game -->
       <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-slate-900">🐢 5 Bài tự luyện (50 đề • Mỗi bài 1 đề hiện, 9 đề ẩn) ✨</h2>
@@ -265,7 +268,6 @@
       </div>
     </section>
 
-    <!-- MÀN HÌNH LÀM BÀI -->
     <section id="quizScreen" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div class="lg:col-span-3 sea-hud rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
@@ -311,7 +313,6 @@
         </div>
       </div>
 
-      <!-- Cảnh bãi biển trang trí & rùa con tiến độ -->
       <div class="relative overflow-hidden rounded-3xl border-2 border-sky-300 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 h-28 shadow-inner">
         <div class="absolute left-3 top-2 text-3xl select-none">🌴☀️🌺</div>
         <div class="absolute right-4 top-2 text-3xl select-none">🦀⭐🐚🐬</div>
@@ -328,7 +329,6 @@
       </div>
     </section>
 
-    <!-- MÀN HÌNH KẾT QUẢ -->
     <section id="resultScreen" class="hidden bg-white rounded-3xl p-6 md:p-8 border border-indigo-100 shadow-lg space-y-5">
       <div class="text-center space-y-2">
         <div class="text-4xl">🏆🎉🐢</div>
@@ -345,7 +345,6 @@
     </section>
   </main>
 
-  <!-- Modal Nộp bài -->
   <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-purple-100 space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">
@@ -353,130 +352,199 @@
       </div>
       <h3 class="text-xl font-black text-slate-900">Nộp bài thi IPE?</h3>
       <p id="submitModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
-      <div class="pt-1">
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeSubmitModal()"
+          class="w-1/2 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+          Làm tiếp
+        </button>
         <button type="button" onclick="submitExam()"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-white font-black text-base shadow-lg hover:brightness-105 transition">
+          class="w-1/2 py-3 rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-white font-black text-sm shadow-lg hover:brightness-105 transition">
           🚀 Nộp ngay
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
   <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl"></div>
 
   <script>
-    // Dữ liệu mẫu cho các vòng tự luyện
-    const ROUND_DATA = {
-      passage: {
-        text: 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.',
-        blanks: [
-          { num: 1, hint: 'thị trấn / làng', answer: 'village', choices: ['village', 'city', 'forest', 'school', 'market', 'river', 'island', 'garden'] },
-          {
-            num: 2,
-            hint: 'bãi biển / đường phố / núi',
-            answer: 'beach',
-            acceptedAnswers: ['beach', 'mountain', 'mountains', 'street', 'streets'],
-            choices: ['beach', 'mountain', 'street', 'bridge', 'desert', 'valley', 'harbor', 'tower']
-          },
-          { num: 3, hint: 'chơi', answer: 'play', choices: ['play', 'cook', 'sleep', 'drive', 'write', 'paint', 'build', 'climb'] },
-          { num: 4, hint: 'thuyền đánh cá', answer: 'fishing', choices: ['fishing', 'flying', 'sleeping', 'running', 'reading', 'singing', 'dancing', 'jumping'] },
-          { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle', choices: ['gentle', 'noisy', 'angry', 'heavy', 'bitter', 'sharp', 'narrow', 'empty'] }
-        ]
-      },
-      order: [
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['often', 'She', 'to', 'goes', 'school', 'by', 'bike.'], answer: 'She often goes to school by bike.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['is', 'What', 'your', 'address', 'home?'], answer: 'What is your home address?' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['like', 'I', 'sea', 'turtles', 'swimming.'], answer: 'I like swimming sea turtles.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['sunny', 'It', 'today', 'is', 'and', 'windy.'], answer: 'It is sunny and windy today.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['will', 'We', 'visit', 'island', 'tomorrow.'], answer: 'We will visit the island tomorrow.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['reads', 'He', 'books', 'every', 'evening.'], answer: 'He reads books every evening.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['are', 'There', 'shells', 'on', 'beach.'], answer: 'There are shells on the beach.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['can', 'Dolphins', 'very', 'swim', 'fast.'], answer: 'Dolphins can swim very fast.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['my', 'This', 'is', 'new', 'classmate.'], answer: 'This is my new classmate.' },
-        { q: '🌉 Sắp xếp từ thành câu đúng:', words: ['clean', 'Keep', 'the', 'ocean', 'blue.'], answer: 'Keep the ocean clean and blue.' }
-      ],
-      listen: [
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Where are you from? I am from Da Nang.', options: ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], answer: 'Da Nang' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'My favorite subject is English.', options: ['Maths', 'English', 'Art', 'Music'], answer: 'English' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'She goes to school at seven o clock.', options: ['6:00', '6:30', '7:00', '7:30'], answer: '7:00' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'There is a lighthouse near the port.', options: ['bridge', 'lighthouse', 'market', 'museum'], answer: 'lighthouse' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We planted trees along the coast.', options: ['forest', 'desert', 'coast', 'valley'], answer: 'coast' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'He has a sore throat today.', options: ['headache', 'toothache', 'sore throat', 'fever'], answer: 'sore throat' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'They went camping in the mountains.', options: ['beach', 'mountains', 'zoo', 'library'], answer: 'mountains' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The turtle laid eggs on the sand.', options: ['rocks', 'grass', 'sand', 'water'], answer: 'sand' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'I would like a glass of orange juice.', options: ['apple milk', 'orange juice', 'hot tea', 'lemonade'], answer: 'orange juice' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Please turn off the lights when leaving.', options: ['fans', 'doors', 'lights', 'windows'], answer: 'lights' }
-      ],
-      fill: [
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: What’s your ___? – It’s 25 Le Loi Street.', hint: 'địa chỉ', answer: 'address' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: I ___ breakfast at 6:30 every day.', hint: 'ăn', answer: 'eat' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: A ___ is a reptile that lives in the sea.', hint: 'rùa biển', answer: 'turtle' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: We should ___ plastic waste.', hint: 'giảm / hạn chế', answer: 'reduce' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: The sun rises in the ___.', hint: 'hướng Đông', answer: 'east' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: Can you ___ me with this exercise?', hint: 'giúp đỡ', answer: 'help' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: They ___ football every Sunday.', hint: 'chơi', answer: 'play' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: My father is a ___.', hint: 'bác sĩ', answer: 'doctor' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: Don’t forget to bring your ___.', hint: 'ô / dù', answer: 'umbrella' },
-        { q: '✍️ Gõ 1 từ tiếng Anh còn thiếu: We are ___ for the English test.', hint: 'chuẩn bị / học', answer: 'studying' }
-      ],
-      matchPairs: [
-        { id: 'umbrellas', word: 'umbrellas', art: '☂️🌂☂️', label: 'Umbrellas' },
-        { id: 'santa', word: 'Santa Claus', art: '🎅🎄🎁', label: 'Santa Claus' },
-        { id: 'cake', word: 'make a wedding cake', art: '🎂💍🍰', label: 'Wedding cake' },
-        { id: 'pool', word: 'swimming-pool', art: '🏊‍♂️🌊🏖️', label: 'Swimming pool' },
-        { id: 'kites', word: 'kites', art: '🪁☁️🌈', label: 'Kites' },
-        { id: 'dialogue', word: 'dialogue', art: '💬🗣️💭', label: 'Dialogue' }
-      ]
-    };
-
-    // 40 câu phát âm khác nhau (mỗi câu 10 điểm)
-    const PRONUNCIATION_RAW = [
-      { items: [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a']], odd: 'table' },
-      { items: [['ship', 'i'], ['fish', 'i'], ['milk', 'i'], ['bike', 'i']], odd: 'bike' },
-      { items: [['book', 'oo'], ['look', 'oo'], ['cook', 'oo'], ['food', 'oo']], odd: 'food' },
-      { items: [['sun', 'u'], ['run', 'u'], ['cup', 'u'], ['put', 'u']], odd: 'put' },
-      { items: [['bed', 'e'], ['pen', 'e'], ['red', 'e'], ['he', 'e']], odd: 'he' },
-      { items: [['cake', 'a'], ['name', 'a'], ['make', 'a'], ['apple', 'a']], odd: 'apple' },
-      { items: [['tree', 'ee'], ['see', 'ee'], ['green', 'ee'], ['coffee', 'ee']], odd: 'coffee' },
-      { items: [['go', 'o'], ['no', 'o'], ['so', 'o'], ['do', 'o']], odd: 'do' },
-      { items: [['play', 'ay'], ['day', 'ay'], ['say', 'ay'], ['quay', 'ay']], odd: 'quay' },
-      { items: [['thin', 'th'], ['think', 'th'], ['thank', 'th'], ['this', 'th']], odd: 'this' },
-      { items: [['chair', 'ch'], ['teacher', 'ch'], ['watch', 'ch'], ['school', 'ch']], odd: 'school' },
-      { items: [['sing', 'ng'], ['ring', 'ng'], ['wing', 'ng'], ['orange', 'ng']], odd: 'orange' },
-      { items: [['stop', 's'], ['sport', 's'], ['shop', 's'], ['sugar', 's']], odd: 'sugar' },
-      { items: [['clean', 'ea'], ['read', 'ea'], ['eat', 'ea'], ['bread', 'ea']], odd: 'bread' },
-      { items: [['cold', 'o'], ['old', 'o'], ['hold', 'o'], ['hot', 'o']], odd: 'hot' },
-      { items: [['fly', 'y'], ['sky', 'y'], ['cry', 'y'], ['happy', 'y']], odd: 'happy' },
-      { items: [['near', 'ear'], ['hear', 'ear'], ['dear', 'ear'], ['bear', 'ear']], odd: 'bear' },
-      { items: [['snow', 'ow'], ['slow', 'ow'], ['show', 'ow'], ['cow', 'ow']], odd: 'cow' },
-      { items: [['walk', 'al'], ['talk', 'al'], ['ball', 'al'], ['shall', 'al']], odd: 'shall' },
-      { items: [['warm', 'ar'], ['farm', 'ar'], ['car', 'ar'], ['star', 'ar']], odd: 'star' },
-      { items: [['cloud', 'ou'], ['mouse', 'ou'], ['house', 'ou'], ['soup', 'ou']], odd: 'soup' },
-      { items: [['boy', 'oy'], ['toy', 'oy'], ['joy', 'oy'], ['lawyer', 'oy']], odd: 'lawyer' },
-      { items: [['moon', 'oo'], ['soon', 'oo'], ['noon', 'oo'], ['flood', 'oo']], odd: 'flood' },
-      { items: [['cap', 'a'], ['hat', 'a'], ['bat', 'a'], ['water', 'a']], odd: 'water' },
-      { items: [['kind', 'i'], ['find', 'i'], ['mind', 'i'], ['wind', 'i']], odd: 'wind' },
-      { items: [['live', 'i'], ['give', 'i'], ['sit', 'i'], ['five', 'i']], odd: 'five' },
-      { items: [['head', 'ea'], ['bread', 'ea'], ['weather', 'ea'], ['seat', 'ea']], odd: 'seat' },
-      { items: [['foot', 'oo'], ['wood', 'oo'], ['good', 'oo'], ['boot', 'oo']], odd: 'boot' },
-      { items: [['coat', 'oa'], ['boat', 'oa'], ['goat', 'oa'], ['broad', 'oa']], odd: 'broad' },
-      { items: [['hill', 'i'], ['pill', 'i'], ['fill', 'i'], ['smile', 'i']], odd: 'smile' },
-      { items: [['watched', 'ed'], ['worked', 'ed'], ['washed', 'ed'], ['wanted', 'ed']], odd: 'wanted' },
-      { items: [['played', 'ed'], ['cleaned', 'ed'], ['stayed', 'ed'], ['stopped', 'ed']], odd: 'stopped' },
-      { items: [['needed', 'ed'], ['decided', 'ed'], ['visited', 'ed'], ['laughed', 'ed']], odd: 'laughed' },
-      { items: [['books', 's'], ['cats', 's'], ['cups', 's'], ['dogs', 's']], odd: 'dogs' },
-      { items: [['boxes', 'es'], ['watches', 'es'], ['brushes', 'es'], ['apples', 'es']], odd: 'apples' },
-      { items: [['hour', 'h'], ['honest', 'h'], ['heir', 'h'], ['house', 'h']], odd: 'house' },
-      { items: [['ghost', 'gh'], ['cough', 'gh'], ['laugh', 'gh'], ['enough', 'gh']], odd: 'ghost' },
-      { items: [['knight', 'k'], ['knife', 'k'], ['know', 'k'], ['kite', 'k']], odd: 'kite' },
-      { items: [['sure', 's'], ['sugar', 's'], ['sun', 's'], ['ocean', 'c']], odd: 'sun' },
-      { items: [['music', 's'], ['busy', 's'], ['easy', 's'], ['bus', 's']], odd: 'bus' }
+    const LISTEN_BASE = [
+      ['Where are you from? I am from Da Nang.', ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], 'Da Nang'],
+      ['My favorite subject is English.', ['Maths', 'English', 'Art', 'Music'], 'English'],
+      ['She goes to school at seven o clock.', ['6:00', '6:30', '7:00', '7:30'], '7:00'],
+      ['There is a lighthouse near the port.', ['bridge', 'lighthouse', 'market', 'museum'], 'lighthouse'],
+      ['We planted trees along the coast.', ['forest', 'desert', 'coast', 'valley'], 'coast'],
+      ['He has a sore throat today.', ['headache', 'toothache', 'sore throat', 'fever'], 'sore throat'],
+      ['They went camping in the mountains.', ['beach', 'mountains', 'zoo', 'library'], 'mountains'],
+      ['The turtle laid eggs on the sand.', ['rocks', 'grass', 'sand', 'water'], 'sand'],
+      ['I would like a glass of orange juice.', ['apple milk', 'orange juice', 'hot tea', 'lemonade'], 'orange juice'],
+      ['Please turn off the lights when leaving.', ['fans', 'doors', 'lights', 'windows'], 'lights'],
+      ['They visited the science museum on Sunday morning.', ['museum', 'library', 'stadium', 'aquarium'], 'museum'],
+      ['We should bring a reusable bottle to school.', ['reusable bottle', 'plastic bag', 'paper cup', 'metal box'], 'reusable bottle'],
+      ['The train arrives at platform four at eight.', ['8:00', '8:15', '8:30', '9:00'], '8:00'],
+      ['My sister practices piano for forty minutes.', ['piano', 'violin', 'guitar', 'drums'], 'piano'],
+      ['Farmers harvest rice in the golden fields.', ['rice', 'corn', 'wheat', 'tea'], 'rice'],
+      ['The post office is opposite the supermarket.', ['supermarket', 'cinema', 'hospital', 'bakery'], 'supermarket'],
+      ['Our class planted fifty mangrove trees by the river.', ['mangrove trees', 'pine trees', 'bamboo poles', 'banana leaves'], 'mangrove trees'],
+      ['The librarian told us to whisper in the reading room.', ['reading room', 'playground', 'cafeteria', 'parking lot'], 'reading room'],
+      ['Grandfather repairs old clocks in his workshop.', ['clocks', 'bicycles', 'umbrellas', 'shoes'], 'clocks'],
+      ['We saw a flock of seagulls flying over the harbor.', ['seagulls', 'eagles', 'owls', 'penguins'], 'seagulls'],
+      ['Please pack a raincoat because clouds are gathering.', ['raincoat', 'sunglasses', 'swimsuit', 'scarf'], 'raincoat'],
+      ['The art exhibition opens at half past nine.', ['9:30', '9:00', '10:00', '8:30'], '9:30'],
+      ['Students collected bottles to recycle for the green club.', ['recycle bottles', 'burn trash', 'buy toys', 'cut branches'], 'recycle bottles'],
+      ['The ferry departs from the pier every twenty minutes.', ['ferry', 'subway', 'helicopter', 'tram'], 'ferry'],
+      ['Nam prefers cycling along the river path in autumn.', ['cycling', 'skating', 'skiing', 'surfing'], 'cycling'],
+      ['The baker took fresh loaves out of the oven.', ['loaves', 'pizzas', 'pancakes', 'cookies'], 'loaves'],
+      ['We need a compass to find north in the forest.', ['compass', 'thermometer', 'ruler', 'calculator'], 'compass'],
+      ['The festival lanterns glowed brightly along the old street.', ['lanterns', 'candles', 'torches', 'flashlights'], 'lanterns'],
+      ['The aquarium has a glass tunnel under the water.', ['glass tunnel', 'wooden bridge', 'stone wall', 'iron gate'], 'glass tunnel'],
+      ['Mai wrote a postcard to her pen friend in London.', ['postcard', 'invoice', 'ticket', 'receipt'], 'postcard'],
+      ['Solar panels on the roof generate clean electricity.', ['solar panels', 'water pumps', 'windmills', 'batteries'], 'solar panels'],
+      ['The choir sang folk songs at the community hall.', ['folk songs', 'rock music', 'jazz solos', 'rap battles'], 'folk songs'],
+      ['We carried binoculars to watch birds on the hill.', ['binoculars', 'microscopes', 'telescopes', 'cameras'], 'binoculars'],
+      ['The bus ticket costs twelve thousand dong.', ['12,000 VND', '20,000 VND', '10,000 VND', '15,000 VND'], '12,000 VND'],
+      ['The library opens at a quarter past eight on weekdays.', ['8:15', '8:30', '8:45', '7:45'], '8:15'],
+      ['My uncle travels to Ho Chi Minh City by express train twice a month.', ['by express train', 'by ferry', 'by bicycle', 'on foot'], 'by express train'],
+      ['They collected plastic bottles along the coast to protect sea turtles.', ['protect sea turtles', 'sell souvenirs', 'build castles', 'catch birds'], 'protect sea turtles'],
+      ['A weather forecast says it will be foggy tomorrow morning.', ['foggy', 'snowy', 'stormy', 'icy'], 'foggy'],
+      ['We bought fresh strawberries at the weekend market.', ['strawberries', 'pineapples', 'coconuts', 'watermelons'], 'strawberries'],
+      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water']
     ];
 
-    const PRONUNCIATION_BANK = PRONUNCIATION_RAW.map((entry, idx) => {
+    const FILL_BASE = [
+      ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address'],
+      ['I ___ breakfast at 6:30 every day.', 'ăn', 'eat'],
+      ['A ___ is a reptile that lives in the sea.', 'rùa biển', 'turtle'],
+      ['We should ___ plastic waste.', 'giảm / hạn chế', 'reduce'],
+      ['The sun rises in the ___.', 'hướng Đông', 'east'],
+      ['Can you ___ me with this exercise?', 'giúp đỡ', 'help'],
+      ['They ___ football every Sunday.', 'chơi', 'play'],
+      ['My father is a ___.', 'bác sĩ', 'doctor'],
+      ['Don’t forget to bring your ___.', 'ô / dù', 'umbrella'],
+      ['We are ___ for the English test.', 'chuẩn bị / học', 'studying'],
+      ['Solar panels turn sunlight into clean ___.', 'điện năng', 'electricity'],
+      ['A ___ guides ships safely at night.', 'ngọn hải đăng', 'lighthouse'],
+      ['We should ___ old paper and bottles.', 'tái chế', 'recycle'],
+      ['My sister plays the ___ every evening.', 'đàn piano', 'piano'],
+      ['Farmers grow ___ in the paddy fields.', 'lúa / gạo', 'rice'],
+      ['There are twelve ___ in a year.', 'tháng', 'months'],
+      ['Please ___ the door when you leave.', 'đóng / khóa', 'close'],
+      ['Dolphins can ___ very fast.', 'bơi', 'swim'],
+      ['The library is ___ of books.', 'đầy', 'full'],
+      ['I have a ___ because of the cold rain.', 'cảm lạnh', 'cold'],
+      ['We use a ___ to find directions.', 'la bàn', 'compass'],
+      ['Birds build their ___ in the trees.', 'tổ', 'nests'],
+      ['She writes a ___ to her pen friend.', 'bưu thiếp', 'postcard'],
+      ['Water ___ at 100 degrees Celsius.', 'sôi', 'boils'],
+      ['The ___ sells fresh bread every morning.', 'tiệm bánh', 'bakery'],
+      ['We took a ___ across the river.', 'phà / thuyền', 'ferry'],
+      ['Clean ___ is important for our health.', 'nước sạch', 'water'],
+      ['My mother is a ___ at the school.', 'giáo viên', 'teacher'],
+      ['They ___ trees along the beach.', 'trồng', 'planted'],
+      ['A ___ has four equal sides.', 'hình vuông', 'square'],
+      ['Please speak ___ in the hospital.', 'nhỏ / khẽ', 'quietly'],
+      ['The ___ is very high in Da Lat.', 'núi / đồi', 'hill'],
+      ['I need a ___ of milk for breakfast.', 'ly / cốc', 'glass'],
+      ['He forgot his ___ so he got wet.', 'áo mưa', 'raincoat'],
+      ['We visit our ___ every Tet holiday.', 'ông bà', 'grandparents'],
+      ['The ___ sets in the west.', 'mặt trời', 'sun'],
+      ['Can you ___ the word on the board?', 'đánh vần', 'spell'],
+      ['There is a big ___ in our town.', 'công viên', 'park'],
+      ['Monkeys like eating ___.', 'chuối', 'bananas'],
+      ['We must ___ traffic rules.', 'tuân thủ', 'follow'],
+      ['The ___ is ringing; time for class!', 'chuông', 'bell'],
+      ['My brother rides his ___ to school.', 'xe đạp', 'bicycle'],
+      ['Fish breathe through their ___.', 'mang cá', 'gills'],
+      ['January is the ___ month of the year.', 'đầu tiên', 'first'],
+      ['We saw many colorful ___ at the festival.', 'đèn lồng', 'lanterns'],
+      ['A ___ repairs cars and motorbikes.', 'thợ máy', 'mechanic'],
+      ['Please wash your ___ before dinner.', 'tay', 'hands'],
+      ['The ___ has a long trunk.', 'voi', 'elephant'],
+      ['I usually ___ up at six o’clock.', 'thức dậy', 'wake'],
+      ['We should save ___ by turning off fans.', 'năng lượng', 'energy'],
+      ['The ___ is full of stars tonight.', 'bầu trời', 'sky'],
+      ['She borrowed three ___ from the library.', 'quyển sách', 'books'],
+      ['A ___ has six legs.', 'kiến / côn trùng', 'ant'],
+      ['We will go on a ___ this Sunday.', 'chuyến dã ngoại', 'picnic'],
+      ['The ___ is very deep in the ocean.', 'nước biển', 'water'],
+      ['Please write your ___ on the test paper.', 'tên', 'name'],
+      ['Strawberries are red and ___.', 'ngọt', 'sweet'],
+      ['We use a ___ to measure length.', 'thước kẻ', 'ruler'],
+      ['The ___ flies airplanes.', 'phi công', 'pilot'],
+      ['Let’s ___ the beach after swimming.', 'dọn dẹp', 'clean']
+    ];
+
+    const ORDER_BASE = [
+      [['often', 'She', 'to', 'goes', 'school', 'by', 'bike.'], 'She often goes to school by bike.'],
+      [['is', 'What', 'your', 'address', 'home?'], 'What is your home address?'],
+      [['like', 'I', 'sea', 'turtles', 'swimming.'], 'I like swimming sea turtles.'],
+      [['sunny', 'It', 'today', 'is', 'and', 'windy.'], 'It is sunny and windy today.'],
+      [['will', 'We', 'visit', 'the', 'island', 'tomorrow.'], 'We will visit the island tomorrow.'],
+      [['reads', 'He', 'books', 'every', 'evening.'], 'He reads books every evening.'],
+      [['are', 'There', 'shells', 'on', 'the', 'beach.'], 'There are shells on the beach.'],
+      [['can', 'Dolphins', 'very', 'swim', 'fast.'], 'Dolphins can swim very fast.'],
+      [['my', 'This', 'is', 'new', 'classmate.'], 'This is my new classmate.'],
+      [['clean', 'Keep', 'the', 'ocean', 'and', 'blue.'], 'Keep the ocean clean and blue.'],
+      [['If', 'it', 'rains', 'tomorrow,', 'we', 'will', 'stay', 'inside.'], 'If it rains tomorrow, we will stay inside.'],
+      [['Although', 'he', 'was', 'tired,', 'he', 'finished', 'his', 'homework.'], 'Although he was tired, he finished his homework.'],
+      [['We', 'should', 'turn', 'off', 'lights', 'to', 'save', 'energy.'], 'We should turn off lights to save energy.'],
+      [['planted', 'Our', 'class', 'mangrove', 'trees', 'by', 'the', 'river.'], 'Our class planted mangrove trees by the river.'],
+      [['always', 'Lan', 'wears', 'a', 'helmet', 'on', 'her', 'bike.'], 'Lan always wears a helmet on her bike.'],
+      [['visited', 'They', 'the', 'science', 'museum', 'last', 'Sunday.'], 'They visited the science museum last Sunday.'],
+      [['brings', 'Nam', 'a', 'reusable', 'bottle', 'to', 'school.'], 'Nam brings a reusable bottle to school.'],
+      [['opens', 'The', 'library', 'at', 'seven', 'thirty', 'am.'], 'The library opens at seven thirty am.'],
+      [['need', 'We', 'a', 'compass', 'in', 'the', 'forest.'], 'We need a compass in the forest.'],
+      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.']
+    ];
+
+    const PRON_RAW = [
+      [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
+      [['ship', 'i'], ['fish', 'i'], ['milk', 'i'], ['bike', 'i'], 'bike'],
+      [['book', 'oo'], ['look', 'oo'], ['cook', 'oo'], ['food', 'oo'], 'food'],
+      [['sun', 'u'], ['run', 'u'], ['cup', 'u'], ['put', 'u'], 'put'],
+      [['bed', 'e'], ['pen', 'e'], ['red', 'e'], ['he', 'e'], 'he'],
+      [['cake', 'a'], ['name', 'a'], ['make', 'a'], ['apple', 'a'], 'apple'],
+      [['tree', 'ee'], ['see', 'ee'], ['green', 'ee'], ['coffee', 'ee'], 'coffee'],
+      [['go', 'o'], ['no', 'o'], ['so', 'o'], ['do', 'o'], 'do'],
+      [['play', 'ay'], ['day', 'ay'], ['say', 'ay'], ['quay', 'ay'], 'quay'],
+      [['thin', 'th'], ['think', 'th'], ['thank', 'th'], ['this', 'th'], 'this'],
+      [['chair', 'ch'], ['teacher', 'ch'], ['watch', 'ch'], ['school', 'ch'], 'school'],
+      [['sing', 'ng'], ['ring', 'ng'], ['wing', 'ng'], ['orange', 'ng'], 'orange'],
+      [['stop', 's'], ['sport', 's'], ['shop', 's'], ['sugar', 's'], 'sugar'],
+      [['clean', 'ea'], ['read', 'ea'], ['eat', 'ea'], ['bread', 'ea'], 'bread'],
+      [['cold', 'o'], ['old', 'o'], ['hold', 'o'], ['hot', 'o'], 'hot'],
+      [['fly', 'y'], ['sky', 'y'], ['cry', 'y'], ['happy', 'y'], 'happy'],
+      [['near', 'ear'], ['hear', 'ear'], ['dear', 'ear'], ['bear', 'ear'], 'bear'],
+      [['snow', 'ow'], ['slow', 'ow'], ['show', 'ow'], ['cow', 'ow'], 'cow'],
+      [['walk', 'al'], ['talk', 'al'], ['ball', 'al'], ['shall', 'al'], 'shall'],
+      [['warm', 'ar'], ['farm', 'ar'], ['car', 'ar'], ['star', 'ar'], 'star'],
+      [['cloud', 'ou'], ['mouse', 'ou'], ['house', 'ou'], ['soup', 'ou'], 'soup'],
+      [['boy', 'oy'], ['toy', 'oy'], ['joy', 'oy'], ['lawyer', 'oy'], 'lawyer'],
+      [['moon', 'oo'], ['soon', 'oo'], ['noon', 'oo'], ['flood', 'oo'], 'flood'],
+      [['cap', 'a'], ['hat', 'a'], ['bat', 'a'], ['water', 'a'], 'water'],
+      [['kind', 'i'], ['find', 'i'], ['mind', 'i'], ['wind', 'i'], 'wind'],
+      [['live', 'i'], ['give', 'i'], ['sit', 'i'], ['five', 'i'], 'five'],
+      [['head', 'ea'], ['bread', 'ea'], ['weather', 'ea'], ['seat', 'ea'], 'seat'],
+      [['foot', 'oo'], ['wood', 'oo'], ['good', 'oo'], ['boot', 'oo'], 'boot'],
+      [['coat', 'oa'], ['boat', 'oa'], ['goat', 'oa'], ['broad', 'oa'], 'broad'],
+      [['hill', 'i'], ['pill', 'i'], ['fill', 'i'], ['smile', 'i'], 'smile'],
+      [['watched', 'ed'], ['worked', 'ed'], ['washed', 'ed'], ['wanted', 'ed'], 'wanted'],
+      [['played', 'ed'], ['cleaned', 'ed'], ['stayed', 'ed'], ['stopped', 'ed'], 'stopped'],
+      [['needed', 'ed'], ['decided', 'ed'], ['visited', 'ed'], ['laughed', 'ed'], 'laughed'],
+      [['books', 's'], ['cats', 's'], ['cups', 's'], ['dogs', 's'], 'dogs'],
+      [['boxes', 'es'], ['watches', 'es'], ['brushes', 'es'], ['apples', 'es'], 'apples'],
+      [['hour', 'h'], ['honest', 'h'], ['heir', 'h'], ['house', 'h'], 'house'],
+      [['ghost', 'gh'], ['cough', 'gh'], ['laugh', 'gh'], ['enough', 'gh'], 'ghost'],
+      [['knight', 'k'], ['knife', 'k'], ['know', 'k'], ['kite', 'k'], 'kite'],
+      [['sure', 's'], ['sugar', 's'], ['sun', 's'], ['ocean', 'c'], 'sun'],
+      [['music', 's'], ['busy', 's'], ['easy', 's'], ['bus', 's'], 'bus']
+    ];
+
+    const PRONUNCIATION_BANK = PRON_RAW.map((entry, idx) => {
+      const items = entry.slice(0, 4);
+      const odd = entry[4];
       const optionLabels = {};
-      const options = entry.items.map(([word, part]) => {
+      const options = items.map(([word, part]) => {
         const re = new RegExp(part, 'i');
         const underlined = word.replace(re, match => `<span class="pron-u">${match}</span>`);
         optionLabels[word] = underlined;
@@ -490,16 +558,39 @@
         pronItems: options.map(w => optionLabels[w]),
         optionLabels,
         options,
-        answer: entry.odd
+        answer: odd
       };
     });
 
-    // Kho 4 đề dự phòng ẩn & trạng thái ứng dụng
+    const MATCH_PAIRS = [
+      { id: 'umbrellas', word: 'umbrellas', art: '☂️🌂☂️', label: 'Umbrellas' },
+      { id: 'santa', word: 'Santa Claus', art: '🎅🎄🎁', label: 'Santa Claus' },
+      { id: 'cake', word: 'make a wedding cake', art: '🎂💍🍰', label: 'Wedding cake' },
+      { id: 'pool', word: 'swimming-pool', art: '🏊‍♂️🌊🏖️', label: 'Swimming pool' },
+      { id: 'kites', word: 'kites', art: '🪁☁️🌈', label: 'Kites' },
+      { id: 'dialogue', word: 'dialogue', art: '💬🗣️💭', label: 'Dialogue' },
+      { id: 'lighthouse', word: 'lighthouse', art: '🗼🌊⛵', label: 'Lighthouse' },
+      { id: 'compass', word: 'compass', art: '🧭🗺️⛰️', label: 'Compass' },
+      { id: 'lantern', word: 'festival lantern', art: '🏮✨🌙', label: 'Lantern' },
+      { id: 'aquarium', word: 'aquarium tunnel', art: '🐠🦈🌊', label: 'Aquarium' },
+      { id: 'postcard', word: 'send a postcard', art: '📮✉️🌍', label: 'Postcard' },
+      { id: 'recycle', word: 'recycle bottles', art: '♻️🧴🌱', label: 'Recycle' }
+    ];
+
+    const PASSAGE_TEXT = 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.';
+    const PASSAGE_BLANKS = [
+      { num: 1, hint: 'làng / thị trấn', answer: 'village', choices: ['village', 'city', 'forest', 'school'] },
+      { num: 2, hint: 'bãi biển / đường phố', answer: 'beach', accepted: ['beach', 'mountain', 'mountains', 'street', 'streets'], choices: ['beach', 'mountain', 'street', 'bridge'] },
+      { num: 3, hint: 'chơi', answer: 'play', choices: ['play', 'cook', 'sleep', 'drive'] },
+      { num: 4, hint: 'thuyền đánh cá', answer: 'fishing', choices: ['fishing', 'flying', 'sleeping', 'running'] },
+      { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle', choices: ['gentle', 'noisy', 'angry', 'heavy'] }
+    ];
+
     const HIDDEN_PACK_POOL = ['pack3', 'pack4', 'pack5', 'pack6'];
     let lastDrawnPack = null;
     const lastDailyDeckByRound = {};
-
     const savedBestScore = Number(localStorage.getItem('ipe_best_score') || '100');
+
     const state = {
       pack: 'pack1',
       drawnPack: 'pack3',
@@ -513,6 +604,36 @@
       bestScore: Number.isFinite(savedBestScore) && savedBestScore > 0 ? savedBestScore : 100
     };
 
+    let matchState = { cards: [], selectedId: null, matchedPairs: new Set(), wrongIds: new Set(), pairCount: 6 };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function openIptPage() {
+      window.location.href = './ipt_toan_lop_5.html';
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function rotateArray(arr, offset) {
+      if (!arr.length) return [];
+      const k = ((offset % arr.length) + arr.length) % arr.length;
+      return arr.map((_, i) => arr[(i + k) % arr.length]);
+    }
+
     function drawDailyDeck(roundNum) {
       const prev = lastDailyDeckByRound[roundNum];
       let chosen = Math.floor(Math.random() * 10);
@@ -525,57 +646,22 @@
 
     function speakText(text) {
       const clean = String(text || '').trim();
-      if (!clean) return;
-      if (!('speechSynthesis' in window)) {
-        showToast('⚠️ Trình duyệt điện thoại này chưa hỗ trợ đọc tiếng Anh.');
-        return;
-      }
+      if (!clean || !('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.resume();
+        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(clean);
         utter.lang = 'en-US';
         utter.rate = 0.92;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const enVoice = voices.find(v => /en-US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-        if (enVoice) utter.voice = enVoice;
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-        }
-        setTimeout(() => {
-          window.speechSynthesis.speak(utter);
-        }, 60);
-      } catch (_) {
-        showToast('⚠️ Không phát được giọng đọc. Hãy kiểm tra âm lượng điện thoại.');
-      }
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
     }
 
     function speakCurrentQuestion() {
       const q = state.questions[state.currentIndex];
-      if (!q?.speak) return;
-      speakText(q.speak);
+      if (q?.speak) speakText(q.speak);
     }
 
-    function rotateArray(arr, offset) {
-      if (!arr.length) return [];
-      const k = ((offset % arr.length) + arr.length) % arr.length;
-      return arr.map((_, idx) => arr[(idx + k) % arr.length]);
-    }
-
-    // ================== NHẠC NỀN PIANO POMODORO ==================
-    let audioCtx = null;
-    let bgmTimer = null;
-    let bgmEnabled = true;
-    let bgmMasterGain = null;
-    const activeBgmNodes = new Set();
-
-    function toggleBgm() {
-      bgmEnabled = !bgmEnabled;
-      const btn = document.getElementById('bgmToggleBtn');
-      if (btn) btn.textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
-      if (bgmEnabled) startBgm();
-      else stopBgm();
-    }
-
+    let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null;
     function ensureBgmBus() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -588,211 +674,49 @@
       }
       return bgmMasterGain;
     }
-
-    function playPianoNote(freq, duration = 1.6, peakGain = 0.018, delay = 0) {
+    function playPianoNote(freq, duration = 1.4, peakGain = 0.015, delay = 0) {
       if (!audioCtx || !bgmEnabled || !bgmMasterGain) return;
       const now = audioCtx.currentTime + delay;
-
-      const oscMain = audioCtx.createOscillator();
-      const oscHarm = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
+      const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
-      oscMain.type = 'sine';
-      oscMain.frequency.setValueAtTime(freq, now);
-
-      oscHarm.type = 'triangle';
-      oscHarm.frequency.setValueAtTime(freq * 2, now);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1450, now);
-      filter.Q.setValueAtTime(0.7, now);
-
-      const harmGain = audioCtx.createGain();
-      harmGain.gain.setValueAtTime(0.16, now);
-
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.035);
-      gain.gain.exponentialRampToValueAtTime(peakGain * 0.45, now + 0.35);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      oscMain.connect(filter);
-      oscHarm.connect(harmGain);
-      harmGain.connect(filter);
-      filter.connect(gain);
-      gain.connect(bgmMasterGain);
-
-      const entry = { oscMain, oscHarm, gain };
-      activeBgmNodes.add(entry);
-
-      oscMain.onended = () => {
-        activeBgmNodes.delete(entry);
-        try { oscMain.disconnect(); } catch (_) {}
-        try { oscHarm.disconnect(); } catch (_) {}
-        try { gain.disconnect(); } catch (_) {}
-      };
-
-      oscMain.start(now);
-      oscHarm.start(now);
-      oscMain.stop(now + duration + 0.05);
-      oscHarm.stop(now + duration + 0.05);
+      osc.connect(gain).connect(bgmMasterGain);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
     }
-
     function startBgm() {
       if (!bgmEnabled || bgmTimer) return;
       try {
-        const master = ensureBgmBus();
+        ensureBgmBus();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        master.gain.cancelScheduledValues(now);
-        master.gain.setValueAtTime(1, now);
-
-        const progressions = [
-          { bass: 174.61, arp: [349.23, 440.00, 523.25, 659.25] },
-          { bass: 164.81, arp: [329.63, 392.00, 493.88, 587.33] },
-          { bass: 146.83, arp: [293.66, 349.23, 440.00, 523.25] },
-          { bass: 130.81, arp: [261.63, 329.63, 392.00, 493.88] }
+        const chords = [
+          [174.61, 349.23, 440.00, 523.25],
+          [164.81, 329.63, 392.00, 493.88],
+          [146.83, 293.66, 349.23, 440.00],
+          [130.81, 261.63, 329.63, 392.00]
         ];
-
         let bar = 0;
-        const triggerBar = () => {
-          if (!bgmEnabled || !audioCtx) return;
-          const chord = progressions[bar % progressions.length];
-          playPianoNote(chord.bass, 2.8, 0.015, 0);
-          chord.arp.forEach((freq, idx) => {
-            const jitter = (Math.random() - 0.5) * 0.03;
-            playPianoNote(freq, 1.5, 0.012, idx * 0.42 + Math.max(0, jitter));
-          });
-          const topNote = chord.arp[(bar + 2) % chord.arp.length] * (bar % 2 === 0 ? 1 : 0.5);
-          playPianoNote(topNote, 1.1, 0.009, 1.95);
-          bar++;
+        const trigger = () => {
+          if (!bgmEnabled) return;
+          const c = chords[bar++ % chords.length];
+          playPianoNote(c[0], 2.2, 0.014, 0);
+          c.slice(1).forEach((f, i) => playPianoNote(f, 1.2, 0.01, i * 0.4 + 0.1));
         };
-
-        triggerBar();
-        bgmTimer = setInterval(triggerBar, 2400);
+        trigger();
+        bgmTimer = setInterval(trigger, 2300);
       } catch (_) {}
     }
-
     function stopBgm() {
-      if (bgmTimer) {
-        clearInterval(bgmTimer);
-        bgmTimer = null;
-      }
-      if (audioCtx && bgmMasterGain) {
-        const now = audioCtx.currentTime;
-        bgmMasterGain.gain.cancelScheduledValues(now);
-        bgmMasterGain.gain.setValueAtTime(0.0001, now);
-      }
-      activeBgmNodes.forEach(({ oscMain, oscHarm, gain }) => {
-        try {
-          gain.gain.cancelScheduledValues(audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          oscMain.stop();
-          oscHarm.stop();
-        } catch (_) {}
-      });
-      activeBgmNodes.clear();
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     }
-
-    // ================== TIỆN ÍCH ==================
-    function navigateToSite(url, options = {}) {
-      const { newTab = false, fallbackHtml = '' } = options;
-      const cleanUrl = String(url || '').trim();
-      if (!cleanUrl) return;
-
-      const isExternal = /^https?:\/\//i.test(cleanUrl);
-      const inSandbox =
-        window.location.protocol === 'about:' ||
-        window.location.href.startsWith('about:blank') ||
-        window.location.href.startsWith('blob:');
-
-      if (inSandbox && !isExternal) {
-        if (fallbackHtml) {
-          document.open();
-          document.write(fallbackHtml);
-          document.close();
-          return;
-        }
-        showToast('ℹ️ Đang ở khung xem trước — hãy mở trực tiếp trên GitHub Pages / host để chuyển file.');
-        return;
-      }
-
-      try {
-        if (newTab) {
-          const opened = window.open(cleanUrl, '_blank', 'noopener,noreferrer');
-          if (!opened) window.location.assign(cleanUrl);
-        } else {
-          window.location.assign(cleanUrl);
-        }
-      } catch (_) {
-        window.location.href = cleanUrl;
-      }
-    }
-
-    function openExternalSite(url, newTab = true) {
-      navigateToSite(url, { newTab });
-    }
-
-    function openIptPage() {
-      const targetUrl = './ipt_toan_lop_5.html';
-      const inSandbox =
-        window.location.protocol === 'about:' ||
-        window.location.href.startsWith('about:blank') ||
-        window.location.href.startsWith('blob:');
-
-      if (inSandbox) {
-        showToast('ℹ️ Đang ở khung xem trước — hãy mở trực tiếp ipt_toan_lop_5.html trên host.');
-        return;
-      }
-
-      fetch(targetUrl, { method: 'HEAD' })
-        .then((res) => {
-          if (res.ok) {
-            navigateToSite(targetUrl, { newTab: false });
-          } else {
-            showToast('⚠️ Chưa tìm thấy file ipt_toan_lop_5.html cùng thư mục.');
-          }
-        })
-        .catch(() => {
-          navigateToSite(targetUrl, { newTab: false });
-        });
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(box._t);
-      box._t = setTimeout(() => box.classList.add('hidden'), 2400);
-    }
-
-    function normalizeAnswer(val) {
-      return String(val || '')
-        .trim()
-        .toLowerCase()
-        .replace(/[.,!?]+$/g, '')
-        .replace(/\s+/g, ' ');
-    }
-
-    function getAcceptedAnswers(q) {
-      const list = Array.isArray(q?.acceptedAnswers) ? [...q.acceptedAnswers] : [];
-      if (q?.answer) list.unshift(q.answer);
-      return [...new Set(list.map(normalizeAnswer).filter(Boolean))];
-    }
-
-    function isAnswerCorrect(q, userAns) {
-      const norm = normalizeAnswer(userAns);
-      if (!norm) return false;
-      const accepted = getAcceptedAnswers(q);
-      if (accepted.includes(norm)) return true;
-
-      if (q?.type === 'passage2col' || q?.type === 'fill') {
-        const singular = norm.endsWith('s') && !norm.endsWith('ss') ? norm.slice(0, -1) : norm;
-        const plural = norm.endsWith('y') ? `${norm.slice(0, -1)}ies` : `${norm}s`;
-        return accepted.some(a => a === singular || a === plural);
-      }
-      return false;
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      document.getElementById('bgmToggleBtn').textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
+      if (bgmEnabled) startBgm(); else stopBgm();
     }
 
     function getStudentLabel() {
@@ -801,387 +725,57 @@
       return name ? (cls ? `${name} • ${cls}` : name) : 'Học sinh IPE';
     }
 
-    function drawHiddenPack(slot) {
-      const candidates = slot === 'pack1'
-        ? ['pack3', 'pack4', 'pack5']
-        : ['pack4', 'pack5', 'pack6'];
+    function selectPack(slot) {
+      const candidates = slot === 'pack1' ? ['pack3', 'pack4', 'pack5'] : ['pack4', 'pack5', 'pack6'];
       const filtered = candidates.filter(p => p !== lastDrawnPack);
-      const pool = filtered.length ? filtered : HIDDEN_PACK_POOL;
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const chosen = (filtered.length ? filtered : HIDDEN_PACK_POOL)[Math.floor(Math.random() * (filtered.length ? filtered.length : HIDDEN_PACK_POOL.length))];
       lastDrawnPack = chosen;
       state.pack = slot;
       state.drawnPack = chosen;
 
-      const pack1Btn = document.getElementById('pack1Btn');
-      const pack2Btn = document.getElementById('pack2Btn');
-      if (pack1Btn && pack2Btn) {
-        pack1Btn.className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack1' ? 'border-purple-500 shadow-sm' : 'border-purple-200 hover:border-purple-400'} transition`;
-        pack2Btn.className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack2' ? 'border-purple-500 shadow-sm' : 'border-purple-200 hover:border-purple-400'} transition`;
-      }
+      document.getElementById('pack1Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack1' ? 'border-purple-500 shadow-sm' : 'border-purple-200 hover:border-purple-400'} transition`;
+      document.getElementById('pack2Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack2' ? 'border-purple-500 shadow-sm' : 'border-purple-200 hover:border-purple-400'} transition`;
 
-      const slotLabel = slot === 'pack1' ? 'Đề 1 (Giữa HK2)' : 'Đề 2 (Cuối HK2)';
-      showToast(`🎲 ${slotLabel} bốc trúng đề ẩn (${chosen.toUpperCase()})!`);
       startPackExam(slot, chosen);
     }
 
-    function selectPack(pack) {
-      drawHiddenPack(pack);
-    }
-
-    function startPackExam(pack, drawnPack = null) {
+    function startPackExam(slot, drawnPack) {
       startBgm();
       state.mode = 'exam';
       state.answers = {};
       state.currentIndex = 0;
       state.secondsLeft = 1800;
 
-      const actualPack = drawnPack || state.drawnPack || (pack === 'pack1' ? 'pack3' : 'pack5');
-      const shiftMap = { pack3: 0, pack4: 1, pack5: 3, pack6: 4 };
-      const shift = shiftMap[actualPack] ?? 0;
-      const isMidterm = pack === 'pack1';
-      const reverseOrder = !isMidterm && (actualPack === 'pack6');
+      const shiftMap = { pack3: 0, pack4: 7, pack5: 15, pack6: 23 };
+      const shift = shiftMap[drawnPack] || 0;
+      const isMidterm = slot === 'pack1';
 
-      const rotateArr = (arr, k) => arr.map((_, idx) => arr[(idx + k) % arr.length]);
-      const midListen = ROUND_DATA.listen.slice(0, 7);
-      const finalListen = ROUND_DATA.listen.slice(3);
-      const midFill = ROUND_DATA.fill.slice(0, 7);
-      const finalFill = ROUND_DATA.fill.slice(3);
-      const midOrder = ROUND_DATA.order.slice(0, 7);
-      const finalOrder = ROUND_DATA.order.slice(3);
-
-      const baseFill = isMidterm ? midFill : finalFill;
-      const baseOrder = isMidterm ? midOrder : finalOrder;
-
-      const pack3ExtraListen = [
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'They visited the science museum on Sunday morning.', options: ['museum', 'library', 'stadium', 'aquarium'], answer: 'museum' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We should bring a reusable bottle to school.', options: ['reusable bottle', 'plastic bag', 'paper cup', 'metal box'], answer: 'reusable bottle' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The train arrives at platform four at eight.', options: ['8:00', '8:15', '8:30', '9:00'], answer: '8:00' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'My sister practices piano for forty minutes.', options: ['piano', 'violin', 'guitar', 'drums'], answer: 'piano' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Farmers harvest rice in the golden fields.', options: ['rice', 'corn', 'wheat', 'tea'], answer: 'rice' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The post office is opposite the supermarket.', options: ['supermarket', 'cinema', 'hospital', 'bakery'], answer: 'supermarket' }
-      ];
-
-      const pack4ExtraListen = [
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Our class planted fifty mangrove trees by the river.', options: ['mangrove trees', 'pine trees', 'bamboo poles', 'banana leaves'], answer: 'mangrove trees' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The librarian told us to whisper in the reading room.', options: ['reading room', 'playground', 'cafeteria', 'parking lot'], answer: 'reading room' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Grandfather repairs old clocks in his workshop.', options: ['clocks', 'bicycles', 'umbrellas', 'shoes'], answer: 'clocks' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We saw a flock of seagulls flying over the harbor.', options: ['seagulls', 'eagles', 'owls', 'penguins'], answer: 'seagulls' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Please pack a raincoat because clouds are gathering.', options: ['raincoat', 'sunglasses', 'swimsuit', 'scarf'], answer: 'raincoat' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The art exhibition opens at half past nine.', options: ['9:30', '9:00', '10:00', '8:30'], answer: '9:30' }
-      ];
-
-      const pack5ExtraListen = [
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Students collected bottles to recycle for the green club.', options: ['recycle bottles', 'burn trash', 'buy toys', 'cut branches'], answer: 'recycle bottles' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The ferry departs from the pier every twenty minutes.', options: ['ferry', 'subway', 'helicopter', 'tram'], answer: 'ferry' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Nam prefers cycling along the river path in autumn.', options: ['cycling', 'skating', 'skiing', 'surfing'], answer: 'cycling' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The baker took fresh loaves out of the oven.', options: ['loaves', 'pizzas', 'pancakes', 'cookies'], answer: 'loaves' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We need a compass to find north in the forest.', options: ['compass', 'thermometer', 'ruler', 'calculator'], answer: 'compass' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The festival lanterns glowed brightly along the old street.', options: ['lanterns', 'candles', 'torches', 'flashlights'], answer: 'lanterns' }
-      ];
-
-      const pack6ExtraListen = [
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The aquarium has a glass tunnel under the water.', options: ['glass tunnel', 'wooden bridge', 'stone wall', 'iron gate'], answer: 'glass tunnel' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Mai wrote a postcard to her pen friend in London.', options: ['postcard', 'invoice', 'ticket', 'receipt'], answer: 'postcard' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'Solar panels on the roof generate clean electricity.', options: ['solar panels', 'water pumps', 'windmills', 'batteries'], answer: 'solar panels' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The choir sang folk songs at the community hall.', options: ['folk songs', 'rock music', 'jazz solos', 'rap battles'], answer: 'folk songs' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'We carried binoculars to watch birds on the hill.', options: ['binoculars', 'microscopes', 'telescopes', 'cameras'], answer: 'binoculars' },
-        { q: '🎧 Nghe và chọn đáp án đúng:', speak: 'The bus ticket costs twelve thousand dong.', options: ['12,000 VND', '20,000 VND', '10,000 VND', '15,000 VND'], answer: '12,000 VND' }
-      ];
-
-      const listenBankByPack = {
-        pack1: [...ROUND_DATA.listen],
-        pack2: [...ROUND_DATA.listen.slice().reverse()],
-        pack3: [...ROUND_DATA.listen, ...pack3ExtraListen],
-        pack4: [...pack4ExtraListen, ...ROUND_DATA.listen.slice(0, 6)],
-        pack5: [...pack5ExtraListen, ...ROUND_DATA.listen.slice(4)],
-        pack6: [...pack6ExtraListen, ...ROUND_DATA.listen.slice().reverse().slice(0, 6)]
-      };
-
-      const rawListen = listenBankByPack[actualPack] || ROUND_DATA.listen;
-      const listenSource = reverseOrder ? rotateArr(rawListen, shift).reverse() : rotateArr(rawListen, shift);
-      const fillSource = reverseOrder ? rotateArr(baseFill, shift).reverse() : rotateArr(baseFill, shift);
-      const orderSource = reverseOrder ? rotateArr(baseOrder, shift).reverse() : rotateArr(baseOrder, shift);
-      const pronSource = isMidterm ? PRONUNCIATION_BANK.slice(0, 25) : PRONUNCIATION_BANK.slice(15);
+      const listenSrc = rotateArray(LISTEN_BASE, shift);
+      const fillSrc = rotateArray(FILL_BASE, shift);
+      const orderSrc = rotateArray(ORDER_BASE, shift);
+      const pronSrc = rotateArray(PRONUNCIATION_BANK, shift);
 
       const pool = [];
-      const tag = isMidterm ? 'Giữa HK2' : 'Cuối HK2';
-
       for (let i = 0; i < 60; i++) {
-        const it = listenSource[(i + shift * 5) % listenSource.length];
-        pool.push({
-          id: pool.length + 1,
-          type: 'mcq',
-          points: 10,
-          prompt: `${it.q} (${tag} • ${actualPack.toUpperCase()} #${i + 1})`,
-          speak: it.speak,
-          options: rotateArr(it.options, (i + shift * 2) % it.options.length),
-          answer: it.answer
-        });
+        const [speak, options, answer] = listenSrc[i % listenSrc.length];
+        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng (${drawnPack.toUpperCase()} #${i + 1}):`, speak, options: shuffle(options), answer });
       }
-
       for (let i = 0; i < 60; i++) {
-        const it = fillSource[i % fillSource.length];
-        pool.push({
-          id: pool.length + 1,
-          type: 'fill',
-          points: 10,
-          prompt: `${it.q} (${tag} • ${actualPack.toUpperCase()} #${i + 1})`,
-          hint: it.hint,
-          answer: it.answer
-        });
+        const [q, hint, answer] = fillSrc[i % fillSrc.length];
+        pool.push({ id: pool.length + 1, type: 'fill', points: 10, prompt: `✍️ Gõ 1 từ còn thiếu: ${q}`, hint, answer });
       }
-
       for (let i = 0; i < 40; i++) {
-        const it = orderSource[i % orderSource.length];
-        const words = [...it.words].sort(() => Math.random() - 0.5);
-        pool.push({
-          id: pool.length + 1,
-          type: 'order',
-          points: 10,
-          prompt: it.q,
-          words,
-          answer: it.answer
-        });
+        const [words, answer] = orderSrc[i % orderSrc.length];
+        pool.push({ id: pool.length + 1, type: 'order', points: 10, prompt: '🌉 Sắp xếp từ thành câu đúng:', words: shuffle(words), answer });
       }
-
       for (let i = 0; i < 40; i++) {
-        const it = pronSource[i % pronSource.length];
-        const shuffledOptions = [...it.options].sort(() => Math.random() - 0.5);
-        pool.push({
-          ...it,
-          id: pool.length + 1,
-          options: shuffledOptions,
-          pronItems: shuffledOptions.map((w) => it.optionLabels?.[w] || w)
-        });
+        const p = pronSrc[i % pronSrc.length];
+        const opts = shuffle(p.options);
+        pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
       }
 
-      state.questions = pool;
-      const slotName = pack === 'pack1' ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2';
-      beginQuizScreen(`${slotName} • Bốc ${actualPack.toUpperCase()} (200 câu)`);
-    }
-
-    function goHome() {
-      clearInterval(state.timerId);
-      document.getElementById('submitModal')?.classList.add('hidden');
-      document.getElementById('quizScreen').classList.add('hidden');
-      document.getElementById('resultScreen').classList.add('hidden');
-      document.getElementById('homeScreen').classList.remove('hidden');
-      document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
-    }
-
-    // ================== BÀI 5: NỐI TỪ - HÌNH ẢNH ==================
-    let matchState = {
-      cards: [],
-      selectedId: null,
-      matchedPairs: new Set(),
-      wrongIds: new Set()
-    };
-
-    function startMatchRound() {
-      startBgm();
-      state.mode = 'match';
-      state.answers = {};
-      state.currentIndex = 0;
-      state.secondsLeft = 900;
-
-      const deckIdx = drawDailyDeck(5);
-      const extraMatchSets = [
-        [
-          { id: 'compass', word: 'compass', art: '🧭🗺️⛰️', label: 'Compass' },
-          { id: 'lantern', word: 'festival lantern', art: '🏮✨🌙', label: 'Lantern' },
-          { id: 'aquarium', word: 'aquarium tunnel', art: '🐠🦈🌊', label: 'Aquarium' },
-          { id: 'postcard', word: 'send a postcard', art: '📮✉️🌍', label: 'Postcard' },
-          { id: 'recycle', word: 'recycle bottles', art: '♻️🧴🌱', label: 'Recycle' },
-          { id: 'lighthouse', word: 'lighthouse', art: '🗼🌊⛵', label: 'Lighthouse' }
-        ],
-        [
-          { id: 'volcano', word: 'volcano', art: '🌋🔥☁️', label: 'Volcano' },
-          { id: 'telescope', word: 'telescope', art: '🔭🌟🌌', label: 'Telescope' },
-          { id: 'submarine', word: 'submarine', art: '🤿🐠🌊', label: 'Submarine' },
-          { id: 'orchard', word: 'fruit orchard', art: '🍎🍊🌳', label: 'Orchard' },
-          { id: 'windmill', word: 'windmill', art: '🌬️⚡🏡', label: 'Windmill' },
-          { id: 'library', word: 'quiet library', art: '📚🤫🏫', label: 'Library' }
-        ]
-      ];
-      const allMatchPairs = [ROUND_DATA.matchPairs, ...extraMatchSets];
-      const activePairs = allMatchPairs[deckIdx % allMatchPairs.length];
-
-      const cards = [];
-      activePairs.forEach((p) => {
-        cards.push({ uid: `${p.id}-word`, pairId: p.id, kind: 'word', text: p.word });
-        cards.push({ uid: `${p.id}-pic`, pairId: p.id, kind: 'pic', art: p.art, label: p.label });
-      });
-      cards.sort(() => Math.random() - 0.5);
-
-      matchState = {
-        cards,
-        selectedId: null,
-        matchedPairs: new Set(),
-        wrongIds: new Set()
-      };
-
-      state.questions = [{
-        id: 1,
-        type: 'match',
-        points: 100,
-        prompt: `Match an English word/phrase with a relevant picture. (Đề ${deckIdx + 1}/10 • 9 đề ẩn)`,
-        answer: '6/6'
-      }];
-
-      showToast(`🎲 Bài 5 bốc trúng đề ẩn #${deckIdx + 1}/10!`);
-      beginQuizScreen(`🖼️ Bài 5 • Đề ${deckIdx + 1}/10 (9 đề ẩn)`);
-    }
-
-    function selectMatchCard(uid) {
-      if (state.mode !== 'match') return;
-      const card = matchState.cards.find(c => c.uid === uid);
-      if (!card || matchState.matchedPairs.has(card.pairId)) return;
-
-      if (card.kind === 'word') {
-        speakText(card.text);
-      }
-
-      if (!matchState.selectedId) {
-        matchState.selectedId = uid;
-        renderQuestion();
-        return;
-      }
-
-      if (matchState.selectedId === uid) {
-        matchState.selectedId = null;
-        renderQuestion();
-        return;
-      }
-
-      const first = matchState.cards.find(c => c.uid === matchState.selectedId);
-      matchState.selectedId = null;
-
-      if (first && first.pairId === card.pairId && first.kind !== card.kind) {
-        matchState.matchedPairs.add(card.pairId);
-        state.answers[0] = `${matchState.matchedPairs.size}/6`;
-        showToast(`✅ Ghép đúng: ${card.pairId}!`);
-        if (matchState.matchedPairs.size === ROUND_DATA.matchPairs.length) {
-          showToast('🎉 Hoàn thành đủ 6/6 cặp! Bạn có thể bấm Nộp bài.');
-        }
-      } else if (first) {
-        matchState.wrongIds = new Set([first.uid, card.uid]);
-        showToast('❌ Chưa khớp, thử lại nhé!');
-        renderQuestion();
-        setTimeout(() => {
-          matchState.wrongIds.clear();
-          renderQuestion();
-        }, 550);
-        return;
-      }
-      renderQuestion();
-    }
-
-    // ================== 4 BÀI TỰ LUYỆN ==================
-    function startDailyRound(num) {
-      startBgm();
-      state.mode = 'round';
-      state.roundNum = num;
-      state.answers = {};
-      state.currentIndex = 0;
-      state.secondsLeft = 900;
-
-      const deckIdx = drawDailyDeck(num);
-      const deckTag = `Đề ${deckIdx + 1}/10 (9 đề ẩn)`;
-
-      if (num === 1) {
-        const grammarAcceptedByBlank = {
-          1: ['village', 'town', 'hamlet'],
-          2: ['beach', 'coast', 'shore', 'mountain', 'mountains', 'street', 'streets', 'road', 'path'],
-          3: ['play', 'played'],
-          4: ['fishing', 'small', 'wooden', 'local'],
-          5: ['gentle', 'soft', 'calm', 'blue', 'quiet']
-        };
-        const rotatedBlanks = rotateArray(ROUND_DATA.passage.blanks, deckIdx % ROUND_DATA.passage.blanks.length);
-        state.questions = rotatedBlanks.map((b, idx) => ({
-          id: b.num,
-          type: 'passage2col',
-          points: 20,
-          prompt: `Hoàn thành 5 chỗ trống nâng cao trong đoạn văn [${deckTag}]:`,
-          passage: ROUND_DATA.passage.text,
-          hint: `💡 Gợi ý: ${b.hint}`,
-          choices: rotateArray(b.choices, deckIdx + idx),
-          answer: b.answer,
-          acceptedAnswers: grammarAcceptedByBlank[b.num] || [b.answer]
-        }));
-      } else if (num === 2) {
-        const hardOrderExtra = [
-          { q: '🌉 Sắp xếp câu nâng cao:', words: ['If', 'it', 'rains', 'tomorrow,', 'we', 'will', 'stay', 'inside.'], answer: 'If it rains tomorrow, we will stay inside.' },
-          { q: '🌉 Sắp xếp câu nâng cao:', words: ['Although', 'he', 'was', 'tired,', 'he', 'finished', 'his', 'homework.'], answer: 'Although he was tired, he finished his homework.' },
-          { q: '🌉 Sắp xếp câu nâng cao:', words: ['We', 'should', 'turn', 'off', 'lights', 'to', 'save', 'energy.'], answer: 'We should turn off lights to save energy.' }
-        ];
-        const orderPool = rotateArray([...ROUND_DATA.order, ...hardOrderExtra], deckIdx);
-        state.questions = orderPool.slice(0, 10).map((it, idx) => ({
-          id: idx + 1,
-          type: 'order',
-          points: 10,
-          prompt: `${it.q} [${deckTag}]`,
-          words: [...it.words].sort(() => Math.random() - 0.5),
-          answer: it.answer
-        }));
-      } else if (num === 3) {
-        const hardListenExtra = [
-          { q: '🎧 Nghe nâng cao và chọn đáp án đúng:', speak: 'The library opens at a quarter past eight on weekdays.', options: ['8:15', '8:30', '8:45', '7:45'], answer: '8:15' },
-          { q: '🎧 Nghe nâng cao và chọn đáp án đúng:', speak: 'My uncle travels to Ho Chi Minh City by express train twice a month.', options: ['by express train', 'by ferry', 'by bicycle', 'on foot'], answer: 'by express train' },
-          { q: '🎧 Nghe nâng cao và chọn đáp án đúng:', speak: 'They collected plastic bottles along the coast to protect sea turtles.', options: ['protect sea turtles', 'sell souvenirs', 'build castles', 'catch birds'], answer: 'protect sea turtles' }
-        ];
-        const listenPool = rotateArray([...ROUND_DATA.listen, ...hardListenExtra], deckIdx);
-        state.questions = listenPool.slice(0, 10).map((it, idx) => ({
-          id: idx + 1,
-          type: 'mcq',
-          points: 10,
-          prompt: `${it.q} [${deckTag}]`,
-          speak: it.speak,
-          options: rotateArray(it.options, deckIdx + idx),
-          answer: it.answer
-        }));
-      } else {
-        const hardFillExtra = [
-          { q: '✍️ Gõ 1 từ nâng cao: We should ___ plastic waste to keep the ocean clean.', hint: 'giảm thiểu', answer: 'reduce' },
-          { q: '✍️ Gõ 1 từ nâng cao: Solar panels turn sunlight into clean ___.', hint: 'điện năng', answer: 'electricity' },
-          { q: '✍️ Gõ 1 từ nâng cao: The ancient ___ guided ships safely into the harbor.', hint: 'ngọn hải đăng', answer: 'lighthouse' }
-        ];
-        const fillPool = rotateArray([...ROUND_DATA.fill, ...hardFillExtra], deckIdx);
-        state.questions = fillPool.slice(0, 10).map((it, idx) => ({
-          id: idx + 1,
-          type: 'fill',
-          points: 10,
-          prompt: `${it.q} [${deckTag}]`,
-          hint: it.hint,
-          answer: it.answer
-        }));
-      }
-
-      const badges = {
-        1: `🧩 Bài 1: Đảo từ vựng • ${deckTag}`,
-        2: `🌉 Bài 2: Cầu gỗ sắp xếp • ${deckTag}`,
-        3: `🐢 Bài 3: Rùa con về biển • ${deckTag}`,
-        4: `🏰 Bài 4: Pháo đài điền từ • ${deckTag}`
-      };
-      showToast(`🎲 Bài ${num} bốc trúng đề ẩn #${deckIdx + 1}/10!`);
-      beginQuizScreen(badges[num] || `🐢 Bài ${num} • ${deckTag}`);
-    }
-
-    function startPronunciationSet() {
-      startBgm();
-      state.mode = 'pronunciation';
-      state.answers = {};
-      state.currentIndex = 0;
-      state.secondsLeft = 1200;
-
-      state.questions = PRONUNCIATION_BANK.map((q) => {
-        const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
-        return {
-          ...q,
-          options: shuffledOptions,
-          pronItems: shuffledOptions.map((w) => q.optionLabels?.[w] || w)
-        };
-      });
-      beginQuizScreen('🗣️ Phát âm (40 câu)');
+      state.questions = isMidterm ? pool : shuffle(pool);
+      beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (200 câu)`);
     }
 
     function startExam(kind) {
@@ -1191,15 +785,104 @@
       state.currentIndex = 0;
       state.secondsLeft = kind === 'full' ? 1800 : 600;
 
-      const pool = [];
-      ROUND_DATA.listen.forEach((it) => pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: it.q, speak: it.speak, options: it.options, answer: it.answer }));
-      ROUND_DATA.fill.forEach((it) => pool.push({ id: pool.length + 1, type: 'fill', points: 10, prompt: it.q, hint: it.hint, answer: it.answer }));
-      ROUND_DATA.order.forEach((it) => pool.push({ id: pool.length + 1, type: 'order', points: 10, prompt: it.q, words: it.words, answer: it.answer }));
-      PRONUNCIATION_BANK.slice(0, 15).forEach(it => pool.push({ ...it, id: pool.length + 1 }));
+      if (kind === 'full') {
+        startPackExam(state.pack, state.drawnPack);
+        return;
+      }
 
-      const count = kind === 'full' ? pool.length : Math.min(20, pool.length);
-      state.questions = pool.slice(0, count);
-      beginQuizScreen(kind === 'full' ? '🎯 Thi chính thức' : '🔥 Luyện nhanh');
+      const pool = [];
+      shuffle(LISTEN_BASE).slice(0, 5).forEach(([speak, options, answer], i) => pool.push({ id: i + 1, type: 'mcq', points: 10, prompt: '🎧 Nghe và chọn đáp án đúng:', speak, options: shuffle(options), answer }));
+      shuffle(FILL_BASE).slice(0, 5).forEach(([q, hint, answer], i) => pool.push({ id: i + 6, type: 'fill', points: 10, prompt: `✍️ Gõ 1 từ còn thiếu: ${q}`, hint, answer }));
+      shuffle(ORDER_BASE).slice(0, 5).forEach(([words, answer], i) => pool.push({ id: i + 11, type: 'order', points: 10, prompt: '🌉 Sắp xếp từ thành câu đúng:', words: shuffle(words), answer }));
+      shuffle(PRONUNCIATION_BANK).slice(0, 5).forEach((p, i) => {
+        const opts = shuffle(p.options);
+        pool.push({ ...p, id: i + 16, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
+      });
+      state.questions = pool;
+      beginQuizScreen('🔥 Luyện nhanh (20 câu)');
+    }
+
+    function startPronunciationSet() {
+      startBgm();
+      state.mode = 'pronunciation';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 1200;
+      state.questions = shuffle(PRONUNCIATION_BANK).map((p, i) => {
+        const opts = shuffle(p.options);
+        return { ...p, id: i + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) };
+      });
+      beginQuizScreen('🗣️ Bộ đề Phát âm (40 câu)');
+    }
+
+    function startDailyRound(num) {
+      startBgm();
+      state.mode = 'round';
+      state.roundNum = num;
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 900;
+      const deckIdx = drawDailyDeck(num);
+      const deckTag = `Đề ${deckIdx + 1}/10`;
+
+      if (num === 1) {
+        state.questions = rotateArray(PASSAGE_BLANKS, deckIdx).map(b => ({
+          id: b.num, type: 'passage2col', points: 20,
+          prompt: `Hoàn thành 5 chỗ trống trong đoạn văn [${deckTag}]:`,
+          passage: PASSAGE_TEXT, hint: `💡 Gợi ý: ${b.hint}`, choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
+        }));
+      } else if (num === 2) {
+        state.questions = rotateArray(ORDER_BASE, deckIdx).slice(0, 10).map(([words, answer], i) => ({
+          id: i + 1, type: 'order', points: 10, prompt: `🌉 Sắp xếp từ thành câu đúng [${deckTag}]:`, words: shuffle(words), answer
+        }));
+      } else if (num === 3) {
+        state.questions = rotateArray(LISTEN_BASE, deckIdx).slice(0, 10).map(([speak, options, answer], i) => ({
+          id: i + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${deckTag}]:`, speak, options: shuffle(options), answer
+        }));
+      } else {
+        state.questions = rotateArray(FILL_BASE, deckIdx).slice(0, 10).map(([q, hint, answer], i) => ({
+          id: i + 1, type: 'fill', points: 10, prompt: `✍️ Gõ 1 từ còn thiếu [${deckTag}]: ${q}`, hint, answer
+        }));
+      }
+      beginQuizScreen(`🐢 Bài ${num} • ${deckTag}`);
+    }
+
+    function startMatchRound() {
+      startBgm();
+      state.mode = 'match';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 900;
+      const deckIdx = drawDailyDeck(5);
+      const activePairs = rotateArray(MATCH_PAIRS, deckIdx % MATCH_PAIRS.length).slice(0, 6);
+      const cards = [];
+      activePairs.forEach(p => {
+        cards.push({ uid: `${p.id}-w`, pairId: p.id, kind: 'word', text: p.word });
+        cards.push({ uid: `${p.id}-p`, pairId: p.id, kind: 'pic', art: p.art, label: p.label });
+      });
+      matchState = { cards: shuffle(cards), selectedId: null, matchedPairs: new Set(), wrongIds: new Set(), pairCount: activePairs.length };
+      state.questions = [{ id: 1, type: 'match', points: 100, prompt: `Match an English word/phrase with a relevant picture. (Đề ${deckIdx + 1}/10)`, answer: '6/6' }];
+      beginQuizScreen(`🖼️ Bài 5 • Đề ${deckIdx + 1}/10`);
+    }
+
+    function selectMatchCard(uid) {
+      const card = matchState.cards.find(c => c.uid === uid);
+      if (!card || matchState.matchedPairs.has(card.pairId)) return;
+      if (card.kind === 'word') speakText(card.text);
+      if (!matchState.selectedId) { matchState.selectedId = uid; renderQuestion(); return; }
+      if (matchState.selectedId === uid) { matchState.selectedId = null; renderQuestion(); return; }
+      const first = matchState.cards.find(c => c.uid === matchState.selectedId);
+      matchState.selectedId = null;
+      if (first && first.pairId === card.pairId && first.kind !== card.kind) {
+        matchState.matchedPairs.add(card.pairId);
+        state.answers[0] = `${matchState.matchedPairs.size}/${matchState.pairCount}`;
+      } else if (first) {
+        matchState.wrongIds = new Set([first.uid, card.uid]);
+        renderQuestion();
+        setTimeout(() => { matchState.wrongIds.clear(); renderQuestion(); }, 500);
+        return;
+      }
+      renderQuestion();
     }
 
     function beginQuizScreen(badgeText) {
@@ -1208,7 +891,6 @@
       document.getElementById('quizScreen').classList.remove('hidden');
       document.getElementById('quizBadge').textContent = badgeText;
       document.getElementById('hudStudent').textContent = `🐢 ${getStudentLabel()}`;
-
       clearInterval(state.timerId);
       updateHud();
       state.timerId = setInterval(() => {
@@ -1216,37 +898,17 @@
         updateHud();
         if (state.secondsLeft === 0) submitExam();
       }, 1000);
-
       renderQuestion();
     }
 
-    // ================== HIỂN THỊ & CHẤM ĐIỂM ==================
-    function calculateScore() {
-      if (state.mode === 'match') {
-        return Math.round((matchState.matchedPairs.size / ROUND_DATA.matchPairs.length) * 100);
-      }
-      let score = 0;
-      state.questions.forEach((q, idx) => {
-        const userAns = state.answers[idx];
-        if (isAnswerCorrect(q, userAns)) {
-          score += q.points || 10;
-        }
-      });
-      return score;
-    }
-
     function updateHud() {
-      const mins = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
-      const secs = String(state.secondsLeft % 60).padStart(2, '0');
-      const total = state.mode === 'match' ? ROUND_DATA.matchPairs.length : state.questions.length;
-      const done = state.mode === 'match'
-        ? matchState.matchedPairs.size
-        : Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
-      document.getElementById('hudTimer').textContent = `${mins}:${secs}`;
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+      const s = String(state.secondsLeft % 60).padStart(2, '0');
+      const total = state.mode === 'match' ? matchState.pairCount : state.questions.length;
+      const done = state.mode === 'match' ? matchState.matchedPairs.size : Object.values(state.answers).filter(v => Array.isArray(v) ? v.length > 0 : String(v || '').trim() !== '').length;
+      document.getElementById('hudTimer').textContent = `${m}:${s}`;
       document.getElementById('hudScore').textContent = `🔒 Đã làm: ${done}/${total}`;
-
-      const pct = total ? ((state.currentIndex + 1) / total) * 80 + 8 : 10;
-      document.getElementById('turtleRunner').style.left = `${Math.min(86, pct)}%`;
+      document.getElementById('turtleRunner').style.left = `${Math.min(86, total ? ((state.currentIndex + 1) / total) * 80 + 8 : 10)}%`;
     }
 
     function renderPassageHtml(passageText, activeIndex) {
@@ -1254,244 +916,108 @@
       for (let i = 0; i < 5; i++) {
         const num = i + 1;
         const val = state.answers[i] || '';
-        const isActive = i === activeIndex;
-        const cls = isActive
-          ? 'bg-amber-100 border-amber-400 text-amber-950 ring-2 ring-amber-200'
-          : val
-            ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-            : 'bg-sky-50 border-sky-400 text-sky-900';
-        const label = val ? `(${num}) ${val}` : `(${num}) ___`;
-        html = html.replace(
-          `(${num}) ______`,
-          `<button type="button" onclick="jumpToBlank(${i})" class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-full border-2 border-dashed font-extrabold text-sm transition cursor-pointer ${cls}">${label}</button>`
-        );
+        const cls = i === activeIndex ? 'bg-amber-100 border-amber-400 text-amber-950' : val ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-900';
+        html = html.replace(`(${num}) ______`, `<button type="button" onclick="state.currentIndex=${i};renderQuestion();" class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg border font-extrabold text-sm ${cls}">${val ? `${num}. ${val}` : `(${num}) ______`}</button>`);
       }
       return html;
     }
 
-    function jumpToBlank(idx) {
-      if (idx >= 0 && idx < state.questions.length) {
-        state.currentIndex = idx;
-        renderQuestion();
-      }
-    }
-
     function renderQuestion() {
+      const area = document.getElementById('questionArea');
+      const speakBtn = document.getElementById('speakBtn');
       const q = state.questions[state.currentIndex];
       if (!q) return;
+      updateHud();
 
       if (state.mode === 'match' || q.type === 'match') {
-        document.getElementById('quizProgressText').textContent =
-          `Ghép ${matchState.matchedPairs.size}/${ROUND_DATA.matchPairs.length} cặp • 100 điểm`;
-        document.getElementById('speakBtn').classList.add('hidden');
-        const area = document.getElementById('questionArea');
-        area.innerHTML = `
-          <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 font-extrabold text-slate-900">
-            ${q.prompt}
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-1">
-            ${matchState.cards.map(c => {
-              const isMatched = matchState.matchedPairs.has(c.pairId);
-              const isSelected = matchState.selectedId === c.uid;
-              const isWrong = matchState.wrongIds.has(c.uid);
-              const cls = isMatched ? 'matched' : isWrong ? 'wrong' : isSelected ? 'selected' : '';
-              return `
-                <button type="button" onclick="selectMatchCard('${c.uid}')"
-                  class="match-tile ${cls} rounded-2xl p-4 min-h-[112px] flex flex-col items-center justify-center text-center transition cursor-pointer">
-                  ${
-                    c.kind === 'word'
-                      ? `<span class="text-base md:text-lg font-extrabold text-slate-900 leading-snug">${c.text}</span>`
-                      : `<span class="text-3xl mb-1">${c.art}</span><span class="text-xs font-bold text-slate-600">${c.label}</span>`
-                  }
-                </button>`;
-            }).join('')}
-          </div>`;
-        updateHud();
+        speakBtn.classList.add('hidden');
+        document.getElementById('quizProgressText').textContent = `Ghép cặp: ${matchState.matchedPairs.size}/${matchState.pairCount}`;
+        area.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">` + matchState.cards.map(c => {
+          const cls = ['match-tile rounded-2xl p-3.5 text-center cursor-pointer transition flex flex-col items-center justify-center gap-1', matchState.matchedPairs.has(c.pairId) ? 'matched' : '', matchState.selectedId === c.uid ? 'selected' : '', matchState.wrongIds.has(c.uid) ? 'wrong' : ''].join(' ');
+          return c.kind === 'word'
+            ? `<button type="button" onclick="selectMatchCard('${c.uid}')" class="${cls}"><span class="text-xs font-bold text-sky-700">🔊 Word</span><span class="font-black text-slate-900">${c.text}</span></button>`
+            : `<button type="button" onclick="selectMatchCard('${c.uid}')" class="${cls}"><span class="text-2xl">${c.art}</span><span class="text-xs font-extrabold text-slate-700">${c.label}</span></button>`;
+        }).join('') + `</div>`;
         return;
       }
 
-      document.getElementById('quizProgressText').textContent =
-        `Câu ${state.currentIndex + 1}/${state.questions.length} • ${q.points} điểm`;
-
-      const speakBtn = document.getElementById('speakBtn');
-      if (q.speak) speakBtn.classList.remove('hidden');
-      else speakBtn.classList.add('hidden');
-
-      const area = document.getElementById('questionArea');
-      const saved = state.answers[state.currentIndex] || '';
+      document.getElementById('quizProgressText').textContent = `Câu ${state.currentIndex + 1}/${state.questions.length} • ${q.points || 10}đ`;
+      speakBtn.classList.toggle('hidden', !q.speak);
+      const saved = state.answers[state.currentIndex];
+      let html = `<div class="text-base sm:text-lg font-extrabold text-slate-900">${q.prompt}</div>`;
 
       if (q.type === 'passage2col') {
-        const blankNum = state.currentIndex + 1;
-        area.innerHTML = `
-          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 font-extrabold text-slate-900">
-            ${q.prompt}
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <div class="lg:col-span-7 p-5 rounded-3xl bg-white border-2 border-sky-100 shadow-xs space-y-2">
-              <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-sky-700">
-                <span>📖 Bài đọc (${blankNum}/5)</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">100 điểm</span>
-              </div>
-              <p class="text-base md:text-lg text-slate-800 leading-9">
-                ${renderPassageHtml(q.passage, state.currentIndex)}
-              </p>
-            </div>
-            <div class="lg:col-span-5 p-5 rounded-3xl bg-sky-50/70 border-2 border-sky-200 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-900">✏️ Câu hỏi tách riêng</span>
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">20đ / từ</span>
-              </div>
-              <div class="text-sm font-extrabold text-slate-900">
-                Chọn từ cho chỗ trống <span class="text-orange-600">(${blankNum})</span>:
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                ${q.choices.map(word => {
-                  const selected = saved === word;
-                  return `
-                    <button type="button" onclick="pickPassageChoice('${word.replace(/'/g, "\\'")}')"
-                      class="px-3.5 py-3 rounded-2xl font-extrabold text-sm border-2 transition shadow-xs ${
-                        selected
-                          ? 'bg-gradient-to-b from-sky-500 to-sky-700 text-white border-sky-800 scale-[1.02]'
-                          : 'bg-gradient-to-b from-stone-500 to-stone-700 hover:from-stone-400 hover:to-stone-600 text-white border-stone-800'
-                      }">
-                      ${word}
-                    </button>`;
-                }).join('')}
-              </div>
-              <p class="text-xs font-semibold text-slate-500 pt-1">${q.hint}</p>
-            </div>
-          </div>`;
-        updateHud();
+        html += `<div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
+          <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" onclick="setAnswer(${JSON.stringify(ch)})" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved).toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}">${ch}</button>`).join('')}</div>`;
+      } else if (q.type === 'mcq') {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" onclick="setAnswer(${JSON.stringify(opt)})" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
+      } else if (q.type === 'order') {
+        const picked = Array.isArray(saved) ? saved : [];
+        html += `<div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.map((w, i) => `<button type="button" onclick="removeOrderWord(${i})" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('')}</div>
+          <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" onclick="addOrderWord(${JSON.stringify(w)})" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold text-sm">${w}</button>`).join('')}</div>`;
+      } else {
+        html += `${q.hint ? `<p class="text-sm font-semibold text-slate-500">Gợi ý: ${q.hint}</p>` : ''}
+          <input type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" oninput="setAnswer(this.value)" placeholder="Nhập từ trả lời..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
+      }
+      area.innerHTML = html;
+    }
+
+    function setAnswer(val) { state.answers[state.currentIndex] = val; updateHud(); renderQuestion(); }
+    function addOrderWord(w) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.push(w); state.answers[state.currentIndex] = cur; renderQuestion(); }
+    function removeOrderWord(i) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.splice(i, 1); state.answers[state.currentIndex] = cur; renderQuestion(); }
+    function prevQuestion() { if (state.mode !== 'match' && state.currentIndex > 0) { state.currentIndex--; renderQuestion(); } }
+    function nextQuestion() { if (state.mode === 'match') return; if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); } else openSubmitModal(); }
+    function openSubmitModal() {
+      const total = state.mode === 'match' ? matchState.pairCount : state.questions.length;
+      const done = state.mode === 'match' ? matchState.matchedPairs.size : Object.values(state.answers).filter(v => Array.isArray(v) ? v.length > 0 : String(v || '').trim() !== '').length;
+      document.getElementById('submitModalDesc').innerHTML = `Bạn đã làm <b>${done}/${total}</b> câu. Còn <b>${Math.max(0, total - done)}</b> câu chưa trả lời.`;
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+    function closeSubmitModal() { document.getElementById('submitModal').classList.add('hidden'); }
+
+    function submitExam() {
+      closeSubmitModal();
+      clearInterval(state.timerId);
+      stopBgm();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      const reviewList = document.getElementById('reviewList');
+
+      if (state.mode === 'match') {
+        const pts = Math.round((matchState.matchedPairs.size / matchState.pairCount) * 100);
+        document.getElementById('resultSummary').textContent = `${getStudentLabel()} • Ghép đúng ${matchState.matchedPairs.size}/${matchState.pairCount} cặp • ${pts} điểm`;
+        reviewList.innerHTML = MATCH_PAIRS.slice(0, matchState.pairCount).map(p => `<div class="p-3 rounded-2xl border bg-emerald-50 border-emerald-200 text-sm font-bold">${p.word} ↔ ${p.art} ${p.label}</div>`).join('');
+        if (pts > state.bestScore) { state.bestScore = pts; localStorage.setItem('ipe_best_score', String(pts)); }
         return;
       }
 
-      let html = `<p class="text-lg font-extrabold text-slate-900">${q.prompt}</p>`;
-      if (q.pronItems && q.pronItems.length) {
-        html += `<div class="flex flex-wrap gap-2.5 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-lg font-bold text-slate-900">`;
-        q.pronItems.forEach((itemHtml, idx) => {
-          html += `<span class="px-3 py-1 rounded-xl bg-white border border-sky-200 shadow-2xs">${String.fromCharCode(65 + idx)}. ${itemHtml}</span>`;
-        });
-        html += `</div>`;
-      }
-
-      if (q.type === 'mcq') {
-        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">`;
-        const optIcons = ['🐚', '🐠', '🦀', '⭐'];
-        q.options.forEach((opt, i) => {
-          const active = saved === opt;
-          const displayLabel = q.optionLabels?.[opt] || opt;
-          html += `
-            <button type="button" onclick="setAnswer('${opt.replace(/'/g, "\\'")}')"
-              class="p-3.5 rounded-2xl border-2 text-left font-bold transition ${
-                active ? 'border-sky-600 bg-sky-50 text-sky-950' : 'border-slate-200 bg-white hover:border-sky-300'
-              }">
-              <span class="mr-1.5 text-sky-600">${String.fromCharCode(65 + i)}.</span>
-              <span class="mr-1.5">${optIcons[i % optIcons.length]}</span>${displayLabel}
-            </button>`;
-        });
-        html += `</div>`;
-      } else if (q.type === 'order') {
-        html += `<div class="flex flex-wrap gap-2">`;
-        q.words.forEach(w => {
-          html += `<button type="button" onclick="appendWord('${w.replace(/'/g, "\\'")}')"
-            class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm border border-amber-300">🪵 ${w}</button>`;
-        });
-        html += `</div>`;
-        html += `
-          <div class="flex gap-2">
-            <input id="answerInput" type="text" value="${saved.replace(/"/g, '&quot;')}" oninput="setAnswer(this.value)"
-              placeholder="✨ Ghép câu tiếng Anh..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold focus:outline-none" />
-            <button type="button" onclick="setAnswer('')" class="px-4 py-3 rounded-2xl bg-slate-100 font-bold text-sm">🧹 Xóa</button>
-          </div>`;
-      } else {
-        if (q.hint) html += `<p class="text-sm font-semibold text-slate-500">${q.hint}</p>`;
-        html += `<input id="answerInput" type="text" value="${saved.replace(/"/g, '&quot;')}" oninput="setAnswer(this.value)"
-          placeholder="✍️ Nhập từ trả lời..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400" />`;
-      }
-
-      area.innerHTML = html;
-      updateHud();
-    }
-
-    function pickPassageChoice(word) {
-      state.answers[state.currentIndex] = word;
-      updateHud();
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
-      }
-      renderQuestion();
-    }
-
-    function setAnswer(val) {
-      state.answers[state.currentIndex] = val;
-      const input = document.getElementById('answerInput');
-      if (input && input.value !== val) input.value = val;
-      updateHud();
-      const qType = state.questions[state.currentIndex]?.type;
-      if (qType === 'mcq') renderQuestion();
-    }
-
-    function appendWord(word) {
-      const current = (state.answers[state.currentIndex] || '').trim();
-      setAnswer(current ? `${current} ${word}` : word);
-    }
-
-    function prevQuestion() {
-      if (state.currentIndex > 0) {
-        state.currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (state.currentIndex < state.questions.length - 1) {
-        state.currentIndex++;
-        renderQuestion();
-      } else {
-        openSubmitModal();
-      }
-    }
-
-    // ================== NỘP BÀI ==================
-    function openSubmitModal() {
-      const total = state.questions.length;
-      const done = Object.values(state.answers).filter(v => String(v || '').trim() !== '').length;
-      const left = Math.max(0, total - done);
-      document.getElementById('submitModalDesc').innerHTML =
-        `Bạn đã làm <b>${done}/${total}</b> câu. Còn <b>${left}</b> câu chưa trả lời. Bạn có chắc muốn nộp bài không?`;
-      document.getElementById('submitModal').classList.remove('hidden');
-    }
-
-    function submitExam() {
-      clearInterval(state.timerId);
-      document.getElementById('submitModal').classList.add('hidden');
-
-      const score = calculateScore();
-      const maxScore = state.questions.reduce((s, q) => s + (q.points || 10), 0);
-      if (score > state.bestScore) {
-        state.bestScore = score;
-        localStorage.setItem('ipe_best_score', String(score));
-      }
-
-      document.getElementById('quizScreen').classList.add('hidden');
-      document.getElementById('resultScreen').classList.remove('hidden');
-      document.getElementById('hudScore').textContent = `⭐ Score: ${score}`;
-      document.getElementById('resultSummary').textContent =
-        `🐢 ${getStudentLabel()} • 🏆 Điểm số: ${score}/${maxScore} điểm`;
-
-      const list = document.getElementById('reviewList');
-      list.innerHTML = state.questions.map((q, i) => {
-        const userAns = state.answers[i] || '(Chưa trả lời)';
-        const ok = isAnswerCorrect(q, userAns);
-        const acceptedText = getAcceptedAnswers(q).join(' / ');
-        return `
-          <div class="p-4 rounded-2xl border ${ok ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}">
-            <div class="font-bold text-sm text-slate-900">${ok ? '✅' : '❌'} Câu ${i + 1}: ${q.prompt}</div>
-            <div class="text-xs mt-1">
-              Bạn trả lời: <b>${userAns}</b> • Đáp án hợp lệ: <b class="text-emerald-700">${acceptedText || q.answer}</b>
-            </div>
-          </div>`;
+      let score = 0, maxScore = 0, correct = 0;
+      reviewList.innerHTML = state.questions.map((q, i) => {
+        const pts = q.points || 10;
+        maxScore += pts;
+        const raw = state.answers[i];
+        const userStr = Array.isArray(raw) ? raw.join(' ') : String(raw || '').trim();
+        const accepted = (q.accepted || [q.answer]).map(a => String(a).trim().toLowerCase().replace(/[.,!?]+$/g, ''));
+        const ok = accepted.includes(userStr.toLowerCase().replace(/[.,!?]+$/g, ''));
+        if (ok) { score += pts; correct++; }
+        return `<div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-sm">
+          <div class="font-extrabold">Câu ${i + 1}: ${ok ? '✅ Đúng' : '❌ Sai'} (${ok ? pts : 0}/${pts}đ)</div>
+          <div class="text-slate-700 mt-1">Bạn chọn: <b>${userStr || '(chưa trả lời)'}</b> • Đáp án: <b>${q.answer}</b></div>
+        </div>`;
       }).join('');
+      document.getElementById('resultSummary').textContent = `${getStudentLabel()} • Đúng ${correct}/${state.questions.length} câu • Tổng điểm: ${score}/${maxScore}`;
+      const norm = Math.min(100, Math.round((score / Math.max(1, maxScore)) * 100));
+      if (norm > state.bestScore) { state.bestScore = norm; localStorage.setItem('ipe_best_score', String(norm)); }
+    }
+
+    function goHome() {
+      clearInterval(state.timerId);
+      stopBgm();
+      closeSubmitModal();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
     }
 
     document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
