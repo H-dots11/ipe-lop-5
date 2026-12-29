@@ -64,13 +64,13 @@
       border-color: #dc2626;
     }
     .update2-ribbon {
-      transform: rotate(-18deg);
-      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      white-space: nowrap;
     }
   </style>
 </head>
 <body class="text-slate-800">
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-indigo-100">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-indigo-100">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white font-black flex items-center justify-center shadow">
@@ -105,10 +105,7 @@
 
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
     <div class="mb-6 flex flex-col items-center justify-center text-center">
-      <div class="relative inline-flex items-center gap-3.5 px-6 py-3 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
-        <span class="update2-ribbon absolute -top-3 -left-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black tracking-wider uppercase border border-white">
-          UPDATE 5 • 40 LISTEN + 4-OPT FILL
-        </span>
+      <div class="relative inline-flex flex-wrap items-center justify-center gap-3.5 px-6 py-3.5 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-700 via-violet-600 to-indigo-700 text-amber-300 flex items-center justify-center shadow ring-4 ring-purple-100">
           <svg viewBox="0 0 120 120" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE">
             <circle cx="60" cy="60" r="52" stroke="#fde047" stroke-width="5" stroke-dasharray="10 6" />
@@ -117,7 +114,12 @@
           </svg>
         </div>
         <div class="text-left">
-          <div class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
+              40 Nghe • Điền từ 4 đáp án
+            </span>
+          </div>
           <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-800 via-violet-700 to-indigo-700 bg-clip-text text-transparent">
             IPE LỚP 5 – VÒNG PHƯỜNG/XÃ
           </div>
