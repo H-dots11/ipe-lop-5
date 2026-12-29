@@ -83,10 +83,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
-        <button type="button" onclick="openIptPage()"
+        <a href="./ipt_toan_lop_5.html"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
           📐 Sang IPT Toán
-        </button>
+        </a>
         <a href="./ipv_tieng_viet_lop_5.html"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">
           📖 Sang IPV Tiếng Việt
@@ -107,7 +107,7 @@
     <div class="mb-6 flex flex-col items-center justify-center text-center">
       <div class="relative inline-flex items-center gap-3.5 px-6 py-3 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
         <span class="update2-ribbon absolute -top-3 -left-3 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black tracking-wider uppercase border border-white">
-          UPDATE 3 PATCH &amp; FIX
+          UPDATE 4 CLICK FIX
         </span>
         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-700 via-violet-600 to-indigo-700 text-amber-300 flex items-center justify-center shadow ring-4 ring-purple-100">
           <svg viewBox="0 0 120 120" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE">
@@ -184,10 +184,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-semibold text-purple-900">
           <span>🔗 Chuyển sang môn khác (Giữa HK2 &amp; Cuối HK2):</span>
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="openIptPage()"
-              class="underline font-extrabold text-indigo-700 hover:text-indigo-900 cursor-pointer">
+            <a href="./ipt_toan_lop_5.html"
+              class="underline font-extrabold text-indigo-700 hover:text-indigo-900">
               Mở IPT Toán Lớp 5 →
-            </button>
+            </a>
             <a href="./ipv_tieng_viet_lop_5.html"
               class="underline font-extrabold text-teal-700 hover:text-teal-900">
               Mở IPV Tiếng Việt Lớp 5 →
@@ -615,10 +615,6 @@
       box._t = setTimeout(() => box.classList.add('hidden'), 2400);
     }
 
-    function openIptPage() {
-      window.location.href = './ipt_toan_lop_5.html';
-    }
-
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -917,7 +913,7 @@
         const num = i + 1;
         const val = state.answers[i] || '';
         const cls = i === activeIndex ? 'bg-amber-100 border-amber-400 text-amber-950' : val ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-900';
-        html = html.replace(`(${num}) ______`, `<button type="button" onclick="state.currentIndex=${i};renderQuestion();" class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg border font-extrabold text-sm ${cls}">${val ? `${num}. ${val}` : `(${num}) ______`}</button>`);
+        html = html.replace(`(${num}) ______`, `<button type="button" data-passage-idx="${i}" class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg border font-extrabold text-sm ${cls}">${val ? `${num}. ${val}` : `(${num}) ______`}</button>`);
       }
       return html;
     }
@@ -935,9 +931,12 @@
         area.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">` + matchState.cards.map(c => {
           const cls = ['match-tile rounded-2xl p-3.5 text-center cursor-pointer transition flex flex-col items-center justify-center gap-1', matchState.matchedPairs.has(c.pairId) ? 'matched' : '', matchState.selectedId === c.uid ? 'selected' : '', matchState.wrongIds.has(c.uid) ? 'wrong' : ''].join(' ');
           return c.kind === 'word'
-            ? `<button type="button" onclick="selectMatchCard('${c.uid}')" class="${cls}"><span class="text-xs font-bold text-sky-700">🔊 Word</span><span class="font-black text-slate-900">${c.text}</span></button>`
-            : `<button type="button" onclick="selectMatchCard('${c.uid}')" class="${cls}"><span class="text-2xl">${c.art}</span><span class="text-xs font-extrabold text-slate-700">${c.label}</span></button>`;
+            ? `<button type="button" data-match-uid="${c.uid}" class="${cls}"><span class="text-xs font-bold text-sky-700">🔊 Word</span><span class="font-black text-slate-900">${c.text}</span></button>`
+            : `<button type="button" data-match-uid="${c.uid}" class="${cls}"><span class="text-2xl">${c.art}</span><span class="text-xs font-extrabold text-slate-700">${c.label}</span></button>`;
         }).join('') + `</div>`;
+        area.querySelectorAll('[data-match-uid]').forEach(btn => {
+          btn.addEventListener('click', () => selectMatchCard(btn.getAttribute('data-match-uid')));
+        });
         return;
       }
 
@@ -948,18 +947,45 @@
 
       if (q.type === 'passage2col') {
         html += `<div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
-          <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" onclick="setAnswer(${JSON.stringify(ch)})" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved).toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}">${ch}</button>`).join('')}</div>`;
+          <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}">${ch}</button>`).join('')}</div>`;
       } else if (q.type === 'mcq') {
-        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" onclick="setAnswer(${JSON.stringify(opt)})" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
       } else if (q.type === 'order') {
         const picked = Array.isArray(saved) ? saved : [];
-        html += `<div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.map((w, i) => `<button type="button" onclick="removeOrderWord(${i})" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('')}</div>
-          <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" onclick="addOrderWord(${JSON.stringify(w)})" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold text-sm">${w}</button>`).join('')}</div>`;
+        html += `<div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.map((w, i) => `<button type="button" data-rm="${i}" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('')}</div>
+          <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" data-add="${encodeURIComponent(w)}" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold text-sm">${w}</button>`).join('')}</div>`;
       } else {
         html += `${q.hint ? `<p class="text-sm font-semibold text-slate-500">Gợi ý: ${q.hint}</p>` : ''}
-          <input type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" oninput="setAnswer(this.value)" placeholder="Nhập từ trả lời..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
+          <input id="fillAnswerInput" type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" placeholder="Nhập từ trả lời..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
       }
+
       area.innerHTML = html;
+
+      area.querySelectorAll('[data-passage-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.getAttribute('data-passage-idx'));
+          renderQuestion();
+        });
+      });
+      area.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => setAnswer(decodeURIComponent(btn.getAttribute('data-opt'))));
+      });
+      area.querySelectorAll('[data-choice]').forEach(btn => {
+        btn.addEventListener('click', () => setAnswer(decodeURIComponent(btn.getAttribute('data-choice'))));
+      });
+      area.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => addOrderWord(decodeURIComponent(btn.getAttribute('data-add'))));
+      });
+      area.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => removeOrderWord(Number(btn.getAttribute('data-rm'))));
+      });
+      const inp = document.getElementById('fillAnswerInput');
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          state.answers[state.currentIndex] = e.target.value;
+          updateHud();
+        });
+      }
     }
 
     function setAnswer(val) { state.answers[state.currentIndex] = val; updateHud(); renderQuestion(); }
