@@ -522,8 +522,8 @@
       [['can', 'Dolphins', 'very', 'swim', 'fast.'], 'Dolphins can swim very fast.'],
       [['my', 'This', 'is', 'new', 'classmate.'], 'This is my new classmate.'],
       [['clean', 'Keep', 'the', 'ocean', 'and', 'blue.'], 'Keep the ocean clean and blue.'],
-      [['If', 'it', 'rains', 'tomorrow,', 'we', 'will', 'stay', 'inside.'], 'If it rains tomorrow, we will stay inside.'],
-      [['Although', 'he', 'was', 'tired,', 'he', 'finished', 'his', 'homework.'], 'Although he was tired, he finished his homework.'],
+      [['If', 'it', 'rains', 'tomorrow', 'we', 'will', 'stay', 'inside.'], 'If it rains tomorrow, we will stay inside.'],
+      [['Although', 'he', 'was', 'tired', 'he', 'finished', 'his', 'homework.'], 'Although he was tired, he finished his homework.'],
       [['We', 'should', 'turn', 'off', 'lights', 'to', 'save', 'energy.'], 'We should turn off lights to save energy.'],
       [['planted', 'Our', 'class', 'mangrove', 'trees', 'by', 'the', 'river.'], 'Our class planted mangrove trees by the river.'],
       [['always', 'Lan', 'wears', 'a', 'helmet', 'on', 'her', 'bike.'], 'Lan always wears a helmet on her bike.'],
@@ -724,7 +724,7 @@
       if (q?.speak) speakText(q.speak);
     }
 
-    let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null;
+    let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null, bgmReverbBus = null;
     function ensureBgmBus() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -732,50 +732,115 @@
       }
       if (!bgmMasterGain) {
         bgmMasterGain = audioCtx.createGain();
-        bgmMasterGain.gain.setValueAtTime(1, audioCtx.currentTime);
+        bgmMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        // Warm master lowpass so nothing sounds sharp or electronic
+        const masterLp = audioCtx.createBiquadFilter();
+        masterLp.type = 'lowpass';
+        masterLp.frequency.setValueAtTime(1600, audioCtx.currentTime);
+        masterLp.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+        // Gentle room reverb using feedback delay
+        const delay = audioCtx.createDelay(1.0);
+        delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
+        const fbGain = audioCtx.createGain();
+        fbGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+        const wetLp = audioCtx.createBiquadFilter();
+        wetLp.type = 'lowpass';
+        wetLp.frequency.setValueAtTime(950, audioCtx.currentTime);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.36, audioCtx.currentTime);
+
+        bgmReverbBus = audioCtx.createGain();
+        bgmReverbBus.gain.setValueAtTime(1, audioCtx.currentTime);
+        bgmReverbBus.connect(masterLp);
+        bgmReverbBus.connect(delay);
+        delay.connect(wetLp);
+        wetLp.connect(fbGain);
+        fbGain.connect(delay);
+        wetLp.connect(wetGain);
+        wetGain.connect(masterLp);
+
+        masterLp.connect(bgmMasterGain);
         bgmMasterGain.connect(audioCtx.destination);
       }
-      return bgmMasterGain;
+      return bgmReverbBus;
     }
-    function playPianoNote(freq, duration = 1.4, peakGain = 0.015, delay = 0) {
-      if (!audioCtx || !bgmEnabled || !bgmMasterGain) return;
+
+    function playPianoNote(freq, duration = 2.4, peakGain = 0.04, delay = 0) {
+      if (!audioCtx || !bgmEnabled || !bgmReverbBus) return;
       const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(peakGain, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain).connect(bgmMasterGain);
-      osc.start(now);
-      osc.stop(now + duration + 0.05);
+
+      // Fundamental warm sine + soft harmonic overtone
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      osc2.detune.setValueAtTime(3.5, now);
+
+      const g1 = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
+      g1.gain.setValueAtTime(1.0, now);
+      g2.gain.setValueAtTime(0.11, now);
+
+      // Per-note lowpass envelope (felt piano attack)
+      const noteLp = audioCtx.createBiquadFilter();
+      noteLp.type = 'lowpass';
+      noteLp.frequency.setValueAtTime(Math.min(2200, freq * 4.5), now);
+      noteLp.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + Math.min(duration, 1.8));
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(peakGain, now + 0.025);
+      env.gain.exponentialRampToValueAtTime(peakGain * 0.38, now + 0.35);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(g1).connect(noteLp);
+      osc2.connect(g2).connect(noteLp);
+      noteLp.connect(env).connect(bgmReverbBus);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.08);
+      osc2.stop(now + duration + 0.08);
     }
+
     function startBgm() {
       if (!bgmEnabled || bgmTimer) return;
       try {
         ensureBgmBus();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        // Warm lo-fi felt piano progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
         const chords = [
-          [174.61, 349.23, 440.00, 523.25],
-          [164.81, 329.63, 392.00, 493.88],
-          [146.83, 293.66, 349.23, 440.00],
-          [130.81, 261.63, 329.63, 392.00]
+          { bass: 174.61, notes: [261.63, 329.63, 392.00, 440.00], melody: [523.25, 440.00] },
+          { bass: 164.81, notes: [246.94, 293.66, 392.00, 493.88], melody: [493.88, 392.00] },
+          { bass: 146.83, notes: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 349.23] },
+          { bass: 130.81, notes: [196.00, 246.94, 293.66, 329.63], melody: [392.00, 329.63] }
         ];
         let bar = 0;
         const trigger = () => {
           if (!bgmEnabled) return;
           const c = chords[bar++ % chords.length];
-          playPianoNote(c[0], 2.2, 0.014, 0);
-          c.slice(1).forEach((f, i) => playPianoNote(f, 1.2, 0.01, i * 0.4 + 0.1));
+          playPianoNote(c.bass, 3.6, 0.048, 0);
+          c.notes.forEach((f, i) => {
+            const jitter = (Math.random() - 0.5) * 0.03;
+            playPianoNote(f, 2.8, 0.026, 0.12 + i * 0.36 + jitter);
+          });
+          // Soft sparse melody note
+          const mNote = c.melody[bar % c.melody.length];
+          playPianoNote(mNote, 2.6, 0.022, 1.55);
         };
         trigger();
-        bgmTimer = setInterval(trigger, 2300);
+        bgmTimer = setInterval(trigger, 3200);
       } catch (_) {}
     }
+
     function stopBgm() {
       if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     }
+
     function toggleBgm() {
       bgmEnabled = !bgmEnabled;
       document.getElementById('bgmToggleBtn').textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
@@ -904,10 +969,10 @@
       const deckTag = `Đề ${deckIdx + 1}/10`;
 
       if (num === 1) {
-        state.questions = rotateArray(PASSAGE_BLANKS, deckIdx).map(b => ({
+        state.questions = PASSAGE_BLANKS.map(b => ({
           id: b.num, type: 'passage2col', points: 20,
-          prompt: `Hoàn thành 5 chỗ trống trong đoạn văn [${deckTag}]:`,
-          passage: PASSAGE_TEXT, hint: `💡 Gợi ý: ${b.hint}`, choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
+          prompt: `Hoàn thành chỗ trống (${b.num}) trong đoạn văn [${deckTag}]:`,
+          passage: PASSAGE_TEXT, hint: `💡 Gợi ý chỗ trống (${b.num}): ${b.hint}`, choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
         }));
       } else if (num === 2) {
         state.questions = rotateArray(ORDER_BASE, deckIdx).slice(0, 10).map(([words, answer], i) => ({
@@ -1026,14 +1091,28 @@
       let html = `<div class="text-base sm:text-lg font-extrabold text-slate-900">${q.prompt}</div>`;
 
       if (q.type === 'passage2col') {
-        html += `<div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
-          <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}">${ch}</button>`).join('')}</div>`;
+        const filledCount = [0,1,2,3,4].filter(idx => String(state.answers[idx] || '').trim() !== '').length;
+        html += `<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-sky-900">
+          <span>Đã điền: ${filledCount}/5 ô • Bấm vào ô số (1)–(5) để chuyển nhanh</span>
+          <div class="flex items-center gap-1.5">` + [0,1,2,3,4].map(idx => {
+            const active = idx === state.currentIndex;
+            const done = String(state.answers[idx] || '').trim() !== '';
+            return `<button type="button" data-passage-idx="${idx}" class="w-7 h-7 rounded-lg text-xs font-black border ${active ? 'bg-amber-400 border-amber-500 text-slate-950' : done ? 'bg-emerald-100 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-600'}">${idx + 1}</button>`;
+          }).join('') + `</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">${q.hint || ''}</div>
+        <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white hover:border-sky-300'}">${ch}</button>`).join('')}</div>`;
       } else if (q.type === 'mcq') {
         html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
       } else if (q.type === 'order') {
         const picked = Array.isArray(saved) ? saved : [];
-        html += `<div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.map((w, i) => `<button type="button" data-rm="${i}" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('')}</div>
-          <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" data-add="${encodeURIComponent(w)}" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold text-sm">${w}</button>`).join('')}</div>`;
+        html += `<div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
+          <span>Bấm từ bên dưới để ghép câu (bấm từ ở khung trên để bỏ):</span>
+          <button type="button" id="clearOrderBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">🗑️ Xóa hết</button>
+        </div>
+        <div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.length ? picked.map((w, i) => `<button type="button" data-rm="${i}" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('') : '<span class="text-slate-400 text-sm font-semibold">Chưa chọn từ nào...</span>'}</div>
+        <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" data-add="${encodeURIComponent(w)}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm">${w}</button>`).join('')}</div>`;
       } else {
         const startLetter = q.firstLetter || String(q.answer || '').charAt(0).toUpperCase();
         html += `<div class="flex flex-wrap items-center gap-2 text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-2xl px-3.5 py-2">
@@ -1064,6 +1143,14 @@
       area.querySelectorAll('[data-rm]').forEach(btn => {
         btn.addEventListener('click', () => removeOrderWord(Number(btn.getAttribute('data-rm'))));
       });
+      const clearOrderBtn = document.getElementById('clearOrderBtn');
+      if (clearOrderBtn) {
+        clearOrderBtn.addEventListener('click', () => {
+          state.answers[state.currentIndex] = [];
+          updateHud();
+          renderQuestion();
+        });
+      }
       const inp = document.getElementById('fillAnswerInput');
       if (inp) {
         inp.addEventListener('input', (e) => {
@@ -1111,8 +1198,9 @@
         const accepted = (q.accepted || [q.answer]).map(a => String(a).trim().toLowerCase().replace(/[.,!?]+$/g, ''));
         const ok = accepted.includes(userStr.toLowerCase().replace(/[.,!?]+$/g, ''));
         if (ok) { score += pts; correct++; }
+        const label = q.type === 'passage2col' ? `Chỗ trống (${q.id})` : `Câu ${i + 1}`;
         return `<div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-sm">
-          <div class="font-extrabold">Câu ${i + 1}: ${ok ? '✅ Đúng' : '❌ Sai'} (${ok ? pts : 0}/${pts}đ)</div>
+          <div class="font-extrabold">${label}: ${ok ? '✅ Đúng' : '❌ Sai'} (${ok ? pts : 0}/${pts}đ)</div>
           <div class="text-slate-700 mt-1">Bạn chọn: <b>${userStr || '(chưa trả lời)'}</b> • Đáp án: <b>${q.answer}</b></div>
         </div>`;
       }).join('');
