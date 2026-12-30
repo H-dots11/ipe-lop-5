@@ -139,19 +139,21 @@
     @media (max-width: 560px) { .deck-grid { grid-template-columns: 1fr; } }
     .deck-tile {
       text-align: left; padding: 15px; border-radius: 16px;
-      border: 2px solid #cfe0f8; background: #f7faff; cursor: pointer;
+      border: 2px solid #cfe0f8; background: #f7faff; color: #151e33; cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .deck-tile:hover { transform: translateY(-3px); border-color: var(--accent); }
     .deck-tile.active { border-color: var(--accent-2); background: #eef2ff; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.16); }
-    .deck-tile.quick { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-color: transparent; }
+    .deck-tile.quick { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #ffffff; border-color: transparent; }
     .deck-tile .tag {
       display: inline-block; padding: 3px 8px; border-radius: 999px;
       font-size: 11px; font-weight: 800; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px;
     }
-    .deck-tile.quick .tag { background: rgba(255,255,255,0.22); color: #fff; }
-    .deck-tile h3 { margin: 0 0 5px; font-size: 15.5px; }
-    .deck-tile p { margin: 0; font-size: 12.5px; opacity: 0.88; line-height: 1.45; }
+    .deck-tile.quick .tag { background: rgba(255,255,255,0.22); color: #ffffff; }
+    .deck-tile h3 { margin: 0 0 5px; font-size: 15.5px; color: #0f172a; }
+    .deck-tile p { margin: 0; font-size: 12.5px; color: #475569; line-height: 1.45; }
+    .deck-tile.quick h3,
+    .deck-tile.quick p { color: #ffffff; }
 
     .cross-links {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -167,7 +169,7 @@
     .topic-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .t-pill {
       padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd9f2;
-      background: #f4f8ff; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: #f4f8ff; color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .t-pill.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 
