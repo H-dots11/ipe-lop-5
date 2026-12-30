@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPE Lớp 5 - Vòng Phường/Xã</title>
+  <title>IPE Lớp 5 - Vòng Phường/Xã (Update 5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
@@ -64,8 +64,19 @@
       border-color: #dc2626;
     }
     .update2-ribbon {
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
       white-space: nowrap;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+    .ipe-hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(245,243,255,0.96) 50%, rgba(224,242,254,0.96) 100%);
+      box-shadow: 0 12px 30px rgba(91, 33, 182, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
   </style>
 </head>
@@ -105,23 +116,37 @@
 
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
     <div class="mb-6 flex flex-col items-center justify-center text-center">
-      <div class="relative inline-flex flex-wrap items-center justify-center gap-3.5 px-6 py-3.5 rounded-3xl bg-white/95 border-2 border-purple-200 shadow-md">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-700 via-violet-600 to-indigo-700 text-amber-300 flex items-center justify-center shadow ring-4 ring-purple-100">
-          <svg viewBox="0 0 120 120" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE">
+      <div class="ipe-hero-card relative inline-flex flex-wrap items-center justify-center gap-4 px-7 py-4 rounded-3xl border-2 border-purple-200/90">
+        <div class="float-slow w-14 h-14 rounded-full bg-gradient-to-br from-purple-700 via-violet-600 to-indigo-700 text-amber-300 flex items-center justify-center shadow-lg ring-4 ring-purple-100">
+          <svg viewBox="0 0 120 120" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE">
             <circle cx="60" cy="60" r="52" stroke="#fde047" stroke-width="5" stroke-dasharray="10 6" />
             <circle cx="60" cy="60" r="41" fill="#4c1d95" stroke="#ffffff" stroke-width="3" />
             <text x="60" y="71" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Inter, sans-serif">IPE</text>
           </svg>
         </div>
-        <div class="text-left">
+        <div class="text-left space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</span>
-            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
-              50 Nghe • 50 Sắp xếp
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 text-white text-[10px] font-black tracking-wider uppercase shadow-sm">
+              ✨ UPDATE 5
             </span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-700">Huy hiệu IPE • Grade 5</span>
           </div>
-          <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-800 via-violet-700 to-indigo-700 bg-clip-text text-transparent">
-            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ
+          <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-purple-800 via-violet-700 to-sky-700 bg-clip-text text-transparent">
+            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ 🌊
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
+              🎧 50 Nghe
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold tracking-wide uppercase border border-indigo-200">
+              🌉 50 Sắp xếp
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-extrabold tracking-wide uppercase border border-purple-200">
+              ✍️ 60 Điền từ
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold tracking-wide uppercase border border-emerald-200">
+              🗣️ 40 Phát âm
+            </span>
           </div>
         </div>
       </div>
@@ -151,7 +176,7 @@
       <div class="bg-purple-50/80 rounded-3xl p-5 border border-purple-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-purple-950">📚 Chọn bộ đề thi IPE Lớp 5</h2>
-          <span class="text-xs font-semibold text-purple-700">40 Nghe • 60 Điền từ (4 đáp án + chữ đầu) • 40 Sắp xếp • 40 Phát âm</span>
+          <span class="text-xs font-semibold text-purple-700">50 Nghe • 50 Sắp xếp • 60 Điền từ (4 đáp án + chữ đầu) • 40 Phát âm</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -204,7 +229,7 @@
           <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shrink-0">⏱</div>
           <div>
             <div class="text-lg font-extrabold text-purple-950">🎯 Thi chính thức (200 câu)</div>
-            <div class="text-sm font-bold text-purple-700">30 phút đếm ngược • 50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm • 20 Đọc hiểu</div>
+            <div class="text-sm font-bold text-purple-700">30 phút đếm ngược • 50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm</div>
             <p class="text-xs text-slate-600 mt-1">Làm toàn bộ đề được xáo trộn, chấm điểm &amp; phân tích chi tiết.</p>
           </div>
         </button>
