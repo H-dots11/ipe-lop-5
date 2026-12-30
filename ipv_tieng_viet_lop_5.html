@@ -3,42 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPV Studio — Chấm bài & Nhạc Casio 90s</title>
+  <title>IPV Tiếng Việt Lớp 5 – Đầy đủ 4 phần (Casio 90s)</title>
   <style>
     :root {
       --bg: #e9e4d3;
       --paper: #f6f1e1;
+      --sheet: #fffdf7;
       --ink: #22201b;
+      --muted: #655d4f;
       --border: #2b261d;
       --accent: #1f4d3a;
       --accent-dark: #122e22;
+      --accent-soft: #e6efe9;
       --warn: #9e1b1b;
       --ok: #1b6b43;
-      --muted: #665f52;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 20px;
-      background: var(--bg);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(43, 38, 29, 0.03) 0px,
+          rgba(43, 38, 29, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--bg);
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     .wrap {
-      max-width: 1020px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.6fr 1fr;
+      grid-template-columns: 1.85fr 1fr;
       gap: 18px;
+      align-items: start;
     }
-    @media (max-width: 860px) {
-      .wrap { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--paper);
       border: 2px solid var(--border);
       padding: 20px;
       box-shadow: 6px 6px 0 var(--border);
+      margin-bottom: 16px;
     }
     .topbar {
       display: flex;
@@ -46,224 +57,246 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
       border-bottom: 1.5px dashed var(--border);
     }
     h1, h2, h3 { margin: 0; }
     h1 { font-size: 20px; }
-    h2 { font-size: 17px; }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    select, input[type="text"], textarea {
-      font-family: inherit;
-      color: var(--ink);
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-    }
-    select, input[type="text"] {
-      padding: 8px 10px;
-      font-size: 14px;
-    }
+    h2 { font-size: 16.5px; }
+
     .meta-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 120px;
+      grid-template-columns: 1fr 1fr 1.15fr 104px;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    @media (max-width: 600px) {
-      .meta-grid { grid-template-columns: 1fr; }
+    @media (max-width: 780px) { .meta-grid { grid-template-columns: 1fr; } }
+
+    input, select, textarea {
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 1.5px solid var(--border);
+      padding: 8px 10px;
+      font-size: 14px;
     }
     .timer-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #fffdf7;
+      display: grid;
+      place-items: center;
+      background: var(--sheet);
       border: 1.5px solid var(--border);
-      font-weight: 700;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      padding: 8px 10px;
+      padding: 8px;
     }
-    .timer-box.low { color: var(--warn); background: #fdecec; }
-    .prompt-box {
-      background: #fffdf7;
+    .timer-box.low { background: #fdecec; color: var(--warn); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 680px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn {
+      padding: 10px 10px;
+      background: #efe7cf;
+      color: var(--border);
+      border: 2px solid var(--border);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    .tab-score {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .passage {
+      background: var(--sheet);
+      border: 1.5px solid var(--border);
+      padding: 14px;
+      line-height: 1.65;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+    .q-item {
+      background: var(--sheet);
       border: 1.5px solid var(--border);
       padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      line-height: 1.5;
+      margin-bottom: 10px;
     }
+    .q-title { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } }
+    .opt {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 9px; border: 1px solid #8a8272; background: var(--paper);
+      cursor: pointer; font-size: 13.5px;
+    }
+    .opt.correct { background: #e3f5eb; border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt.wrong { background: #fdecec; border-color: var(--warn); color: var(--warn); }
+
     textarea {
       width: 100%;
-      min-height: 230px;
-      padding: 12px;
-      font-size: 15px;
+      min-height: 210px;
       line-height: 1.65;
       resize: vertical;
     }
     .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 10px 0 14px;
-      font-size: 13.5px;
-      color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      margin: 10px 0 14px; font-size: 13.5px; color: var(--muted);
     }
-    .status-bar strong.ok { color: var(--ok); }
-    .status-bar strong.warn { color: var(--warn); }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     button {
       padding: 9px 14px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       background: var(--accent);
       color: #fff;
       border: 2px solid var(--accent-dark);
       cursor: pointer;
     }
-    button:hover { filter: brightness(1.06); }
-    button.secondary {
-      background: #efe7cf;
-      color: var(--border);
-      border-color: var(--border);
-    }
-    button.danger {
-      background: #8f2424;
-      border-color: #551212;
-    }
+    button.secondary { background: #efe7cf; color: var(--border); border-color: var(--border); }
+    button.danger { background: var(--warn); border-color: #5b0e0e; }
     button.small { padding: 5px 9px; font-size: 12px; }
-    .result {
-      margin-top: 16px;
-      padding: 14px;
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
+
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px;
     }
-    .score-big {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 6px;
+    @media (max-width: 600px) { .summary-grid { grid-template-columns: 1fr; } }
+    .box-stat {
+      background: var(--sheet); border: 1.5px solid var(--border); padding: 12px;
     }
-    .breakdown {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 14px;
-      font-size: 13.5px;
-      margin: 8px 0 10px;
+    .result-box {
+      margin-top: 14px; padding: 14px;
+      background: var(--sheet); border: 1.5px solid var(--border);
     }
-    .reasons {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--warn);
-      font-size: 13.5px;
+    .reasons { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 13.5px; }
+
+    .casio-box {
+      background: #efe7cf; border: 1.5px solid var(--border); padding: 12px; margin-bottom: 14px;
     }
-    .reasons.ok { color: var(--ok); }
-    .casio-panel {
-      background: #efe7cf;
-      border: 1.5px solid var(--border);
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .casio-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 460px;
-      overflow: auto;
-      margin-top: 10px;
-    }
-    .history-item {
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-    .history-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 700;
-    }
-    .history-sub {
-      color: var(--muted);
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .empty {
-      color: var(--muted);
-      font-size: 13px;
-      padding: 10px 0;
-    }
+    .casio-grid { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; align-items: center; }
+
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow: auto; margin-top: 10px; }
+    .history-item { background: var(--sheet); border: 1.5px solid var(--border); padding: 10px 12px; font-size: 13px; }
+    .history-top { display: flex; justify-content: space-between; font-weight: 700; }
+    .history-sub { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- CỘT CHÍNH: LÀM BÀI & CHẤM ĐIỂM -->
-    <section class="card">
+    <main class="card" style="margin-bottom:0;">
       <div class="topbar">
-        <h1>Kết quả làm bài IPV</h1>
-        <div class="controls-row">
-          <select id="promptSelect" aria-label="Chọn đề bài"></select>
+        <div>
+          <h1>IPV Tiếng Việt Lớp 5 – Đầy đủ 4 phần</h1>
+          <div style="font-size:13px; color:var(--muted);">Vòng Phường/Xã • Chấm chặt 4 phần • Lưu localStorage</div>
+        </div>
+        <div class="actions" style="margin-top:0;">
+          <button id="btnGradeAll" type="button">Chấm &amp; Lưu tổng điểm</button>
+          <button id="btnTimerToggle" class="secondary" type="button">Bắt đầu đếm giờ</button>
+          <button id="btnTimerReset" class="secondary" type="button">Đặt lại giờ</button>
         </div>
       </div>
 
       <div class="meta-grid">
         <input id="studentName" type="text" placeholder="Họ tên (vd: Học sinh IPV)" />
         <input id="classCode" type="text" placeholder="Lớp / Mã (vd: HK1-D2A)" />
-        <div id="timerBox" class="timer-box" title="Thời gian làm bài">
-          <span id="timerText">15:00</span>
+        <select id="variantSelect" aria-label="Chọn bộ đề / biến thể"></select>
+        <div id="timerBox" class="timer-box"><span id="timerText">25:00</span></div>
+      </div>
+
+      <nav class="tabs" aria-label="4 phần IPV">
+        <button class="tab-btn active" data-tab="p1" type="button">
+          1. Đọc hiểu (2,5đ)
+          <span class="tab-score" id="tabScoreP1">Chưa chấm</span>
+        </button>
+        <button class="tab-btn" data-tab="p2" type="button">
+          2. Luyện từ &amp; câu (2,5đ)
+          <span class="tab-score" id="tabScoreP2">Chưa chấm</span>
+        </button>
+        <button class="tab-btn" data-tab="p3" type="button">
+          3. Tập làm văn (3,5đ)
+          <span class="tab-score" id="tabScoreP3">Chưa chấm</span>
+        </button>
+        <button class="tab-btn" data-tab="p4" type="button">
+          4. Nghe &amp; Tổng hợp (1,5đ)
+          <span class="tab-score" id="tabScoreP4">Chưa chấm</span>
+        </button>
+      </nav>
+
+      <!-- PHẦN 1: ĐỌC HIỂU -->
+      <section id="panel-p1" class="panel active">
+        <div class="passage" id="readingPassage"></div>
+        <div id="p1Questions"></div>
+      </section>
+
+      <!-- PHẦN 2: LUYỆN TỪ VÀ CÂU -->
+      <section id="panel-p2" class="panel">
+        <div id="p2Questions"></div>
+      </section>
+
+      <!-- PHẦN 3: TẬP LÀM VĂN -->
+      <section id="panel-p3" class="panel">
+        <div class="passage">
+          <div><strong>Đề bài:</strong> <span id="essayPrompt"></span></div>
+          <div style="margin-top:4px; color:var(--muted);">
+            <strong>Rubric chặt (quy đổi 3,5đ • hiển thị thang 10):</strong> Nội dung 3 • Bố cục 2 • Từ ngữ 2 • Chính tả 3
+          </div>
         </div>
-      </div>
-
-      <div class="prompt-box">
-        <div><strong>Đề:</strong> <span id="promptText"></span></div>
-        <div style="margin-top:4px; color:var(--muted);">
-          <strong>Điểm thành phần:</strong> Nội dung 3 • Bố cục 2 • Từ ngữ 2 • Chính tả 3
+        <textarea id="essayInput" placeholder="Viết bài văn (nên chia 3 đoạn: Mở bài, Thân bài, Kết bài)..."></textarea>
+        <div class="status-bar">
+          <span>Số từ: <strong id="wordCount">0</strong></span>
+          <span>Đoạn: <strong id="paraCount">0</strong></span>
+          <span>Ngưỡng: <strong id="lengthStatus" class="warn">Chưa đạt</strong></span>
+          <span>Nháp: <strong id="draftStatus">Đã lưu</strong></span>
         </div>
-      </div>
+        <div class="actions">
+          <button id="btnClearEssay" class="secondary" type="button">Xoá bài văn</button>
+        </div>
+      </section>
 
-      <textarea id="essay" placeholder="Viết bài văn tại đây (nên chia 3 đoạn: Mở bài, Thân bài, Kết bài)..."></textarea>
+      <!-- PHẦN 4: NGHE ĐỐI THOẠI & TỔNG HỢP -->
+      <section id="panel-p4" class="panel">
+        <div class="passage">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>Audio đối thoại (Web Speech / Synth):</strong> <span id="audioScriptTitle"></span>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              <button id="btnPlayDialogue" type="button">▶ Phát đối thoại</button>
+              <button id="btnStopDialogue" class="secondary" type="button">⏹ Dừng</button>
+            </div>
+          </div>
+          <p id="audioScriptText" style="margin:10px 0 0; color:var(--muted); font-size:13.5px;"></p>
+        </div>
+        <div id="p4Questions"></div>
+      </section>
 
-      <div class="status-bar">
-        <span>Số từ: <strong id="wordCount">0</strong></span>
-        <span>Đoạn: <strong id="paraCount">0</strong></span>
-        <span>Ngưỡng: <strong id="lengthStatus" class="warn">Chưa đạt</strong></span>
-        <span>Tự lưu: <strong id="saveStatus">Sẵn sàng</strong></span>
-      </div>
+      <div id="overallResult" class="result-box" hidden></div>
+    </main>
 
-      <div class="actions">
-        <button id="btnGrade" type="button">Chấm &amp; Lưu điểm</button>
-        <button id="btnTimerToggle" class="secondary" type="button">Bắt đầu đếm giờ</button>
-        <button id="btnTimerReset" class="secondary" type="button">Đặt lại giờ</button>
-        <button id="btnClear" class="secondary" type="button">Xoá bài</button>
-      </div>
-
-      <div id="result" class="result" hidden></div>
-    </section>
-
-    <!-- CỘT PHỤ: NHẠC CASIO 90S & LỊCH SỬ LOCALSTORAGE -->
-    <aside class="card">
-      <div class="casio-panel">
-        <div class="topbar" style="margin-bottom:8px; padding-bottom:6px;">
-          <h2>🎹 Nhạc nền Casio 90s</h2>
+    <aside class="card" style="margin-bottom:0;">
+      <div class="casio-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>🎹 Nhạc nền Casio 90s</strong>
           <button id="btnCasioToggle" class="small" type="button">Bật</button>
         </div>
         <div class="casio-grid">
@@ -275,16 +308,16 @@
           </select>
           <label style="font-size:12.5px; display:flex; align-items:center; gap:4px;">
             Vol
-            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55" style="width:70px;" />
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55" style="width:68px;" />
           </label>
         </div>
       </div>
 
-      <div class="topbar" style="margin-bottom:6px;">
+      <div class="topbar" style="margin-bottom:8px;">
         <h2>Lịch sử điểm (localStorage)</h2>
-        <div class="controls-row">
-          <button id="btnExport" class="secondary small" type="button">Xuất JSON</button>
-          <button id="btnClearHistory" class="danger small" type="button">Xoá lịch sử</button>
+        <div class="actions" style="margin-top:0;">
+          <button id="btnExportJson" class="secondary small" type="button">Xuất JSON</button>
+          <button id="btnClearHistory" class="danger small" type="button">Xoá</button>
         </div>
       </div>
       <div id="historyList" class="history-list"></div>
@@ -292,81 +325,126 @@
   </div>
 
   <script>
-    const PROMPTS = [
+    const VARIANTS = [
       {
-        id: "teacher",
-        title: "Tả thầy/cô giáo (150–250 từ)",
-        text: "Tả một người thầy hoặc cô giáo mà em yêu quý (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["thầy", "cô", "giáo", "lớp", "bảng", "phấn", "bài giảng", "dạy", "học sinh", "giọng nói", "ánh mắt", "tận tụy", "kính yêu", "mái trường"]
+        id: "hk1-v1",
+        label: "HK1 • Biến thể 1 (Tả thầy/cô)",
+        passage: "Mỗi buổi sáng, nắng nhẹ trải vàng trên sân trường. Cô giáo bước vào lớp với nụ cười hiền hậu, giọng nói ấm áp dẫn dắt chúng em qua từng trang sách.",
+        p1: [
+          { id: "p1q1", q: "Cảnh vật mở đầu đoạn văn có chi tiết nào?", opts: ["Mưa rào đầu mùa", "Nắng nhẹ trên sân trường", "Gió lạnh cuối đông", "Trăng sáng trên đê"], ans: 1 },
+          { id: "p1q2", q: "Hình ảnh cô giáo gợi lên cảm xúc gì?", opts: ["Xa cách, nghiêm khắc", "Hiền hậu, ấm áp", "Vội vã, mệt mỏi", "Lặng lẽ, buồn bã"], ans: 1 }
+        ],
+        p2: [
+          { id: "p2q1", q: "Từ nào là tính từ trong câu: 'Giọng nói ấm áp dẫn dắt chúng em'?", opts: ["Giọng nói", "ấm áp", "dẫn dắt", "chúng em"], ans: 1 },
+          { id: "p2q2", q: "Cặp quan hệ từ phù hợp cho câu ghép chỉ nguyên nhân – kết quả là:", opts: ["Tuy ... nhưng ...", "Vì ... nên ...", "Nếu ... thì ...", "Không những ... mà ..."], ans: 1 }
+        ],
+        essayPrompt: "Tả một người thầy hoặc cô giáo mà em yêu quý (khoảng 150–250 từ).",
+        keywords: ["thầy", "cô", "giáo", "lớp", "bảng", "phấn", "bài giảng", "dạy", "học sinh", "giọng nói", "ánh mắt", "tận tụy", "kính yêu"],
+        dialogueTitle: "Hội thoại: Chuẩn bị tiết kể chuyện",
+        dialogueText: "Lan: Hôm nay bạn chuẩn bị câu chuyện gì? Minh: Mình kể về cô chủ nhiệm lớp 5 đã giúp mình tự tin đọc trước lớp.",
+        p4: [
+          { id: "p4q1", q: "Minh kể về ai trong đoạn đối thoại?", opts: ["Bác bảo vệ", "Cô chủ nhiệm lớp 5", "Anh trai", "Bạn cùng bàn"], ans: 1 }
+        ]
       },
       {
-        id: "schoolyard",
-        title: "Tả sân trường giờ ra chơi (150–250 từ)",
-        text: "Tả quang cảnh sân trường em trong giờ ra chơi (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["sân trường", "ra chơi", "bàng", "phượng", "trống", "nhóm bạn", "nắng", "gió", "tiếng cười", "ghế đá", "mái trường"]
-      },
-      {
-        id: "memory",
-        title: "Kỷ niệm đáng nhớ (150–250 từ)",
-        text: "Kể lại một kỷ niệm đẹp khiến em xúc động nhất (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["kỷ niệm", "nhớ", "xúc động", "gia đình", "bạn bè", "thầy", "cô", "ngày ấy", "bài học", "trân trọng"]
+        id: "hk2-v2",
+        label: "HK2 • Biến thể 2 (Quê hương & Mái trường)",
+        passage: "Chiều buông, làn gió mát thổi qua rặng tre đầu làng. Những cánh diều no gió chao nghiêng như lời chào tạm biệt mùa hè rực rỡ.",
+        p1: [
+          { id: "p1q1", q: "Hình ảnh so sánh trong đoạn văn là gì?", opts: ["Cánh diều như lời chào", "Rặng tre như bức tường", "Chiều buông như dòng sông", "Nắng như mật ong"], ans: 0 },
+          { id: "p1q2", q: "Thời điểm được miêu tả là lúc nào?", opts: ["Rạng sáng", "Giữa trưa", "Chiều buông", "Nửa đêm"], ans: 2 }
+        ],
+        p2: [
+          { id: "p2q1", q: "Từ 'no gió' trong câu mang sắc thái gì?", opts: ["Gợi tả sinh động", "Thuật ngữ khoa học", "Từ Hán Việt cổ", "Tiếng lóng"], ans: 0 },
+          { id: "p2q2", q: "Dấu phẩy trong câu ghép dùng để làm gì?", opts: ["Kết thúc đoạn văn", "Ngăn cách các vế câu", "Thay dấu chấm than", "Mở đầu lời thoại"], ans: 1 }
+        ],
+        essayPrompt: "Tả cảnh đẹp quê hương hoặc mái trường em vào buổi sáng (khoảng 150–250 từ).",
+        keywords: ["quê hương", "trường", "nắng", "gió", "hàng cây", "sân", "buổi sáng", "yêu quý", "bình yên", "tươi đẹp"],
+        dialogueTitle: "Hội thoại: Ôn tập cuối năm",
+        dialogueText: "An: Bạn đã kiểm tra chính tả bài văn chưa? Hà: Mình đã rà soát dấu câu, viết hoa và đủ 3 đoạn rồi.",
+        p4: [
+          { id: "p4q1", q: "Hà đã kiểm tra nội dung nào?", opts: ["Dấu câu, viết hoa, 3 đoạn", "Chỉ đếm số trang", "Đổi sang tiếng Anh", "Xoá phần kết bài"], ans: 0 }
+        ]
       }
     ];
 
-    const FORBIDDEN_WORDS = [
-      "thịt chó", "địt", "đụ", "vcl", "dm", "đm", "ngu", "óc chó", "khùng", "đồ điên"
-    ];
+    const FORBIDDEN_WORDS = ["thịt chó", "địt", "đụ", "vcl", "dm", "đm", "ngu", "óc chó", "khùng", "đồ điên"];
+    const STORAGE_KEYS = { history: "ipv_4parts_history_v1", draft: "ipv_4parts_draft_v1" };
 
-    const STORAGE_KEYS = {
-      history: "ipv_history_v1",
-      draft: "ipv_draft_v1"
-    };
+    let currentVariant = VARIANTS[0];
+    let currentTab = "p1";
+    let answers = { p1: {}, p2: {}, p4: {} };
+    let graded = false;
 
-    // --- CHẤM ĐIỂM ---
     function countWords(text) {
       const m = text.trim().match(/[\p{L}\p{N}_-]+/gu);
       return m ? m.length : 0;
     }
-
     function getParagraphs(text) {
       return text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
     }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
 
-    function gradeEssay(rawText, prompt) {
+    function renderMcqGroup(containerId, partKey, list) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.map((item, idx) => `
+        <div class="q-item">
+          <div class="q-title">Câu ${idx + 1}: ${item.q}</div>
+          <div class="opts">
+            ${item.opts.map((opt, oi) => {
+              let cls = "opt";
+              if (graded) {
+                if (oi === item.ans) cls += " correct";
+                else if (answers[partKey][item.id] === oi) cls += " wrong";
+              }
+              const checked = answers[partKey][item.id] === oi ? "checked" : "";
+              return `<label class="${cls}">
+                <input type="radio" name="${partKey}_${item.id}" ${checked} ${graded ? "disabled" : ""} onchange="setMcq('${partKey}','${item.id}',${oi})" />
+                <span>${String.fromCharCode(65 + oi)}. ${opt}</span>
+              </label>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.setMcq = (partKey, qid, oi) => {
+      answers[partKey][qid] = oi;
+      saveDraft();
+    };
+
+    function renderVariant() {
+      document.getElementById("readingPassage").textContent = currentVariant.passage;
+      document.getElementById("essayPrompt").textContent = currentVariant.essayPrompt;
+      document.getElementById("audioScriptTitle").textContent = currentVariant.dialogueTitle;
+      document.getElementById("audioScriptText").textContent = currentVariant.dialogueText;
+      renderMcqGroup("p1Questions", "p1", currentVariant.p1);
+      renderMcqGroup("p2Questions", "p2", currentVariant.p2);
+      renderMcqGroup("p4Questions", "p4", currentVariant.p4);
+      updateEssayMetrics();
+    }
+
+    function gradeEssayStrict(rawText, keywords) {
       const text = rawText.trim();
       const norm = text.toLowerCase().replace(/\s+/g, " ").trim();
       const words = countWords(text);
-      const paragraphs = getParagraphs(text);
+      const paras = getParagraphs(text);
       const reasons = [];
 
       if (!text || words === 0) {
-        return {
-          total: 0, words: 0, paragraphs: 0,
-          breakdown: { content: 0, structure: 0, vocabulary: 0, spelling: 0 },
-          reasons: ["Chưa có nội dung bài làm."]
-        };
+        return { score10: 0, scorePart: 0, words: 0, paras: 0, breakdown: { content: 0, structure: 0, vocabulary: 0, spelling: 0 }, reasons: ["Chưa có bài tập làm văn."] };
       }
 
       const hasForbidden = FORBIDDEN_WORDS.some(w => norm.includes(w));
       if (hasForbidden) reasons.push("Có từ ngữ không phù hợp / vi phạm chuẩn mực.");
 
-      const matched = prompt.keywords.filter(k => norm.includes(k));
+      const matched = keywords.filter(k => norm.includes(k));
       let content = Math.min(3, Number(((matched.length / 3) * 3).toFixed(1)));
-      if (matched.length === 0) {
-        content = 0;
-        reasons.push("Lạc đề: thiếu từ khóa/ý chính bám sát đề bài.");
-      }
+      if (matched.length === 0) { content = 0; reasons.push("Lạc đề: thiếu từ khóa bám sát đề bài."); }
 
-      let structure = 0;
-      if (paragraphs.length >= 3) structure = 2;
-      else if (paragraphs.length === 2) structure = 1.2;
-      else if (words >= 80) structure = 0.5;
+      let structure = paras.length >= 3 ? 2 : paras.length === 2 ? 1.2 : words >= 80 ? 0.5 : 0;
       if (structure < 1.5) reasons.push("Bố cục chưa rõ 3 đoạn (Mở - Thân - Kết).");
 
       const tokens = norm.match(/[\p{L}\p{N}_-]+/gu) || [];
@@ -379,396 +457,236 @@
       let spelling = Math.min(3, Number((capRatio * 2.1 + (words >= 100 ? 0.9 : 0)).toFixed(1)));
       if (words < 50) spelling = Math.min(spelling, 1);
 
-      let total = content + structure + vocabulary + spelling;
-
-      if (words < prompt.minWords) {
-        const factor = Math.max(0.15, words / prompt.minWords);
-        reasons.push(`Bài quá ngắn (${words}/${prompt.minWords} từ tối thiểu).`);
-        total = Math.min(total * factor, 4.5);
-      } else if (words > prompt.maxWords) {
-        reasons.push(`Vượt quá ${prompt.maxWords} từ (${words} từ).`);
-        total = Math.max(0, total - 1);
+      let score10 = content + structure + vocabulary + spelling;
+      if (words < 150) {
+        reasons.push(`Bài quá ngắn (${words}/150 từ tối thiểu).`);
+        score10 = Math.min(score10 * Math.max(0.15, words / 150), 4.5);
+      } else if (words > 250) {
+        reasons.push(`Vượt quá 250 từ (${words} từ).`);
+        score10 = Math.max(0, score10 - 1);
       }
-
       if (matched.length === 0 || hasForbidden) {
-        total = hasForbidden ? 0 : Math.min(total, 1);
-        content = 0;
-        vocabulary = Math.min(vocabulary, 0.5);
-        spelling = hasForbidden ? 0 : Math.min(spelling, 0.5);
+        score10 = hasForbidden ? 0 : Math.min(score10, 1);
+        content = 0; vocabulary = Math.min(vocabulary, 0.5); spelling = hasForbidden ? 0 : Math.min(spelling, 0.5);
       }
-
-      total = Number(Math.max(0, Math.min(10, total)).toFixed(1));
-      return {
-        total,
-        words,
-        paragraphs: paragraphs.length,
-        breakdown: {
-          content: Number(content.toFixed(1)),
-          structure: Number(structure.toFixed(1)),
-          vocabulary: Number(vocabulary.toFixed(1)),
-          spelling: Number(spelling.toFixed(1))
-        },
-        reasons
-      };
+      score10 = Number(Math.max(0, Math.min(10, score10)).toFixed(1));
+      const scorePart = Number(((score10 / 10) * 3.5).toFixed(2));
+      return { score10, scorePart, words, paras: paras.length, breakdown: { content, structure, vocabulary, spelling }, reasons };
     }
 
-    // --- NHẠC CASIO 90S (4 PRESET) ---
+    function scoreMcqPart(partKey, list, maxPts) {
+      let ok = 0;
+      for (const q of list) if (answers[partKey][q.id] === q.ans) ok++;
+      return { ok, total: list.length, pts: Number(((ok / Math.max(list.length, 1)) * maxPts).toFixed(2)) };
+    }
+
+    function updateEssayMetrics() {
+      const text = document.getElementById("essayInput").value;
+      const words = countWords(text), paras = getParagraphs(text);
+      document.getElementById("wordCount").textContent = words;
+      document.getElementById("paraCount").textContent = paras;
+      const st = document.getElementById("lengthStatus");
+      if (words >= 150 && words <= 250) { st.textContent = "Đạt 150–250 từ"; st.className = "ok"; }
+      else { st.textContent = "Cần 150–250 từ"; st.className = "warn"; }
+      saveDraft();
+    }
+
+    function saveDraft() {
+      localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify({
+        variantId: currentVariant.id,
+        student: document.getElementById("studentName").value,
+        classCode: document.getElementById("classCode").value,
+        essay: document.getElementById("essayInput").value,
+        answers
+      }));
+      document.getElementById("draftStatus").textContent = "Đã lưu";
+    }
+
+    // --- NHẠC CASIO 90S ---
     const casio90s = (() => {
       const PRESETS = {
-        chill: {
-          bpm: 92,
-          chords: [
-            [261.63, 329.63, 392.00, 493.88],
-            [220.00, 261.63, 329.63, 392.00],
-            [174.61, 220.00, 261.63, 349.23],
-            [196.00, 246.94, 293.66, 329.63]
-          ],
-          lead: [523.25, 659.25, 587.33, 493.88, 440.00, 523.25, 392.00, 440.00],
-          leadType: "square",
-          padType: "triangle",
-          padGain: 0.045,
-          leadGain: 0.022
-        },
-        bossa: {
-          bpm: 108,
-          chords: [
-            [293.66, 349.23, 440.00, 523.25],
-            [220.00, 261.63, 329.63, 493.88],
-            [196.00, 246.94, 293.66, 392.00],
-            [261.63, 329.63, 392.00, 493.88]
-          ],
-          lead: [587.33, 0, 523.25, 440.00, 493.88, 0, 392.00, 440.00],
-          leadType: "triangle",
-          padType: "sine",
-          padGain: 0.05,
-          leadGain: 0.04
-        },
-        ballad: {
-          bpm: 76,
-          chords: [
-            [261.63, 329.63, 392.00],
-            [196.00, 246.94, 392.00],
-            [220.00, 261.63, 329.63],
-            [174.61, 220.00, 261.63]
-          ],
-          lead: [659.25, 587.33, 523.25, 0, 493.88, 440.00, 392.00, 0],
-          leadType: "sine",
-          padType: "triangle",
-          padGain: 0.055,
-          leadGain: 0.045
-        },
-        synthpop: {
-          bpm: 122,
-          chords: [
-            [220.00, 261.63, 329.63, 392.00],
-            [174.61, 220.00, 261.63, 349.23],
-            [261.63, 329.63, 392.00, 493.88],
-            [196.00, 246.94, 293.66, 392.00]
-          ],
-          lead: [440.00, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 659.25],
-          leadType: "sawtooth",
-          padType: "square",
-          padGain: 0.016,
-          leadGain: 0.02
-        }
+        chill: { bpm: 92, chords: [[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,349.23],[196,246.94,293.66,329.63]], lead: [523.25,659.25,587.33,493.88,440,523.25,392,440], leadType: "square", padType: "triangle", padGain: 0.045, leadGain: 0.022 },
+        bossa: { bpm: 108, chords: [[293.66,349.23,440,523.25],[220,261.63,329.63,493.88],[196,246.94,293.66,392],[261.63,329.63,392,493.88]], lead: [587.33,0,523.25,440,493.88,0,392,440], leadType: "triangle", padType: "sine", padGain: 0.05, leadGain: 0.04 },
+        ballad: { bpm: 76, chords: [[261.63,329.63,392],[196,246.94,392],[220,261.63,329.63],[174.61,220,261.63]], lead: [659.25,587.33,523.25,0,493.88,440,392,0], leadType: "sine", padType: "triangle", padGain: 0.055, leadGain: 0.045 },
+        synthpop: { bpm: 122, chords: [[220,261.63,329.63,392],[174.61,220,261.63,349.23],[261.63,329.63,392,493.88],[196,246.94,293.66,392]], lead: [440,523.25,659.25,523.25,587.33,659.25,783.99,659.25], leadType: "sawtooth", padType: "square", padGain: 0.016, leadGain: 0.02 }
       };
-
-      let ctx = null, timer = null, isPlaying = false, step = 0;
-      let currentPreset = "chill";
-      let masterVol = 0.55;
-
+      let ctx = null, timer = null, isPlaying = false, step = 0, preset = "chill", vol = 0.55;
       function tone(freq, type, dur, peak) {
         if (!freq || !ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
+        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * masterVol), now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * vol), now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.03);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + dur + 0.03);
       }
-
       function tick() {
-        const p = PRESETS[currentPreset];
-        const bar = Math.floor(step / 8) % p.chords.length;
-        const i = step % 8;
-        const chord = p.chords[bar];
-
-        if (i === 0 || (currentPreset === "bossa" && i === 3)) {
-          chord.forEach(f => tone(f, p.padType, 0.95, p.padGain));
-        }
-        if (i % 2 === 0) {
-          tone(chord[0] / 2, "sine", 0.35, 0.085);
-        }
-        const note = p.lead[(bar * 2 + i) % p.lead.length];
-        tone(note, p.leadType, 0.24, p.leadGain);
+        const p = PRESETS[preset], bar = Math.floor(step / 8) % p.chords.length, i = step % 8, chord = p.chords[bar];
+        if (i === 0 || (preset === "bossa" && i === 3)) chord.forEach(f => tone(f, p.padType, 0.95, p.padGain));
+        if (i % 2 === 0) tone(chord[0] / 2, "sine", 0.35, 0.085);
+        tone(p.lead[(bar * 2 + i) % p.lead.length], p.leadType, 0.24, p.leadGain);
         step++;
       }
-
-      function restartTimer() {
-        clearInterval(timer);
-        const ms = Math.round((60 / PRESETS[currentPreset].bpm / 2) * 1000);
-        timer = setInterval(tick, ms);
-      }
-
+      function restart() { clearInterval(timer); timer = setInterval(tick, Math.round((60 / PRESETS[preset].bpm / 2) * 1000)); }
       return {
         toggle() {
-          if (isPlaying) {
-            clearInterval(timer); timer = null; isPlaying = false;
-            return false;
-          }
-          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (isPlaying) { clearInterval(timer); timer = null; isPlaying = false; return false; }
+          ctx = ctx || new (AudioContext || webkitAudioContext)();
           if (ctx.state === "suspended") ctx.resume();
-          isPlaying = true;
-          tick();
-          restartTimer();
-          return true;
+          isPlaying = true; tick(); restart(); return true;
         },
-        setPreset(name) {
-          if (!PRESETS[name]) return;
-          currentPreset = name;
-          if (isPlaying) restartTimer();
-        },
-        setVolume(v) { masterVol = Number(v) || 0; }
+        setPreset(p) { if (PRESETS[p]) { preset = p; if (isPlaying) restart(); } },
+        setVolume(v) { vol = Number(v) || 0; }
       };
     })();
 
-    // --- ĐẾM GIỜ ---
-    const DEFAULT_SECONDS = 15 * 60;
-    let remainingSec = DEFAULT_SECONDS;
-    let timerId = null;
-
+    // --- ĐỒNG HỒ & LỊCH SỬ ---
+    let remain = 1500, timerId = null;
     function renderTimer() {
-      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
-      const s = String(remainingSec % 60).padStart(2, "0");
+      const m = String(Math.floor(remain / 60)).padStart(2, "0");
+      const s = String(remain % 60).padStart(2, "0");
       document.getElementById("timerText").textContent = `${m}:${s}`;
-      document.getElementById("timerBox").classList.toggle("low", remainingSec <= 60);
+      document.getElementById("timerBox").classList.toggle("low", remain <= 60);
     }
 
-    // --- LOCALSTORAGE LỊCH SỬ & NHÁP ---
-    function loadHistory() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"); }
-      catch { return []; }
-    }
-
-    function saveHistory(list) {
-      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list));
-    }
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"); } catch { return []; } }
+    function saveHistory(list) { localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list)); }
 
     function renderHistory() {
-      const list = loadHistory();
-      const box = document.getElementById("historyList");
-      if (!list.length) {
-        box.innerHTML = `<div class="empty">Chưa có bài chấm nào được lưu.</div>`;
-        return;
-      }
-      box.innerHTML = list.map((item, idx) => `
+      const list = loadHistory(), box = document.getElementById("historyList");
+      if (!list.length) { box.innerHTML = `<div class="empty">Chưa có bài chấm IPV nào được lưu.</div>`; return; }
+      box.innerHTML = list.map(x => `
         <div class="history-item">
-          <div class="history-top">
-            <span>${escapeHtml(item.student)} • ${escapeHtml(item.classCode)}</span>
-            <span>${item.total}/10</span>
-          </div>
-          <div class="history-sub">
-            <span>${escapeHtml(item.promptTitle)} (${item.words} từ)</span>
-            <span>${item.time}</span>
-          </div>
-          <div style="margin-top:6px; display:flex; gap:6px;">
-            <button class="secondary small" onclick="loadRecord(${idx})">Nạp lại</button>
-            <button class="danger small" onclick="deleteRecord(${idx})">Xoá</button>
-          </div>
+          <div class="history-top"><span>${escapeHtml(x.student)} • ${escapeHtml(x.classCode)}</span><span>${x.total10}/10</span></div>
+          <div class="history-sub"><span>${escapeHtml(x.variantLabel)}</span><span>${x.time}</span></div>
+          <div class="history-sub"><span>ĐH ${x.p1} • LT ${x.p2} • TLV ${x.p3} • Nghe ${x.p4}</span></div>
         </div>
       `).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    window.loadRecord = (idx) => {
-      const item = loadHistory()[idx];
-      if (!item) return;
-      document.getElementById("studentName").value = item.student;
-      document.getElementById("classCode").value = item.classCode;
-      document.getElementById("promptSelect").value = item.promptId;
-      syncPrompt();
-      document.getElementById("essay").value = item.essay;
-      updateMetrics();
-      renderResult(item);
-    };
-
-    window.deleteRecord = (idx) => {
-      const list = loadHistory();
-      list.splice(idx, 1);
-      saveHistory(list);
-      renderHistory();
-    };
-
-    function renderResult(res) {
-      const b = res.breakdown;
-      const el = document.getElementById("result");
-      el.hidden = false;
-      el.innerHTML = `
-        <div class="score-big">${res.total}/10 điểm <span style="font-size:14px;font-weight:500;">(${res.words} từ, ${res.paragraphs} đoạn)</span></div>
-        <div class="breakdown">
-          <div>Nội dung: <strong>${b.content}/3</strong></div>
-          <div>Bố cục: <strong>${b.structure}/2</strong></div>
-          <div>Từ ngữ: <strong>${b.vocabulary}/2</strong></div>
-          <div>Chính tả: <strong>${b.spelling}/3</strong></div>
-        </div>
-        ${res.reasons.length
-          ? `<ul class="reasons">${res.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
-          : `<div class="reasons ok">Bài làm đạt chuẩn độ dài và chủ đề.</div>`}
-      `;
-    }
-
-    function currentPrompt() {
-      const id = document.getElementById("promptSelect").value;
-      return PROMPTS.find(p => p.id === id) || PROMPTS[0];
-    }
-
-    function syncPrompt() {
-      const p = currentPrompt();
-      document.getElementById("promptText").textContent = p.text;
-      updateMetrics();
-    }
-
-    function updateMetrics() {
-      const p = currentPrompt();
-      const text = document.getElementById("essay").value;
-      const words = countWords(text);
-      const paras = getParagraphs(text).length;
-      document.getElementById("wordCount").textContent = words;
-      document.getElementById("paraCount").textContent = paras;
-
-      const status = document.getElementById("lengthStatus");
-      if (words >= p.minWords && words <= p.maxWords) {
-        status.textContent = "Đạt ngưỡng";
-        status.className = "ok";
-      } else {
-        status.textContent = `Cần ${p.minWords}–${p.maxWords} từ`;
-        status.className = "warn";
-      }
-
-      localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify({
-        promptId: p.id,
-        student: document.getElementById("studentName").value,
-        classCode: document.getElementById("classCode").value,
-        essay: text
-      }));
-      document.getElementById("saveStatus").textContent = "Đã lưu nháp";
-    }
-
     // --- KHỞI TẠO ---
-    const sel = document.getElementById("promptSelect");
-    PROMPTS.forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = p.id;
-      opt.textContent = p.title;
-      sel.appendChild(opt);
-    });
+    const vSel = document.getElementById("variantSelect");
+    VARIANTS.forEach(v => { const o = document.createElement("option"); o.value = v.id; o.textContent = v.label; vSel.appendChild(o); });
 
     try {
-      const draft = JSON.parse(localStorage.getItem(STORAGE_KEYS.draft) || "null");
-      if (draft) {
-        sel.value = draft.promptId || PROMPTS[0].id;
-        document.getElementById("studentName").value = draft.student || "";
-        document.getElementById("classCode").value = draft.classCode || "";
-        document.getElementById("essay").value = draft.essay || "";
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEYS.draft) || "null");
+      if (d) {
+        currentVariant = VARIANTS.find(v => v.id === d.variantId) || VARIANTS[0];
+        vSel.value = currentVariant.id;
+        document.getElementById("studentName").value = d.student || "";
+        document.getElementById("classCode").value = d.classCode || "";
+        document.getElementById("essayInput").value = d.essay || "";
+        answers = d.answers || { p1: {}, p2: {}, p4: {} };
       }
     } catch {}
 
-    syncPrompt();
+    renderVariant();
     renderTimer();
     renderHistory();
 
-    sel.addEventListener("change", syncPrompt);
-    ["essay", "studentName", "classCode"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateMetrics);
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+        document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${currentTab}`));
+      });
     });
 
-    document.getElementById("btnGrade").addEventListener("click", () => {
-      const p = currentPrompt();
-      const essay = document.getElementById("essay").value;
-      const res = gradeEssay(essay, p);
-      renderResult(res);
+    vSel.addEventListener("change", () => {
+      currentVariant = VARIANTS.find(v => v.id === vSel.value) || VARIANTS[0];
+      answers = { p1: {}, p2: {}, p4: {} };
+      graded = false;
+      document.getElementById("overallResult").hidden = true;
+      renderVariant();
+    });
 
-      const record = {
-        ...res,
-        essay,
-        promptId: p.id,
-        promptTitle: p.title,
+    document.getElementById("essayInput").addEventListener("input", updateEssayMetrics);
+    document.getElementById("studentName").addEventListener("input", saveDraft);
+    document.getElementById("classCode").addEventListener("input", saveDraft);
+    document.getElementById("btnClearEssay").addEventListener("click", () => {
+      document.getElementById("essayInput").value = "";
+      updateEssayMetrics();
+    });
+
+    document.getElementById("btnGradeAll").addEventListener("click", () => {
+      graded = true;
+      const r1 = scoreMcqPart("p1", currentVariant.p1, 2.5);
+      const r2 = scoreMcqPart("p2", currentVariant.p2, 2.5);
+      const r3 = gradeEssayStrict(document.getElementById("essayInput").value, currentVariant.keywords);
+      const r4 = scoreMcqPart("p4", currentVariant.p4, 1.5);
+      const total10 = Number((r1.pts + r2.pts + r3.scorePart + r4.pts).toFixed(1));
+
+      document.getElementById("tabScoreP1").textContent = `${r1.pts}/2,5`;
+      document.getElementById("tabScoreP2").textContent = `${r2.pts}/2,5`;
+      document.getElementById("tabScoreP3").textContent = `${r3.scorePart}/3,5 (TLV ${r3.score10}/10)`;
+      document.getElementById("tabScoreP4").textContent = `${r4.pts}/1,5`;
+
+      renderVariant();
+
+      const resBox = document.getElementById("overallResult");
+      resBox.hidden = false;
+      resBox.innerHTML = `
+        <div style="font-size:20px; font-weight:800; margin-bottom:8px;">Tổng kết IPV: ${total10}/10 điểm</div>
+        <div class="summary-grid">
+          <div class="box-stat">1. Đọc hiểu: <strong>${r1.pts}/2,5</strong> (${r1.ok}/${r1.total})</div>
+          <div class="box-stat">2. Luyện từ &amp; câu: <strong>${r2.pts}/2,5</strong> (${r2.ok}/${r2.total})</div>
+          <div class="box-stat">3. Tập làm văn: <strong>${r3.scorePart}/3,5</strong> (${r3.words} từ • ${r3.score10}/10)</div>
+          <div class="box-stat">4. Nghe &amp; Tổng hợp: <strong>${r4.pts}/1,5</strong> (${r4.ok}/${r4.total})</div>
+        </div>
+        ${r3.reasons.length ? `<ul class="reasons">${r3.reasons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div class="ok"><strong>Tập làm văn đạt chuẩn độ dài &amp; chủ đề.</strong></div>`}
+      `;
+
+      const list = loadHistory();
+      list.unshift({
         student: (document.getElementById("studentName").value || "Học sinh IPV").trim(),
         classCode: (document.getElementById("classCode").value || "HK1-D2A").trim(),
+        variantLabel: currentVariant.label,
+        p1: r1.pts, p2: r2.pts, p3: r3.scorePart, p4: r4.pts,
+        total10,
         time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
-      };
-      const list = loadHistory();
-      list.unshift(record);
-      saveHistory(list.slice(0, 50));
+      });
+      saveHistory(list.slice(0, 60));
       renderHistory();
     });
 
+    document.getElementById("btnPlayDialogue").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(currentVariant.dialogueText);
+        u.lang = "vi-VN"; u.pitch = 1.15;
+        window.speechSynthesis.speak(u);
+      }
+    });
+    document.getElementById("btnStopDialogue").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
     document.getElementById("btnTimerToggle").addEventListener("click", (e) => {
-      if (timerId) {
-        clearInterval(timerId); timerId = null;
-        e.target.textContent = "Tiếp tục đếm giờ";
-      } else {
+      if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "Tiếp tục đếm giờ"; }
+      else {
         timerId = setInterval(() => {
-          if (remainingSec > 0) {
-            remainingSec--;
-            renderTimer();
-          } else {
-            clearInterval(timerId); timerId = null;
-            document.getElementById("btnGrade").click();
-          }
+          if (remain > 0) { remain--; renderTimer(); }
+          else { clearInterval(timerId); timerId = null; document.getElementById("btnGradeAll").click(); }
         }, 1000);
         e.target.textContent = "Tạm dừng";
       }
     });
-
     document.getElementById("btnTimerReset").addEventListener("click", () => {
-      clearInterval(timerId); timerId = null;
-      remainingSec = DEFAULT_SECONDS;
-      renderTimer();
+      clearInterval(timerId); timerId = null; remain = 1500; renderTimer();
       document.getElementById("btnTimerToggle").textContent = "Bắt đầu đếm giờ";
     });
-
-    document.getElementById("btnClear").addEventListener("click", () => {
-      document.getElementById("essay").value = "";
-      document.getElementById("result").hidden = true;
-      updateMetrics();
-    });
-
-    document.getElementById("btnClearHistory").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.history);
-      renderHistory();
-    });
-
-    document.getElementById("btnExport").addEventListener("click", () => {
+    document.getElementById("btnClearHistory").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEYS.history); renderHistory(); });
+    document.getElementById("btnExportJson").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(loadHistory(), null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "ipv-lich-su-diem.json";
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "ipv-tieng-viet-lop-5-4-phan.json"; a.click(); URL.revokeObjectURL(url);
     });
 
     const btnCasio = document.getElementById("btnCasioToggle");
-    btnCasio.addEventListener("click", () => {
-      const on = casio90s.toggle();
-      btnCasio.textContent = on ? "Tắt" : "Bật";
-    });
-    document.getElementById("presetSelect").addEventListener("change", (e) => {
-      casio90s.setPreset(e.target.value);
-    });
-    document.getElementById("volumeSlider").addEventListener("input", (e) => {
-      casio90s.setVolume(e.target.value);
-    });
+    btnCasio.addEventListener("click", () => { btnCasio.textContent = casio90s.toggle() ? "Tắt" : "Bật"; });
+    document.getElementById("presetSelect").addEventListener("change", (e) => casio90s.setPreset(e.target.value));
+    document.getElementById("volumeSlider").addEventListener("input", (e) => casio90s.setVolume(e.target.value));
   </script>
 </body>
 </html>
