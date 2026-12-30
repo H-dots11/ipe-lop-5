@@ -450,8 +450,7 @@
       ['They collected plastic bottles along the coast to protect sea turtles.', ['protect sea turtles', 'sell souvenirs', 'build castles', 'catch birds'], 'protect sea turtles'],
       ['A weather forecast says it will be foggy tomorrow morning.', ['foggy', 'snowy', 'stormy', 'icy'], 'foggy'],
       ['We bought fresh strawberries at the weekend market.', ['strawberries', 'pineapples', 'coconuts', 'watermelons'], 'strawberries'],
-      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water']
-,
+      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water'],
       ['The ferry leaves the harbor at six thirty.', ['6:30', '6:00', '7:00', '7:30'], '6:30'],
       ['Our school team won the swimming contest.', ['swimming', 'chess', 'running', 'volleyball'], 'swimming'],
       ['Please put the empty bottles in the blue bin.', ['blue bin', 'red bag', 'wooden box', 'desk drawer'], 'blue bin'],
@@ -461,7 +460,8 @@
       ['The bakery is famous for coconut cakes.', ['coconut cakes', 'apple pies', 'cheese rolls', 'egg tarts'], 'coconut cakes'],
       ['He forgot his umbrella at the library.', ['umbrella', 'jacket', 'notebook', 'calculator'], 'umbrella'],
       ['The wind turbine produces clean power.', ['wind turbine', 'diesel generator', 'coal stove', 'gas lamp'], 'wind turbine'],
-      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']    ];
+      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']
+    ];
 
     const FILL_BASE = [
       ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address', ['address', 'airport', 'animal', 'autumn']],
@@ -471,7 +471,7 @@
       ['The sun rises in the ___.', 'hướng Đông', 'east', ['east', 'earth', 'eagle', 'early']],
       ['Can you ___ me with this exercise?', 'giúp đỡ', 'help', ['help', 'held', 'hill', 'hope']],
       ['They ___ football every Sunday.', 'chơi', 'play', ['play', 'plan', 'plant', 'plate']],
-      ['My father is a ___.', 'bác sĩ', 'doctor', ['doctor', 'driver', ' dancer', 'drawer'].map(s => s.trim())],
+      ['My father is a ___.', 'bác sĩ', 'doctor', ['doctor', 'driver', 'dancer', 'drawer']],
       ['Don’t forget to bring your ___.', 'ô / dù', 'umbrella', ['umbrella', 'uncle', 'uniform', 'union']],
       ['We are ___ for the English test.', 'chuẩn bị / học', 'studying', ['studying', 'standing', 'starting', 'stopping']],
       ['Solar panels turn sunlight into clean ___.', 'điện năng', 'electricity', ['electricity', 'elevator', 'engine', 'envelope']],
@@ -546,8 +546,7 @@
       [['brings', 'Nam', 'a', 'reusable', 'bottle', 'to', 'school.'], 'Nam brings a reusable bottle to school.'],
       [['opens', 'The', 'library', 'at', 'seven', 'thirty', 'am.'], 'The library opens at seven thirty am.'],
       [['need', 'We', 'a', 'compass', 'in', 'the', 'forest.'], 'We need a compass in the forest.'],
-      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.']
-,
+      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.'],
       [['is', 'Where', 'the', 'lighthouse', 'located?'], 'Where is the lighthouse located?'],
       [['like', 'Children', 'playing', 'on', 'the', 'beach.'], 'Children like playing on the beach.'],
       [['should', 'We', 'recycle', 'plastic', 'bottles.'], 'We should recycle plastic bottles.'],
@@ -577,7 +576,8 @@
       [['practices', 'Nam', 'swimming', 'three', 'times', 'a', 'week.'], 'Nam practices swimming three times a week.'],
       [['was', 'The', 'weather', 'foggy', 'early', 'this', 'morning.'], 'The weather was foggy early this morning.'],
       [['bring', 'Remember', 'to', 'a', 'reusable', 'bag.'], 'Remember to bring a reusable bag.'],
-      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']    ];
+      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']
+    ];
 
     const PRON_RAW = [
       [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
@@ -749,13 +749,11 @@
         bgmMasterGain = audioCtx.createGain();
         bgmMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
 
-        // Warm master lowpass so nothing sounds sharp or electronic
         const masterLp = audioCtx.createBiquadFilter();
         masterLp.type = 'lowpass';
         masterLp.frequency.setValueAtTime(1600, audioCtx.currentTime);
         masterLp.Q.setValueAtTime(0.7, audioCtx.currentTime);
 
-        // Gentle room reverb using feedback delay
         const delay = audioCtx.createDelay(1.0);
         delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
         const fbGain = audioCtx.createGain();
@@ -786,7 +784,6 @@
       if (!audioCtx || !bgmEnabled || !bgmReverbBus) return;
       const now = audioCtx.currentTime + delay;
 
-      // Fundamental warm sine + soft harmonic overtone
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
       osc1.type = 'sine';
@@ -800,7 +797,6 @@
       g1.gain.setValueAtTime(1.0, now);
       g2.gain.setValueAtTime(0.11, now);
 
-      // Per-note lowpass envelope (felt piano attack)
       const noteLp = audioCtx.createBiquadFilter();
       noteLp.type = 'lowpass';
       noteLp.frequency.setValueAtTime(Math.min(2200, freq * 4.5), now);
@@ -827,7 +823,6 @@
       try {
         ensureBgmBus();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        // Warm lo-fi felt piano progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
         const chords = [
           { bass: 174.61, notes: [261.63, 329.63, 392.00, 440.00], melody: [523.25, 440.00] },
           { bass: 164.81, notes: [246.94, 293.66, 392.00, 493.88], melody: [493.88, 392.00] },
@@ -843,7 +838,6 @@
             const jitter = (Math.random() - 0.5) * 0.03;
             playPianoNote(f, 2.8, 0.026, 0.12 + i * 0.36 + jitter);
           });
-          // Soft sparse melody note
           const mNote = c.melody[bar % c.melody.length];
           playPianoNote(mNote, 2.6, 0.022, 1.55);
         };
@@ -897,6 +891,19 @@
       startPackExam(slot, chosen);
     }
 
+    const PACK_SLICES = {
+      pack3: { tag: 'Gói A • Khởi động', lStart: 0, fStart: 0, oStart: 0, pStart: 0 },
+      pack4: { tag: 'Gói B • Tăng tốc', lStart: 12, fStart: 15, oStart: 12, pStart: 4 },
+      pack5: { tag: 'Gói C • Nâng cao', lStart: 24, fStart: 30, oStart: 25, pStart: 8 },
+      pack6: { tag: 'Gói D • Về đích', lStart: 36, fStart: 45, oStart: 37, pStart: 12 }
+    };
+    function sliceByPack(arr, start, count) {
+      if (!arr || !arr.length) return [];
+      const out = [];
+      for (let i = 0; i < count; i++) out.push(arr[(start + i) % arr.length]);
+      return out;
+    }
+
     function startPackExam(slot, drawnPack) {
       startBgm();
       state.mode = 'exam';
@@ -904,19 +911,18 @@
       state.currentIndex = 0;
       state.secondsLeft = 1800;
 
-      const shiftMap = { pack3: 0, pack4: 7, pack5: 15, pack6: 23 };
-      const shift = shiftMap[drawnPack] || 0;
+      const cfg = PACK_SLICES[drawnPack] || PACK_SLICES.pack3;
       const isMidterm = slot === 'pack1';
 
-      const listenSrc = rotateArray(LISTEN_BASE, shift);
-      const fillSrc = rotateArray(FILL_BASE, shift);
-      const orderSrc = rotateArray(ORDER_BASE, shift);
-      const pronSrc = rotateArray(PRONUNCIATION_BANK, shift);
+      const listenSrc = sliceByPack(LISTEN_BASE, cfg.lStart, 14);
+      const fillSrc = sliceByPack(FILL_BASE, cfg.fStart, 16);
+      const orderSrc = sliceByPack(ORDER_BASE, cfg.oStart, 14);
+      const pronSrc = sliceByPack(PRONUNCIATION_BANK, cfg.pStart, 8);
 
       const pool = [];
       for (let i = 0; i < 50; i++) {
         const [speak, options, answer] = listenSrc[i % listenSrc.length];
-        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng (${drawnPack.toUpperCase()} #${i + 1}):`, speak, options: shuffle(options), answer });
+        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${cfg.tag} • Nguồn: LISTEN #${(cfg.lStart + (i % listenSrc.length)) % LISTEN_BASE.length + 1}]:`, speak, options: shuffle(options), answer });
       }
       for (let i = 0; i < 60; i++) {
         pool.push(makeFillQuestion(fillSrc[i % fillSrc.length], pool.length + 1, `(${drawnPack.toUpperCase()} #${i + 1})`));
@@ -930,7 +936,6 @@
         const opts = shuffle(p.options);
         pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
       }
-
 
       state.questions = isMidterm ? pool : shuffle(pool);
       beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (${state.questions.length} câu)`);
@@ -987,7 +992,7 @@
         state.questions = PASSAGE_BLANKS.map(b => ({
           id: b.num, type: 'passage2col', points: 20,
           prompt: `Hoàn thành chỗ trống (${b.num}) trong đoạn văn [${deckTag}]:`,
-          passage: PASSAGE_TEXT, hint: `💡 Gợi ý chỗ trống (${b.num}): ${b.hint}`, choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
+          passage: PASSAGE_TEXT, hint: '', choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
         }));
       } else if (num === 2) {
         state.questions = rotateArray(ORDER_BASE, deckIdx).slice(0, 10).map(([words, answer], i) => ({
@@ -1116,7 +1121,6 @@
           }).join('') + `</div>
         </div>
         <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">${q.hint || ''}</div>
         <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white hover:border-sky-300'}">${ch}</button>`).join('')}</div>`;
       } else if (q.type === 'mcq') {
         html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
@@ -1132,7 +1136,6 @@
         const startLetter = q.firstLetter || String(q.answer || '').charAt(0).toUpperCase();
         html += `<div class="flex flex-wrap items-center gap-2 text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-2xl px-3.5 py-2">
           <span>🔤 Chữ cái đầu: <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-black">${startLetter}___</span></span>
-          ${q.hint ? `<span class="text-slate-600 font-semibold">• Gợi ý: ${q.hint}</span>` : ''}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${String(saved || '').toLowerCase() === String(opt).toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${opt}</span></button>`).join('') + `</div>
         <input id="fillAnswerInput" type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" placeholder="Hoặc gõ từ bắt đầu bằng ${startLetter}..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
