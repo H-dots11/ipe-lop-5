@@ -3,43 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPV Tiếng Việt Lớp 5 – 90s Retro Edition</title>
+  <title>IPV Tiếng Việt Lớp 5 – 8 Đề (Random 2/Đề & Chấm Văn)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;600;700;800;900&display=swap');
     body {
       font-family: 'Inter', sans-serif;
       background-color: #e8dcc0;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(60, 42, 20, 0.04) 0px, rgba(60, 42, 20, 0.04) 1px, transparent 1px, transparent 4px);
+      background-image: repeating-linear-gradient(0deg, rgba(60, 42, 20, 0.04) 0px, rgba(60, 42, 20, 0.04) 1px, transparent 1px, transparent 4px);
       color: #2b2115;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    .crt-scanlines {
-      position: relative;
-    }
-    .crt-scanlines::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(0, 0, 0, 0.045) 3px,
-        rgba(0, 0, 0, 0.045) 4px
-      );
-      z-index: 40;
-    }
     .win95-panel {
       background: #f5eedc;
       border: 3px solid #3d2e1e;
-      box-shadow:
-        inset 2px 2px 0 #fffaf0,
-        inset -2px -2px 0 #b8a484,
-        6px 6px 0 #3d2e1e;
+      box-shadow: inset 2px 2px 0 #fffaf0, inset -2px -2px 0 #b8a484, 6px 6px 0 #3d2e1e;
     }
     .win95-btn {
       border: 2px solid #2b2115;
@@ -59,36 +38,20 @@
     }
   </style>
 </head>
-<body class="crt-scanlines">
+<body>
   <header class="sticky top-0 z-30 bg-[#d7c6a3] border-b-4 border-[#3d2e1e]">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 win95-btn bg-[#2b5b4c] text-[#fef3c7] font-black flex items-center justify-center text-sm">
-          IPV
-        </div>
+        <div class="w-11 h-11 win95-btn bg-[#2b5b4c] text-[#fef3c7] font-black flex items-center justify-center text-sm">IPV</div>
         <div>
-          <h1 class="font-black text-base sm:text-lg text-[#2b2115] leading-tight">IPV Tiếng Việt Lớp 5 • 90s Tape</h1>
-          <p class="text-[11px] sm:text-xs font-semibold text-[#5c4730]">Băng cát-xét luyện thi • VTV 90s Edition</p>
+          <h1 class="font-black text-base sm:text-lg text-[#2b2115] leading-tight">IPV Tiếng Việt Lớp 5 • 8 Đề (Random 1/2)</h1>
+          <p class="text-[11px] sm:text-xs font-semibold text-[#5c4730]">Đề 1 mỗi HK: Trắc nghiệm &amp; Đọc hiểu • Đề 2 mỗi HK: Chỉ bài văn chấm điểm</p>
         </div>
       </div>
-
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <a href="./index-v5-u9.html"
-          class="win95-btn px-3 py-1.5 bg-[#b8e2f4] text-[#0c4a6e] text-xs sm:text-sm font-extrabold">
-          🌊 IPE Biển Xanh
-        </a>
-        <a href="./ipt_toan_lop_5.html"
-          class="win95-btn px-3 py-1.5 bg-[#c7d2fe] text-[#1e1b4b] text-xs sm:text-sm font-extrabold">
-          🚀 IPT Không gian
-        </a>
-        <button id="casioBtn" type="button" onclick="toggleCasio()"
-          class="win95-btn px-3 py-1.5 bg-[#fde68a] text-[#451a03] text-xs sm:text-sm font-extrabold">
-          🎹 Casio 90s: Bật
-        </button>
-        <button type="button" onclick="goHome()"
-          class="win95-btn px-3 py-1.5 bg-[#f5eedc] text-[#2b2115] text-xs sm:text-sm font-extrabold">
-          🏠 Trang chủ
-        </button>
+        <a href="./index.html" class="win95-btn px-3 py-1.5 bg-[#b8e2f4] text-[#0c4a6e] text-xs sm:text-sm font-extrabold">🌊 IPE Biển Xanh</a>
+        <a href="./ipt_toan_lop_5.html" class="win95-btn px-3 py-1.5 bg-[#c7d2fe] text-[#1e1b4b] text-xs sm:text-sm font-extrabold">📐 IPT Toán</a>
+        <button type="button" onclick="goHome()" class="win95-btn px-3 py-1.5 bg-[#f5eedc] text-[#2b2115] text-xs sm:text-sm font-extrabold">🏠 Trang chủ</button>
       </div>
     </div>
   </header>
@@ -97,161 +60,245 @@
     <section id="homeScreen" class="space-y-5">
       <div class="win95-panel p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div>
-          <label class="block text-xs font-black uppercase text-[#4a3723] mb-1">📼 Họ và tên</label>
-          <input id="studentNameInput" type="text" placeholder="VD: Gia Hưng"
-            class="w-full px-3.5 py-2 bg-[#fffdf7] border-2 border-[#3d2e1e] font-bold text-sm focus:outline-none" />
+          <label class="block text-xs font-black uppercase text-[#5c4730] mb-1">Họ và tên học sinh</label>
+          <input id="studentNameInput" type="text" placeholder="VD: Nguyễn Gia Hưng" class="w-full px-3.5 py-2 border-2 border-[#3d2e1e] bg-[#fffdf7] font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-black uppercase text-[#4a3723] mb-1">🏫 Trường / Lớp</label>
-          <input id="studentClassInput" type="text" placeholder="VD: Lớp 5/1"
-            class="w-full px-3.5 py-2 bg-[#fffdf7] border-2 border-[#3d2e1e] font-bold text-sm focus:outline-none" />
+          <label class="block text-xs font-black uppercase text-[#5c4730] mb-1">Lớp / Trường</label>
+          <input id="studentClassInput" type="text" placeholder="VD: Lớp 5/1" class="w-full px-3.5 py-2 border-2 border-[#3d2e1e] bg-[#fffdf7] font-semibold" />
         </div>
-        <div class="crt-hud p-3 flex items-center justify-between">
-          <div>
-            <div class="text-xs uppercase tracking-wider text-emerald-300">Kỷ lục IPV 90s</div>
-            <div id="bestScoreDisplay" class="text-3xl leading-none">0 ĐIỂM</div>
-          </div>
-          <div class="text-2xl">📻</div>
+        <div class="crt-hud p-3 text-center">
+          <div class="text-xs uppercase tracking-widest opacity-80">Kỷ lục IPV</div>
+          <div id="bestScoreDisplay" class="text-3xl font-bold leading-none mt-1">0 ĐIỂM</div>
         </div>
       </div>
 
       <div class="win95-panel p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#3d2e1e] pb-2">
-          <h2 class="font-black text-lg text-[#2b2115]">📚 Chọn băng đề thi IPV Lớp 5</h2>
-          <span class="text-xs font-bold text-[#5c4730]">Luyện từ &amp; câu • Đọc hiểu • Tập làm văn</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-black text-[#2b2115]">📼 4 Nhóm Đề (Mở rộng 8 Đề — Bấm là bốc ngẫu nhiên 1 đề)</h2>
+          <span class="text-xs font-bold text-[#5c4730]">HK1 Đề 2 &amp; HK2 Đề 2: Chỉ chấm bài văn</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button type="button" onclick="startIpvExam('de1')"
-            class="win95-btn text-left p-4 bg-[#fef3c7] hover:bg-[#fde68a]">
-            <div class="font-black text-[#2b2115]">📼 Đề 1 • Giữa HK2</div>
-            <div class="text-xs text-[#5c4730] mt-1">10 câu • Từ đồng âm, đại từ, dấu câu</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" onclick="startSlot('HK1_D1')" class="win95-btn p-4 bg-[#fef3c7] text-left space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base">📘 HK1 – Đề 1 (Trắc nghiệm &amp; Đọc hiểu)</span>
+              <span class="text-xs font-black px-2 py-0.5 bg-[#3d2e1e] text-[#fef3c7]">2 đề random</span>
+            </div>
+            <p class="text-xs font-semibold text-[#5c4730]">Bốc ngẫu nhiên 1 trong 2 đề HK1-D1A / HK1-D1B (10 câu/đề).</p>
           </button>
-          <button type="button" onclick="startIpvExam('de2')"
-            class="win95-btn text-left p-4 bg-[#dcfce7] hover:bg-[#bbf7d0]">
-            <div class="font-black text-[#14532d]">📼 Đề 2 • Cuối HK2</div>
-            <div class="text-xs text-[#166534] mt-1">10 câu • Biện pháp tu từ, đọc hiểu, ngữ pháp</div>
+
+          <button type="button" onclick="startSlot('HK1_D2')" class="win95-btn p-4 bg-[#fde68a] text-left space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base">✍️ HK1 – Đề 2 (Chỉ bài văn chấm điểm)</span>
+              <span class="text-xs font-black px-2 py-0.5 bg-[#7c2d12] text-[#fef3c7]">Văn 10đ</span>
+            </div>
+            <p class="text-xs font-semibold text-[#5c4730]">Bốc ngẫu nhiên 1 trong 2 đề văn HK1-D2A / HK1-D2B • Không trắc nghiệm.</p>
           </button>
-          <button type="button" onclick="startIpvExam('quick')"
-            class="win95-btn text-left p-4 bg-[#e0f2fe] hover:bg-[#bae6fd]">
-            <div class="font-black text-[#0c4a6e]">⚡ Luyện nhanh</div>
-            <div class="text-xs text-[#075985] mt-1">5 câu • Khởi động nhanh 10 phút</div>
+
+          <button type="button" onclick="startSlot('HK2_D1')" class="win95-btn p-4 bg-[#d1fae5] text-left space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base">📗 HK2 – Đề 1 (Trắc nghiệm &amp; Đọc hiểu)</span>
+              <span class="text-xs font-black px-2 py-0.5 bg-[#064e3b] text-[#d1fae5]">2 đề random</span>
+            </div>
+            <p class="text-xs font-semibold text-[#065f46]">Bốc ngẫu nhiên 1 trong 2 đề HK2-D1A / HK2-D1B (10 câu/đề).</p>
+          </button>
+
+          <button type="button" onclick="startSlot('HK2_D2')" class="win95-btn p-4 bg-[#fbcfe8] text-left space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base">✍️ HK2 – Đề 2 (Chỉ bài văn chấm điểm)</span>
+              <span class="text-xs font-black px-2 py-0.5 bg-[#831843] text-[#fbcfe8]">Văn 10đ</span>
+            </div>
+            <p class="text-xs font-semibold text-[#831843]">Bốc ngẫu nhiên 1 trong 2 đề văn HK2-D2A / HK2-D2B • Không trắc nghiệm.</p>
           </button>
         </div>
       </div>
     </section>
 
-    <section id="quizScreen" class="hidden win95-panel p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#3d2e1e] pb-3">
+    <section id="quizScreen" class="hidden space-y-4">
+      <div class="win95-panel p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span id="examBadge" class="px-3 py-1 bg-[#2b5b4c] text-[#fef3c7] text-xs font-black uppercase">Đề thi</span>
-          <span id="qCounter" class="ml-2 text-sm font-black text-[#3d2e1e]">Câu 1/10</span>
+          <span id="examBadge" class="px-2.5 py-1 bg-[#2b5b4c] text-[#fef3c7] text-xs font-black">Đề</span>
+          <span id="qCounter" class="ml-2 font-black text-sm">Câu 1/10</span>
         </div>
         <div class="flex items-center gap-2">
-          <span id="timerText" class="crt-hud px-3 py-0.5 text-2xl">30:00</span>
-          <button type="button" onclick="submitIpvExam()" class="win95-btn px-4 py-1.5 bg-[#f59e0b] text-[#1c1917] font-black text-sm">
-            Nộp bài
-          </button>
+          <div id="timerText" class="crt-hud px-3 py-1 text-2xl font-bold">25:00</div>
+          <button type="button" onclick="submitExam()" class="win95-btn px-4 py-1.5 bg-[#f97316] text-white font-black text-sm">Nộp / Chấm</button>
         </div>
       </div>
 
-      <div id="questionBox" class="space-y-4"></div>
+      <div id="questionBox" class="win95-panel p-5 space-y-4"></div>
 
-      <div class="flex items-center justify-between pt-2">
-        <button type="button" onclick="prevQ()" class="win95-btn px-4 py-2 bg-[#e8dcc0] font-black text-sm">← Câu trước</button>
-        <button type="button" onclick="nextQ()" class="win95-btn px-5 py-2 bg-[#2b5b4c] text-[#fef3c7] font-black text-sm">Câu tiếp →</button>
+      <div id="navBar" class="flex justify-between gap-3">
+        <button type="button" onclick="prevQ()" class="win95-btn px-4 py-2 bg-[#fffdf7] font-black text-sm">← Câu trước</button>
+        <button type="button" onclick="nextQ()" class="win95-btn px-5 py-2 bg-[#2b5b4c] text-white font-black text-sm">Câu tiếp →</button>
       </div>
     </section>
 
     <section id="resultScreen" class="hidden win95-panel p-6 space-y-4">
-      <h2 class="text-2xl font-black text-center text-[#2b2115]">📻 Kết quả băng thi IPV</h2>
-      <p id="resultSummary" class="text-center font-extrabold text-[#4a3723]"></p>
-      <div id="resultReview" class="space-y-2.5"></div>
-      <div class="text-center pt-2">
-        <button type="button" onclick="goHome()" class="win95-btn px-6 py-2.5 bg-[#2b5b4c] text-[#fef3c7] font-black">🏠 Về trang chọn đề</button>
+      <div class="text-center space-y-1">
+        <div class="text-3xl">📼🏆</div>
+        <h2 class="text-2xl font-black">Kết quả làm bài IPV</h2>
+        <p id="resultSummary" class="font-bold text-[#5c4730]"></p>
+      </div>
+      <div id="resultReview" class="space-y-3"></div>
+      <div class="flex justify-center pt-2">
+        <button type="button" onclick="goHome()" class="win95-btn px-6 py-2.5 bg-[#2b5b4c] text-white font-black">🏠 Về chọn đề</button>
       </div>
     </section>
   </main>
 
   <script>
-    const IPV_BANK = {
-      de1: [
-        { q: 'Từ nào dưới đây là từ láy?', opts: ['lung linh', 'hoa hồng', 'bàn ghế', 'học tập'], ans: 'lung linh', exp: 'Lung linh là từ láy âm đầu l.' },
-        { q: 'Cặp quan hệ từ thích hợp: "... trời mưa to ... chúng em vẫn đến lớp đúng giờ."', opts: ['Vì - nên', 'Tuy - nhưng', 'Nếu - thì', 'Không những - mà còn'], ans: 'Tuy - nhưng', exp: 'Biểu thị quan hệ tương phản.' },
-        { q: 'Từ "xuân" trong "mùa xuân" và "tuổi xuân" có quan hệ gì?', opts: ['Từ đồng âm', 'Từ trái nghĩa', 'Từ nhiều nghĩa', 'Từ đồng nghĩa'], ans: 'Từ nhiều nghĩa', exp: 'Nghĩa gốc là mùa xuân, nghĩa chuyển là tuổi trẻ.' },
-        { q: 'Chủ ngữ trong câu: "Những con sóng bạc đầu vỗ nhẹ vào bờ cát." là:', opts: ['Những con sóng bạc đầu', 'sóng bạc đầu', 'vỗ nhẹ vào bờ cát', 'bờ cát'], ans: 'Những con sóng bạc đầu', exp: 'Trả lời cho câu hỏi "Cái gì vỗ nhẹ...?"' },
-        { q: 'Từ nào viết đúng chính tả?', opts: ['xán lạn', 'sán lạn', 'xáng lạn', 'sáng lạn'], ans: 'xán lạn', exp: 'Chuẩn chính tả là "xán lạn".' },
-        { q: 'Câu nào là câu cảm?', opts: ['Em hãy đọc bài đi!', 'Đêm trăng đẹp quá!', 'Ai đang hát thế?', 'Hôm nay trời mát.'], ans: 'Đêm trăng đẹp quá!', exp: 'Dùng để bộc lộ cảm xúc, kết thúc bằng dấu chấm than.' },
-        { q: 'Từ đồng nghĩa với "siêng năng" là:', opts: ['lười biếng', 'chăm chỉ', 'nhút nhát', 'vội vã'], ans: 'chăm chỉ', exp: 'Chăm chỉ đồng nghĩa với siêng năng.' },
-        { q: 'Đại từ xưng hô trong câu: "Bác ơi, tim Bác mênh mông thế." là:', opts: ['ơi', 'Bác', 'mênh mông', 'thế'], ans: 'Bác', exp: 'Dùng để xưng hô thân mật, kính trọng.' },
-        { q: 'Dấu gạch ngang trong đoạn đối thoại có tác dụng gì?', opts: ['Ngăn cách các vế câu', 'Đánh dấu lời nói trực tiếp của nhân vật', 'Giải thích từ ngữ', 'Liệt kê'], ans: 'Đánh dấu lời nói trực tiếp của nhân vật', exp: 'Đặt ở đầu dòng trước lời thoại.' },
-        { q: 'Thành ngữ nào nói về sự đoàn kết?', opts: ['Một nắng hai sương', 'Một cây làm chẳng nên non', 'Nước chảy đá mòn', 'Ếch ngồi đáy giếng'], ans: 'Một cây làm chẳng nên non', exp: 'Nhấn mạnh sức mạnh tập thể.' }
+    const IPV_VARIANTS = {
+      HK1_D1: [
+        {
+          code: 'HK1-D1A',
+          title: 'HK1 – Đề 1A (Luyện từ & Đọc hiểu)',
+          questions: [
+            { q: 'Từ nào sau đây là từ láy tả âm thanh?', opts: ['ríu rít', 'xanh ngắt', 'đỏ au', 'trắng tinh'], ans: 'ríu rít', exp: 'Ríu rít gợi âm thanh chim hót.' },
+            { q: 'Cặp quan hệ từ trong câu "Vì trời mưa to nên đường ngập." biểu thị quan hệ gì?', opts: ['Nguyên nhân – kết quả', 'Tương phản', 'Tăng tiến', 'Điều kiện – kết quả'], ans: 'Nguyên nhân – kết quả', exp: 'Vì... nên... chỉ nguyên nhân – kết quả.' },
+            { q: 'Từ "non sông" đồng nghĩa với từ nào?', opts: ['đất nước', 'biển cả', 'rừng núi', 'quê hương'], ans: 'đất nước', exp: 'Non sông là từ Hán-Việt/thuần Việt chỉ đất nước.' },
+            { q: 'Dấu gạch ngang trong lời đối thoại có tác dụng gì?', opts: ['Đánh dấu chỗ bắt đầu lời nói của nhân vật', 'Ngăn cách các vế câu ghép', 'Giải thích cho bộ phận đứng trước', 'Liệt kê các sự vật'], ans: 'Đánh dấu chỗ bắt đầu lời nói của nhân vật', exp: 'Chức năng cơ bản của dấu gạch ngang ở đầu dòng đối thoại.' },
+            { q: 'Từ nào viết đúng chính tả?', opts: ['súc tích', 'xúc tích', 'súc tít', 'xúc tít'], ans: 'súc tích', exp: 'Súc tích nghĩa là ngắn gọn mà giàu ý.' },
+            { q: 'Chủ ngữ trong câu "Những hàng cây ven đê rì rào trong gió." là:', opts: ['Những hàng cây ven đê', 'rì rào trong gió', 'hàng cây', 'ven đê'], ans: 'Những hàng cây ven đê', exp: 'Cụm danh từ chỉ sự vật thực hiện hoạt động.' },
+            { q: 'Từ "chân" trong "chân núi" dùng theo nghĩa gì?', opts: ['Nghĩa chuyển', 'Nghĩa gốc', 'Thành ngữ', 'Từ mượn'], ans: 'Nghĩa chuyển', exp: 'Chuyển từ bộ phận cơ thể sang phần thấp nhất của núi.' },
+            { q: 'Câu nào là câu cảm?', opts: ['Ôi, cảnh đẹp làm sao!', 'Em hãy đọc bài đi.', 'Trời hôm nay nắng nhẹ.', 'Ai đã làm vỡ bình?'], ans: 'Ôi, cảnh đẹp làm sao!', exp: 'Có từ cảm thán và dấu chấm than.' },
+            { q: 'Từ trái nghĩa với "dũng cảm" là:', opts: ['hèn nhát', 'gan dạ', 'quả cảm', 'kiên cường'], ans: 'hèn nhát', exp: 'Đối lập về phẩm chất.' },
+            { q: 'Đại từ xưng hô trong "Chúng em luôn kính trọng thầy cô." là:', opts: ['Chúng em', 'kính trọng', 'thầy cô', 'luôn'], ans: 'Chúng em', exp: 'Dùng để tự xưng.' }
+          ]
+        },
+        {
+          code: 'HK1-D1B',
+          title: 'HK1 – Đề 1B (Mở rộng vốn từ HK1)',
+          questions: [
+            { q: 'Từ nào là danh từ trừu tượng?', opts: ['niềm vui', 'quyển vở', 'cái bàn', 'con sông'], ans: 'niềm vui', exp: 'Chỉ trạng thái/tình cảm.' },
+            { q: 'Thành ngữ "Một nắng hai sương" ca ngợi phẩm chất gì?', opts: ['Chịu khó, tảo tần', 'Thông minh, nhanh nhẹn', 'Khiêm tốn, lễ phép', 'Đoàn kết, sẻ chia'], ans: 'Chịu khó, tảo tần', exp: 'Nhấn mạnh sự vất vả lao động.' },
+            { q: 'Từ nào có tiếng "nhân" nghĩa là "lòng thương người"?', opts: ['nhân ái', 'công nhân', 'nhân dân', 'cá nhân'], ans: 'nhân ái', exp: 'Nhân ái = lòng yêu thương con người.' },
+            { q: 'Vị ngữ trong câu "Mùa thu, bầu trời cao và xanh thăm thẳm." là:', opts: ['cao và xanh thăm thẳm', 'Mùa thu', 'bầu trời', 'bầu trời cao'], ans: 'cao và xanh thăm thẳm', exp: 'Miêu tả đặc điểm của chủ ngữ.' },
+            { q: 'Từ nào viết đúng chính tả?', opts: ['giữ gìn', 'dữ gìn', 'giử gìn', 'dử gìn'], ans: ['giữ gìn'][0], exp: 'Giữ gìn dùng phụ âm đầu g-.' },
+            { q: 'Câu "Lan chăm chỉ học tập nên đạt điểm cao." là:', opts: ['Câu ghép', 'Câu đơn', 'Câu hỏi', 'Câu khiến'], ans: 'Câu ghép', exp: 'Có hai cụm C-V nối bằng quan hệ từ nên.' },
+            { q: 'Từ "bay" trong "thời gian bay nhanh" là:', opts: ['Từ nhiều nghĩa', 'Từ đồng âm', 'Từ láy', 'Danh từ'], ans: 'Từ nhiều nghĩa', exp: 'Phát triển nghĩa ẩn dụ.' },
+            { q: 'Dấu phẩy trong câu "Sáng sớm, sương giăng trắng xóa." có tác dụng:', opts: ['Ngăn cách trạng ngữ với nòng cốt câu', 'Nối các vế câu ghép', 'Đánh dấu lời dẫn', 'Tách từ ngữ chú thích'], ans: 'Ngăn cách trạng ngữ với nòng cốt câu', exp: 'Trạng ngữ chỉ thời gian.' },
+            { q: 'Từ đồng nghĩa với "siêng năng" là:', opts: ['chăm chỉ', 'lười biếng', 'vội vàng', 'cẩu thả'], ans: 'chăm chỉ', exp: 'Đồng nghĩa chỉ tính cách.' },
+            { q: 'Từ nào không thuộc nhóm từ chỉ nghề nghiệp?', opts: ['học sinh', 'bác sĩ', 'kỹ sư', 'giáo viên'], ans: 'học sinh', exp: 'Học sinh là người đi học, không phải nghề nghiệp.' }
+          ]
+        }
       ],
-      de2: [
-        { q: 'Biện pháp tu từ trong câu: "Ông mặt trời nhô lên như một quả cầu lửa." là:', opts: ['Nhân hóa', 'So sánh', 'Điệp từ', 'Hoán dụ'], ans: 'So sánh', exp: 'Dùng từ "như" để so sánh.' },
-        { q: 'Từ nào là danh từ trừu tượng?', opts: ['niềm vui', 'cái bàn', 'con sông', 'quyển vở'], ans: 'niềm vui', exp: 'Chỉ trạng thái/tình cảm không sờ thấy trực tiếp.' },
-        { q: 'Trạng ngữ trong câu: "Sáng sớm, sương giăng trắng xóa trên đồi." chỉ:', opts: ['Nơi chốn', 'Thời gian', 'Nguyên nhân', 'Mục đích'], ans: 'Thời gian', exp: '"Sáng sớm" trả lời cho câu hỏi "Khi nào?"' },
-        { q: 'Từ "chạy" trong "đồng hồ chạy đúng giờ" mang nghĩa:', opts: ['Nghĩa gốc', 'Nghĩa chuyển', 'Từ mượn', 'Từ cổ'], ans: 'Nghĩa chuyển', exp: 'Chuyển nghĩa từ hoạt động di chuyển bằng chân.' },
-        { q: 'Câu ghép nào dưới đây có các vế nối trực tiếp không dùng quan hệ từ?', opts: ['Trời nắng, lúa mau chín.', 'Vì Lan chăm học nên bạn ấy đạt giải.', 'Nếu trời đẹp thì ta đi dã ngoại.', 'Mẹ nấu cơm còn bố quét nhà.'], ans: 'Trời nắng, lúa mau chín.', exp: 'Hai vế nối trực tiếp bằng dấu phẩy.' },
-        { q: 'Từ trái nghĩa với "dũng cảm" là:', opts: ['gan dạ', 'nhát gan', 'kiên cường', 'quả cảm'], ans: 'nhát gan', exp: 'Nhát gan trái nghĩa với dũng cảm.' },
-        { q: 'Hình ảnh "tre già măng mọc" gợi ý nghĩa gì?', opts: ['Sự tiếp nối thế hệ', 'Thời tiết khắc nghiệt', 'Cảnh rừng núi', 'Sự vất vả'], ans: 'Sự tiếp nối thế hệ', exp: 'Thế hệ sau kế thừa và phát triển.' },
-        { q: 'Từ nào viết đúng chính tả?', opts: ['khúc khỉu', 'khúc khuỷu', 'khúc khủy', 'khúc khỉu'], ans: 'khúc khuỷu', exp: 'Chuẩn chính tả là "khúc khuỷu".' },
-        { q: 'Vị ngữ trong câu: "Mùa thu, lá bàng đỏ rực." là:', opts: ['Mùa thu', 'lá bàng', 'đỏ rực', 'lá bàng đỏ rực'], ans: 'đỏ rực', exp: 'Nêu đặc điểm của chủ ngữ "lá bàng".' },
-        { q: 'Cụm từ "quê hương" thuộc loại từ gì?', opts: ['Từ đơn', 'Từ ghép', 'Từ láy', 'Thành ngữ'], ans: 'Từ ghép', exp: 'Ghép hai tiếng có nghĩa.' }
+      HK2_D1: [
+        {
+          code: 'HK2-D1A',
+          title: 'HK2 – Đề 1A (Câu ghép & Liên kết câu)',
+          questions: [
+            { q: 'Từ ngữ nào dùng để liên kết câu trong đoạn văn?', opts: ['Tuy nhiên', 'Bởi vì', 'Nếu', 'Mặc dù'], ans: 'Tuy nhiên', exp: 'Thường đứng đầu câu để nối ý tương phản.' },
+            { q: 'Biện pháp tu từ trong "Sóng vỗ rì rào kể chuyện biển khơi." là:', opts: ['Nhân hóa', 'So sánh', 'Điệp ngữ', 'Hoán dụ'], ans: 'Nhân hóa', exp: 'Gán hoạt động "kể chuyện" cho sóng.' },
+            { q: 'Cặp kết từ "không những... mà còn..." biểu thị quan hệ:', opts: ['Tăng tiến', 'Nguyên nhân', 'Giả thiết', 'Tương phản'], ans: 'Tăng tiến', exp: 'Mở rộng mức độ ý.' },
+            { q: 'Từ nào viết đúng chính tả?', opts: ['chênh vênh', 'chênh vên', 'chênh wênh', 'chênh vêng'], ans: 'chênh vênh', exp: 'Từ láy vần -ênh.' },
+            { q: 'Trạng ngữ trong câu "Để bảo vệ môi trường, chúng ta cần trồng cây." là:', opts: ['Để bảo vệ môi trường', 'chúng ta', 'cần trồng cây', 'môi trường'], ans: 'Để bảo vệ môi trường', exp: 'Trạng ngữ chỉ mục đích.' },
+            { q: 'Từ nào thuộc nhóm từ chỉ phẩm chất?', opts: ['trung thực', 'chạy nhảy', 'ngôi trường', 'bức tranh'], ans: 'trung thực', exp: 'Chỉ tính cách/phẩm chất.' },
+            { q: 'Câu nào có sử dụng dấu hai chấm đúng?', opts: ['Mẹ dặn: "Con nhớ mặc áo ấm."', 'Mẹ: dặn con nhớ mặc áo ấm.', 'Mẹ dặn con: nhớ mặc.', 'Mẹ: "dặn con".'], ans: 'Mẹ dặn: "Con nhớ mặc áo ấm."', exp: 'Báo trước lời dẫn trực tiếp.' },
+            { q: 'Từ "lấp lánh" thuộc loại từ gì?', opts: ['Từ láy', 'Từ ghép đẳng lập', 'Từ ghép chính phụ', 'Danh từ'], ans: 'Từ láy', exp: 'Láy âm đầu l-.' },
+            { q: 'Từ nào đồng nghĩa với "bảo vệ"?', opts: ['gìn giữ', 'phá hủy', 'bỏ mặc', 'lãng quên'], ans: 'gìn giữ', exp: 'Đồng nghĩa tích cực.' },
+            { q: 'Chủ đề chung của các từ "đoàn kết, tương trợ, đùm bọc" là:', opts: ['Tình cảm cộng đồng', 'Thiên nhiên', 'Khoa học', 'Du lịch'], ans: 'Tình cảm cộng đồng', exp: 'Tinh thần gắn bó giúp đỡ nhau.' }
+          ]
+        },
+        {
+          code: 'HK2-D1B',
+          title: 'HK2 – Đề 1B (Tổng hợp Cuối HK2)',
+          questions: [
+            { q: 'Từ nào là tính từ chỉ mức độ?', opts: ['tuyệt vời', 'dòng suối', 'viết bài', 'bản đồ'], ans: 'tuyệt vời', exp: 'Biểu thị mức độ đánh giá.' },
+            { q: 'Câu "Dù nắng gắt, các chú công nhân vẫn làm việc hăng say." có quan hệ:', opts: ['Tương phản', 'Nguyên nhân', 'Mục đích', 'Thời gian'], ans: 'Tương phản', exp: 'Dù... vẫn... chỉ sự tương phản.' },
+            { q: 'Từ nào viết đúng chính tả?', opts: ['xao xuyến', 'sao xuyến', 'xao suyến', 'sao suyến'], ans: 'xao xuyến', exp: 'Dùng x- cho cả hai tiếng.' },
+            { q: 'Vế thứ hai của câu ghép "Càng đọc sách, ..." nên điền gì?', opts: ['ta càng mở mang hiểu biết', 'trời càng mưa to', 'hoa càng rụng nhiều', 'xe càng chạy chậm'], ans: 'ta càng mở mang hiểu biết', exp: 'Phù hợp ý nghĩa câu.' },
+            { q: 'Từ nào không cùng nhóm với các từ còn lại?', opts: ['sáng tạo', 'khéo léo', 'cần cù', 'thước kẻ'], ans: 'thước kẻ', exp: 'Thước kẻ là đồ vật, còn lại là phẩm chất.' },
+            { q: 'Hình ảnh "những cánh buồm no gió" gợi cảm giác gì?', opts: ['Khởi sắc, tràn đầy sức sống', 'Buồn bã, cô đơn', 'Hoang vắng, lạnh lẽo', 'U ám, nặng nề'], ans: 'Khởi sắc, tràn đầy sức sống', exp: 'Gợi hành trình thuận lợi.' },
+            { q: 'Đại từ thay thế trong câu "Nam rất thích vẽ. Cậu ấy vẽ rất đẹp." là:', opts: ['Cậu ấy', 'Nam', 'rất thích', 'vẽ'], ans: 'Cậu ấy', exp: 'Dùng để tránh lặp từ Nam.' },
+            { q: 'Từ trái nghĩa với "khiêm tốn" là:', opts: ['kiêu ngạo', 'nhã nhặn', 'chan hòa', 'lễ độ'], ans: 'kiêu ngạo', exp: 'Trái nghĩa về thái độ.' },
+            { q: 'Cụm từ "quê hương thứ hai" thường dùng để gọi:', opts: ['Nơi gắn bó lâu dài như quê nhà', 'Sân bay quốc tế', 'Trường học', 'Siêu thị'], ans: 'Nơi gắn bó lâu dài như quê nhà', exp: 'Nghĩa ẩn dụ.' },
+            { q: 'Dấu ngoặc kép trong "Bài thơ “Tre Việt Nam” rất hay." dùng để:', opts: ['Trích tên tác phẩm', 'Chỉ lời nói trực tiếp', 'Tách trạng ngữ', 'Thay dấu phẩy'], ans: 'Trích tên tác phẩm', exp: 'Dẫn tên bài thơ.' }
+          ]
+        }
+      ],
+      HK1_D2: [
+        {
+          code: 'HK1-D2A',
+          title: 'HK1 – Đề 2A (Chỉ bài văn chấm điểm)',
+          essayOnly: true,
+          topic: 'Tả một người thầy hoặc cô giáo mà em yêu quý (khoảng 150–250 từ).',
+          guide: 'Gợi ý cấu trúc: Mở bài (giới thiệu thầy/cô) – Thân bài (ngoại hình, cử chỉ, tiết dạy/kỷ niệm) – Kết bài (tình cảm của em).'
+        },
+        {
+          code: 'HK1-D2B',
+          title: 'HK1 – Đề 2B (Chỉ bài văn chấm điểm)',
+          essayOnly: true,
+          topic: 'Tả cảnh buổi sáng trên quê hương hoặc khu phố nơi em ở (khoảng 150–250 từ).',
+          guide: 'Gợi ý cấu trúc: Mở bài – Thân bài (ánh sáng, âm thanh, con người) – Kết bài.'
+        }
+      ],
+      HK2_D2: [
+        {
+          code: 'HK2-D2A',
+          title: 'HK2 – Đề 2A (Chỉ bài văn chấm điểm)',
+          essayOnly: true,
+          topic: 'Viết bài văn nêu ý kiến: Em có đồng ý với việc học sinh tiểu học hạn chế dùng thiết bị điện tử vào ngày thường không? (khoảng 150–250 từ).',
+          guide: 'Nêu rõ quan điểm, ít nhất 2 lí lẽ và dẫn chứng cụ thể, kết luận.'
+        },
+        {
+          code: 'HK2-D2B',
+          title: 'HK2 – Đề 2B (Chỉ bài văn chấm điểm)',
+          essayOnly: true,
+          topic: 'Tả một con vật nuôi hoặc một loài cây em yêu thích gắn với kỷ niệm gia đình (khoảng 150–250 từ).',
+          guide: 'Tả đặc điểm nổi bật kết hợp cảm xúc chân thật.'
+        }
       ]
     };
 
-    const state = { questions: [], answers: {}, idx: 0, seconds: 1800, timer: null, best: Number(localStorage.getItem('ipv_best_score') || '0') || 0 };
-    let casioCtx = null, casioTimer = null, casioOn = false;
+    const lastPickedBySlot = {};
+    const state = {
+      slot: 'HK1_D1',
+      variant: null,
+      idx: 0,
+      answers: {},
+      essayText: '',
+      rubric: { content: 3, structure: 2, language: 2, spelling: 3 },
+      seconds: 1500,
+      timer: null,
+      best: Number(localStorage.getItem('ipv_best_score') || '0') || 0
+    };
 
-    function toggleCasio() {
-      casioOn = !casioOn;
-      document.getElementById('casioBtn').textContent = casioOn ? '🎹 Casio 90s: Bật' : '🔇 Casio 90s: Tắt';
-      if (casioOn) startCasio(); else stopCasio();
-    }
-    function startCasio() {
-      if (casioTimer) return;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!casioCtx) casioCtx = new AC();
-        if (casioCtx.state === 'suspended') casioCtx.resume();
-        const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
-        let i = 0;
-        const play = () => {
-          if (!casioOn || !casioCtx) return;
-          const osc = casioCtx.createOscillator();
-          const g = casioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(notes[i++ % notes.length], casioCtx.currentTime);
-          g.gain.setValueAtTime(0.025, casioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.0001, casioCtx.currentTime + 0.45);
-          osc.connect(g).connect(casioCtx.destination);
-          osc.start();
-          osc.stop(casioCtx.currentTime + 0.5);
-        };
-        play();
-        casioTimer = setInterval(play, 550);
-      } catch (_) {}
-    }
-    function stopCasio() {
-      if (casioTimer) { clearInterval(casioTimer); casioTimer = null; }
+    function pickVariant(slot) {
+      const list = IPV_VARIANTS[slot] || [];
+      if (!list.length) return null;
+      const prev = lastPickedBySlot[slot];
+      const candidates = list.filter(v => v.code !== prev);
+      const pool = candidates.length ? candidates : list;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      lastPickedBySlot[slot] = chosen.code;
+      return chosen;
     }
 
-    function startIpvExam(key) {
-      state.questions = key === 'quick' ? [...IPV_BANK.de1.slice(0, 3), ...IPV_BANK.de2.slice(0, 2)] : (IPV_BANK[key] || IPV_BANK.de1).slice();
-      state.answers = {};
+    function startSlot(slot) {
+      const v = pickVariant(slot);
+      if (!v) return;
+      state.slot = slot;
+      state.variant = v;
       state.idx = 0;
-      state.seconds = key === 'quick' ? 600 : 1800;
+      state.answers = {};
+      state.essayText = '';
+      state.rubric = { content: 3, structure: 2, language: 2, spelling: 3 };
+      state.seconds = v.essayOnly ? 2400 : 1500;
+
       document.getElementById('homeScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('quizScreen').classList.remove('hidden');
-      document.getElementById('examBadge').textContent = key === 'de1' ? '📼 Đề 1 • Giữa HK2' : key === 'de2' ? '📼 Đề 2 • Cuối HK2' : '⚡ Luyện nhanh';
+      document.getElementById('examBadge').textContent = `${v.code} • ${v.title}`;
+      document.getElementById('navBar').classList.toggle('hidden', !!v.essayOnly);
+
       clearInterval(state.timer);
       renderTimer();
       state.timer = setInterval(() => {
         state.seconds = Math.max(0, state.seconds - 1);
         renderTimer();
-        if (state.seconds === 0) submitIpvExam();
+        if (state.seconds === 0) submitExam();
       }, 1000);
       renderQuestion();
     }
@@ -262,18 +309,92 @@
       document.getElementById('timerText').textContent = `${m}:${s}`;
     }
 
+    function countWords(text) {
+      const clean = String(text || '').trim();
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
     function renderQuestion() {
-      const q = state.questions[state.idx];
-      if (!q) return;
-      document.getElementById('qCounter').textContent = `Câu ${state.idx + 1}/${state.questions.length}`;
-      const saved = state.answers[state.idx];
+      const v = state.variant;
       const box = document.getElementById('questionBox');
+      if (!v) return;
+
+      if (v.essayOnly) {
+        document.getElementById('qCounter').textContent = 'Bài văn chấm điểm (10đ)';
+        const wc = countWords(state.essayText);
+        const r = state.rubric;
+        const totalRubric = r.content + r.structure + r.language + r.spelling;
+        box.innerHTML = `
+          <div class="p-4 bg-[#fffdf7] border-2 border-[#3d2e1e] space-y-1">
+            <div class="text-xs font-black uppercase text-[#7c2d12]">Đề bài văn (${v.code})</div>
+            <div class="text-lg font-black text-[#2b2115]">${v.topic}</div>
+            <div class="text-xs font-semibold text-[#5c4730]">${v.guide}</div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-black text-[#5c4730]">
+              <span>Bài làm của học sinh</span>
+              <span id="wordCountLabel">Số từ: ${wc}</span>
+            </div>
+            <textarea id="essayArea" rows="10" placeholder="Viết bài văn tại đây..." class="w-full p-3.5 border-2 border-[#3d2e1e] bg-[#fffdf7] font-medium leading-relaxed">${state.essayText}</textarea>
+          </div>
+
+          <div class="p-4 bg-[#fef3c7] border-2 border-[#3d2e1e] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-sm">📋 Khung chấm điểm bài văn</span>
+              <span id="rubricTotalLabel" class="px-2.5 py-0.5 bg-[#2b5b4c] text-[#fef3c7] text-xs font-black">Tổng: ${totalRubric}/10đ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bold">
+              <label class="space-y-1">
+                <span>Nội dung &amp; ý tưởng (0–3đ): <b id="lblContent">${r.content}</b></span>
+                <input id="rubContent" type="range" min="0" max="3" step="0.5" value="${r.content}" class="w-full" />
+              </label>
+              <label class="space-y-1">
+                <span>Bố cục &amp; mạch lạc (0–2đ): <b id="lblStructure">${r.structure}</b></span>
+                <input id="rubStructure" type="range" min="0" max="2" step="0.5" value="${r.structure}" class="w-full" />
+              </label>
+              <label class="space-y-1">
+                <span>Từ ngữ &amp; hình ảnh (0–2đ): <b id="lblLanguage">${r.language}</b></span>
+                <input id="rubLanguage" type="range" min="0" max="2" step="0.5" value="${r.language}" class="w-full" />
+              </label>
+              <label class="space-y-1">
+                <span>Chính tả &amp; ngữ pháp (0–3đ): <b id="lblSpelling">${r.spelling}</b></span>
+                <input id="rubSpelling" type="range" min="0" max="3" step="0.5" value="${r.spelling}" class="w-full" />
+              </label>
+            </div>
+          </div>
+        `;
+
+        const area = document.getElementById('essayArea');
+        area.addEventListener('input', (e) => {
+          state.essayText = e.target.value;
+          document.getElementById('wordCountLabel').textContent = `Số từ: ${countWords(state.essayText)}`;
+        });
+
+        const bindRubric = (id, key, lblId) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            state.rubric[key] = Number(e.target.value);
+            document.getElementById(lblId).textContent = state.rubric[key];
+            const sum = state.rubric.content + state.rubric.structure + state.rubric.language + state.rubric.spelling;
+            document.getElementById('rubricTotalLabel').textContent = `Tổng: ${sum}/10đ`;
+          });
+        };
+        bindRubric('rubContent', 'content', 'lblContent');
+        bindRubric('rubStructure', 'structure', 'lblStructure');
+        bindRubric('rubLanguage', 'language', 'lblLanguage');
+        bindRubric('rubSpelling', 'spelling', 'lblSpelling');
+        return;
+      }
+
+      const q = v.questions[state.idx];
+      if (!q) return;
+      document.getElementById('qCounter').textContent = `Câu ${state.idx + 1}/${v.questions.length}`;
+      const saved = state.answers[state.idx];
       box.innerHTML = `
         <div class="text-lg font-black text-[#2b2115]">${q.q}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${q.opts.map((opt, i) => `
-            <button type="button" data-opt="${encodeURIComponent(opt)}"
-              class="win95-btn p-3.5 text-left font-bold flex items-center gap-3 ${saved === opt ? 'bg-[#fde68a] text-[#1c1917]' : 'bg-[#fffdf7] text-[#2b2115]'}">
+            <button type="button" data-opt="${encodeURIComponent(opt)}" class="win95-btn p-3.5 text-left font-bold flex items-center gap-3 ${saved === opt ? 'bg-[#fde68a]' : 'bg-[#fffdf7]'}">
               <span class="w-7 h-7 bg-[#3d2e1e] text-[#fef3c7] grid place-items-center text-xs font-black">${'ABCD'[i]}</span>
               <span>${opt}</span>
             </button>
@@ -289,15 +410,42 @@
     }
 
     function prevQ() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
-    function nextQ() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } else submitIpvExam(); }
+    function nextQ() {
+      const v = state.variant;
+      if (!v || v.essayOnly) return;
+      if (state.idx < v.questions.length - 1) { state.idx++; renderQuestion(); } else submitExam();
+    }
 
-    function submitIpvExam() {
+    function submitExam() {
       clearInterval(state.timer);
-      stopCasio();
+      const v = state.variant;
+      if (!v) return;
+      const name = (document.getElementById('studentNameInput').value || '').trim() || 'Học sinh IPV';
+      const cls = (document.getElementById('studentClassInput').value || '').trim();
+      const student = cls ? `${name} • ${cls}` : name;
+
       document.getElementById('quizScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
+
+      if (v.essayOnly) {
+        const r = state.rubric;
+        const score10 = r.content + r.structure + r.language + r.spelling;
+        const norm100 = Math.round(score10 * 10);
+        const wc = countWords(state.essayText);
+        document.getElementById('resultSummary').textContent = `${student} • ${v.code} • ${score10}/10 điểm (${wc} từ)`;
+        document.getElementById('resultReview').innerHTML = `
+          <div class="p-4 border-2 border-[#3d2e1e] bg-[#fffdf7] space-y-2 text-sm">
+            <div class="font-black">Đề: ${v.topic}</div>
+            <div class="font-bold text-[#2b5b4c]">Điểm thành phần: Nội dung ${r.content} • Bố cục ${r.structure} • Từ ngữ ${r.language} • Chính tả ${r.spelling}</div>
+            <div class="whitespace-pre-wrap p-3 bg-[#f5eedc] border border-[#3d2e1e]">${(state.essayText || '(Chưa viết bài)').replace(/</g, '&lt;')}</div>
+          </div>
+        `;
+        if (norm100 > state.best) { state.best = norm100; localStorage.setItem('ipv_best_score', String(norm100)); }
+        return;
+      }
+
       let correct = 0;
-      document.getElementById('resultReview').innerHTML = state.questions.map((q, i) => {
+      document.getElementById('resultReview').innerHTML = v.questions.map((q, i) => {
         const picked = state.answers[i] || '(chưa trả lời)';
         const ok = picked === q.ans;
         if (ok) correct++;
@@ -306,18 +454,13 @@
           <div class="mt-1">Bạn chọn: <b>${picked}</b> • Đáp án: <b>${q.ans}</b> • <i>${q.exp}</i></div>
         </div>`;
       }).join('');
-      const score = Math.round((correct / Math.max(1, state.questions.length)) * 100);
-      const name = (document.getElementById('studentNameInput').value || '').trim() || 'Học sinh IPV';
-      document.getElementById('resultSummary').textContent = `${name} • Đúng ${correct}/${state.questions.length} câu • ${score} điểm`;
-      if (score > state.best) {
-        state.best = score;
-        localStorage.setItem('ipv_best_score', String(score));
-      }
+      const score = Math.round((correct / Math.max(1, v.questions.length)) * 100);
+      document.getElementById('resultSummary').textContent = `${student} • ${v.code} • Đúng ${correct}/${v.questions.length} câu • ${score} điểm`;
+      if (score > state.best) { state.best = score; localStorage.setItem('ipv_best_score', String(score)); }
     }
 
     function goHome() {
       clearInterval(state.timer);
-      stopCasio();
       document.getElementById('quizScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.add('hidden');
       document.getElementById('homeScreen').classList.remove('hidden');
