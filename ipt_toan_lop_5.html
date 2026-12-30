@@ -3,910 +3,632 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPT Toán Lớp 5 – Vòng Phường/Xã (Space Edition)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>IPT Toán Lớp 5 – Vòng Phường/Xã (Space Edition Extended)</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --ink-main: #0f172a;
-      --ink-muted: #475569;
+      --bg-1: #d8eeff;
+      --bg-2: #edf5ff;
+      --bg-3: #f8f1ff;
+      --card: rgba(255, 255, 255, 0.94);
+      --ink: #182232;
+      --muted: #586780;
+      --line: #c7daf2;
+      --accent: #1d6fe8;
+      --accent-dark: #134fa8;
+      --accent-2: #6c5ce7;
+      --ok: #157347;
+      --bad: #b42318;
+      --warn: #9a5b00;
     }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--ink-main);
+      margin: 0;
       min-height: 100vh;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 14%, rgba(186, 230, 253, 0.92) 0%, transparent 45%),
-        radial-gradient(circle at 86% 18%, rgba(221, 214, 254, 0.88) 0%, transparent 48%),
-        radial-gradient(circle at 52% 88%, rgba(153, 246, 228, 0.72) 0%, transparent 52%),
-        linear-gradient(155deg, #e0f2fe 0%, #ede9fe 52%, #ccfbf1 100%);
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
-
-    /* Fullscreen Space Canvas */
     #spaceCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    /* Soft pastel nebula depth overlays */
-    .nebula-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      transition: opacity 0.35s ease;
-    }
-
-    .nebula-blob {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(64px);
-      opacity: 0.55;
-      animation: floatNebula 18s ease-in-out infinite alternate;
-    }
-
-    .nebula-1 {
-      width: 440px;
-      height: 440px;
-      top: -120px;
-      left: -80px;
-      background: #7dd3fc;
-    }
-
-    .nebula-2 {
-      width: 480px;
-      height: 480px;
-      top: 16%;
-      right: -140px;
-      background: #c4b5fd;
-      animation-delay: -6s;
-    }
-
-    .nebula-3 {
-      width: 420px;
-      height: 420px;
-      bottom: -140px;
-      left: 24%;
-      background: #5eead4;
-      animation-delay: -11s;
-    }
-
-    @keyframes floatNebula {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, -18px) scale(1.08); }
-    }
-
-    .bg-paused #spaceCanvas,
-    .bg-paused .nebula-layer {
-      opacity: 0.15;
-    }
-
-    /* Glassmorphism surfaces */
-    .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 10px 30px -12px rgba(30, 64, 175, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .glass-pill-btn {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .glass-pill-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(30, 64, 175, 0.12);
-    }
-
-    .glass-pill-btn:active {
-      transform: translateY(0);
-    }
-
-    /* Decorative mini planets */
-    .mini-planet {
-      position: fixed;
-      border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.72;
-      transition: opacity 0.35s ease;
     }
-
-    .bg-paused .mini-planet {
-      opacity: 0.2;
-    }
-
-    @media (max-width: 640px) {
-      input, button { font-size: 16px; }
-    }
-  </style>
-</head>
-<body class="relative">
-  <!-- Background Nebula & Canvas -->
-  <div class="nebula-layer" aria-hidden="true">
-    <div class="nebula-blob nebula-1"></div>
-    <div class="nebula-blob nebula-2"></div>
-    <div class="nebula-blob nebula-3"></div>
-  </div>
-  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
-
-  <!-- Subtle corner planets -->
-  <div class="mini-planet hidden sm:block w-24 h-24 top-24 right-[6%]" aria-hidden="true"
-    style="background: radial-gradient(circle at 30% 30%, #ffffff 0%, #93c5fd 45%, #6366f1 100%); box-shadow: 0 12px 30px rgba(99, 102, 241, 0.22);">
-  </div>
-  <div class="mini-planet hidden md:block w-16 h-16 bottom-16 left-[5%]" aria-hidden="true"
-    style="background: radial-gradient(circle at 32% 28%, #fef9c3 0%, #67e8f9 55%, #0d9488 100%); box-shadow: 0 10px 24px rgba(13, 148, 136, 0.18);">
-  </div>
-
-  <!-- Topbar -->
-  <header class="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b border-white/80 shadow-sm">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-teal-500 text-white font-black text-sm flex items-center justify-center shadow-md shrink-0">
-          IPT
-        </div>
-        <div class="min-w-0">
-          <h1 class="font-extrabold text-sm sm:text-lg text-slate-900 leading-tight truncate">
-            IPT Toán Lớp 5 – Vòng Phường/Xã 🚀
-          </h1>
-          <p class="text-[11px] sm:text-xs font-medium text-slate-600 truncate">
-            Luyện thi chuẩn cấu trúc • Đồng bộ bố cục IPE
-          </p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
-        <a href="./index.html"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-100/90 text-sky-900 border border-sky-200/90 glass-pill-btn">
-          🌊 Sang IPE Biển Xanh
-        </a>
-        <a href="./ipv_tieng_viet_lop_5.html<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPV Studio — Chấm bài & Nhạc Casio 90s</title>
-  <style>
-    :root {
-      --bg: #e9e4d3;
-      --paper: #f6f1e1;
-      --ink: #22201b;
-      --border: #2b261d;
-      --accent: #1f4d3a;
-      --accent-dark: #122e22;
-      --warn: #9e1b1b;
-      --ok: #1b6b43;
-      --muted: #665f52;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    .wrap {
-      max-width: 1020px;
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 18px;
+      padding: 18px 18px 48px;
     }
-    @media (max-width: 860px) {
-      .wrap { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--paper);
-      border: 2px solid var(--border);
-      padding: 20px;
-      box-shadow: 6px 6px 0 var(--border);
-    }
-    .topbar {
+    .header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 30px rgba(29, 68, 128, 0.08);
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #1b88f5, var(--accent-2));
+      color: #fff; font-weight: 800; display: grid; place-items: center;
+      font-size: 15px;
+    }
+    .header h1 { margin: 0; font-size: 19px; }
+    .header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(29, 68, 128, 0.07);
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 116px auto;
       gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px dashed var(--border);
     }
-    h1, h2, h3 { margin: 0; }
-    h1 { font-size: 20px; }
-    h2 { font-size: 17px; }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    select, input[type="text"], textarea {
+    @media (max-width: 760px) { .meta-row { grid-template-columns: 1fr; } }
+
+    input, select {
       font-family: inherit;
       color: var(--ink);
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-    }
-    select, input[type="text"] {
-      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid #b8cce8;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 14px;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 120px;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 600px) {
-      .meta-grid { grid-template-columns: 1fr; }
     }
     .timer-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      padding: 8px 10px;
+      display: grid; place-items: center;
+      background: #eef6ff; border: 1px solid #b8cce8;
+      border-radius: 10px; font-weight: 800; font-variant-numeric: tabular-nums;
+      padding: 8px;
     }
-    .timer-box.low { color: var(--warn); background: #fdecec; }
-    .prompt-box {
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 14px;
-      line-height: 1.5;
+    .timer-box.low { background: #fdecec; color: var(--bad); border-color: #f3b5b5; }
+
+    .deck-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
     }
-    textarea {
-      width: 100%;
-      min-height: 230px;
-      padding: 12px;
-      font-size: 15px;
-      line-height: 1.65;
-      resize: vertical;
+    .deck-btn {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid #c3d5ec;
+      background: #eef5ff; color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 10px 0 14px;
-      font-size: 13.5px;
-      color: var(--muted);
+    .deck-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .topic-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; align-items: center;
     }
-    .status-bar strong.ok { color: var(--ok); }
-    .status-bar strong.warn { color: var(--warn); }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .topic-pill {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid #cfe0f5;
+      background: #f7faff; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
     }
+    .topic-pill.active { background: #dceaff; color: var(--accent-dark); border-color: #8bb4eb; }
+
+    .progress-wrap {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 13px; color: var(--muted);
+    }
+    .progress-bar {
+      flex: 1; height: 9px; border-radius: 999px; background: #e3eefc; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 12px; }
+    .q-card {
+      background: #fff;
+      border: 1px solid #d4e3f7;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .q-card.flagged { border-color: #e2a93b; background: #fffdf5; }
+    .q-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-title { font-weight: 700; font-size: 14.5px; }
+    .flag-btn {
+      padding: 4px 8px; font-size: 11.5px; border-radius: 8px;
+      background: #f3f6fb; color: var(--muted); border: 1px solid #d0deef; cursor: pointer;
+      flex-shrink: 0;
+    }
+    .flag-btn.active { background: #fff2cc; color: var(--warn); border-color: #e2b33c; font-weight: 700; }
+
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } }
+    .opt {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border: 1px solid #dbe7f7; border-radius: 9px;
+      cursor: pointer; font-size: 13.5px; background: #fafcff;
+    }
+    .opt.correct { border-color: #157347; background: #eaf8f0; color: var(--ok); font-weight: 700; }
+    .opt.wrong { border-color: #b42318; background: #fdecec; color: var(--bad); }
+    .explain {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: #f4f8ff; font-size: 12.5px; color: var(--ink);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     button {
-      padding: 9px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--accent);
-      color: #fff;
-      border: 2px solid var(--accent-dark);
-      cursor: pointer;
+      border: none; border-radius: 10px; padding: 9px 14px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      background: var(--accent); color: #fff;
     }
-    button:hover { filter: brightness(1.06); }
-    button.secondary {
-      background: #efe7cf;
-      color: var(--border);
-      border-color: var(--border);
+    button:hover { background: var(--accent-dark); }
+    button.ghost { background: #eef4fc; color: var(--ink); border: 1px solid #c3d5ec; }
+    button.danger { background: var(--bad); }
+    button.small { padding: 6px 10px; font-size: 12px; }
+
+    .summary {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: #f3f8ff; border: 1px solid #c3d5ec; font-size: 14px;
     }
-    button.danger {
-      background: #8f2424;
-      border-color: #551212;
+    .topic-stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
     }
-    button.small { padding: 5px 9px; font-size: 12px; }
-    .result {
-      margin-top: 16px;
-      padding: 14px;
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
+    @media (max-width: 600px) { .topic-stats { grid-template-columns: 1fr; } }
+    .stat-chip {
+      background: #fff; border: 1px solid #d5e3f5; border-radius: 10px; padding: 8px 10px; font-size: 12.5px;
     }
-    .score-big {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 6px;
+
+    .record-box {
+      background: linear-gradient(135deg, #fff8e1, #fff3c4);
+      border: 1px solid #f0d075; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .breakdown {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 14px;
-      font-size: 13.5px;
-      margin: 8px 0 10px;
+    .casio-box {
+      background: #f4f7ff; border: 1px solid #d4e3f7; border-radius: 12px;
+      padding: 12px; margin-bottom: 14px;
     }
-    .reasons {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--warn);
-      font-size: 13.5px;
-    }
-    .reasons.ok { color: var(--ok); }
-    .casio-panel {
-      background: #efe7cf;
-      border: 1.5px solid var(--border);
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .casio-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 460px;
-      overflow: auto;
-      margin-top: 10px;
-    }
-    .history-item {
-      background: #fffdf7;
-      border: 1.5px solid var(--border);
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-    .history-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 700;
-    }
-    .history-sub {
-      color: var(--muted);
-      margin-top: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .empty {
-      color: var(--muted);
-      font-size: 13px;
-      padding: 10px 0;
-    }
+    .casio-grid { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; align-items: center; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 410px; overflow: auto; margin-top: 10px; }
+    .history-item { background: #fff; border: 1px solid #d5e3f5; border-radius: 11px; padding: 10px 12px; font-size: 13px; }
+    .history-top { display: flex; justify-content: space-between; font-weight: 700; }
+    .history-sub { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- CỘT CHÍNH: LÀM BÀI & CHẤM ĐIỂM -->
-    <section class="card">
-      <div class="topbar">
-        <h1>Kết quả làm bài IPV</h1>
-        <div class="controls-row">
-          <select id="promptSelect" aria-label="Chọn đề bài"></select>
+  <canvas id="spaceCanvas"></canvas>
+
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="badge">IPT</div>
+        <div>
+          <h1>IPT Toán Lớp 5 – Vòng Phường/Xã 🚀</h1>
+          <p>Space Edition Extended • 20 câu hỏi • Lọc chuyên đề • Đánh dấu câu • Lưu lịch sử</p>
         </div>
       </div>
-
-      <div class="meta-grid">
-        <input id="studentName" type="text" placeholder="Họ tên (vd: Học sinh IPV)" />
-        <input id="classCode" type="text" placeholder="Lớp / Mã (vd: HK1-D2A)" />
-        <div id="timerBox" class="timer-box" title="Thời gian làm bài">
-          <span id="timerText">15:00</span>
-        </div>
+      <div class="toolbar">
+        <button id="btnSpace" class="ghost small" type="button">✨ Nền sao: Bật</button>
+        <button id="btnReviewWrong" class="ghost small" type="button">🔎 Chỉ xem câu sai/đánh dấu: Tắt</button>
+        <button id="btnCasioTop" class="ghost small" type="button">🎹 Casio 90s: Tắt</button>
       </div>
+    </header>
 
-      <div class="prompt-box">
-        <div><strong>Đề:</strong> <span id="promptText"></span></div>
-        <div style="margin-top:4px; color:var(--muted);">
-          <strong>Điểm thành phần:</strong> Nội dung 3 • Bố cục 2 • Từ ngữ 2 • Chính tả 3
-        </div>
-      </div>
-
-      <textarea id="essay" placeholder="Viết bài văn tại đây (nên chia 3 đoạn: Mở bài, Thân bài, Kết bài)..."></textarea>
-
-      <div class="status-bar">
-        <span>Số từ: <strong id="wordCount">0</strong></span>
-        <span>Đoạn: <strong id="paraCount">0</strong></span>
-        <span>Ngưỡng: <strong id="lengthStatus" class="warn">Chưa đạt</strong></span>
-        <span>Tự lưu: <strong id="saveStatus">Sẵn sàng</strong></span>
-      </div>
-
-      <div class="actions">
-        <button id="btnGrade" type="button">Chấm &amp; Lưu điểm</button>
-        <button id="btnTimerToggle" class="secondary" type="button">Bắt đầu đếm giờ</button>
-        <button id="btnTimerReset" class="secondary" type="button">Đặt lại giờ</button>
-        <button id="btnClear" class="secondary" type="button">Xoá bài</button>
-      </div>
-
-      <div id="result" class="result" hidden></div>
-    </section>
-
-    <!-- CỘT PHỤ: NHẠC CASIO 90S & LỊCH SỬ LOCALSTORAGE -->
-    <aside class="card">
-      <div class="casio-panel">
-        <div class="topbar" style="margin-bottom:8px; padding-bottom:6px;">
-          <h2>🎹 Nhạc nền Casio 90s</h2>
-          <button id="btnCasioToggle" class="small" type="button">Bật</button>
-        </div>
-        <div class="casio-grid">
-          <select id="presetSelect" aria-label="Chọn preset nhạc Casio 90s">
-            <option value="chill">Preset 1: Chill Maj7 (92 BPM)</option>
-            <option value="bossa">Preset 2: Bossa Café (108 BPM)</option>
-            <option value="ballad">Preset 3: Ballad Phấn Trắng (76 BPM)</option>
-            <option value="synthpop">Preset 4: SynthPop 90s (122 BPM)</option>
+    <div class="layout">
+      <section class="card" style="margin-bottom:0;">
+        <div class="meta-row">
+          <input id="studentName" type="text" placeholder="Họ và tên (VD: Trần Minh Khôi)" />
+          <input id="schoolClass" type="text" placeholder="Trường / Lớp (VD: TH Quang Trung - 5/2)" />
+          <div id="timerBox" class="timer-box"><span id="timerText">20:00</span></div>
+          <select id="durationSelect" aria-label="Chọn thời gian làm bài">
+            <option value="900">15 phút</option>
+            <option value="1200" selected>20 phút</option>
+            <option value="1800">30 phút</option>
           </select>
-          <label style="font-size:12.5px; display:flex; align-items:center; gap:4px;">
-            Vol
-            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55" style="width:70px;" />
-          </label>
         </div>
-      </div>
 
-      <div class="topbar" style="margin-bottom:6px;">
-        <h2>Lịch sử điểm (localStorage)</h2>
-        <div class="controls-row">
-          <button id="btnExport" class="secondary small" type="button">Xuất JSON</button>
-          <button id="btnClearHistory" class="danger small" type="button">Xoá lịch sử</button>
+        <div class="deck-bar">
+          <button class="deck-btn active" data-deck="de1" type="button">Đề 1 • Giữa HK2 (10 câu)</button>
+          <button class="deck-btn" data-deck="de2" type="button">Đề 2 • Cuối HK2 (10 câu)</button>
+          <button class="deck-btn" data-deck="full20" type="button">Tổng hợp 20 câu</button>
+          <button class="deck-btn" data-deck="quick10" type="button">⚡ Luyện nhanh (10 câu ngẫu nhiên)</button>
         </div>
-      </div>
-      <div id="historyList" class="history-list"></div>
-    </aside>
+
+        <div class="topic-bar" id="topicBar">
+          <span style="font-size:12px; color:var(--muted); font-weight:700;">Chuyên đề:</span>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="progressLabel">Đã làm: 0/0 câu</span>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="flagLabel">Đánh dấu: 0</span>
+        </div>
+
+        <div id="questionList" class="q-list"></div>
+
+        <div class="actions">
+          <button id="btnSubmit" type="button">Nộp bài &amp; Chấm điểm IPT</button>
+          <button id="btnTimerToggle" class="ghost" type="button">Bắt đầu đếm giờ</button>
+          <button id="btnTimerReset" class="ghost" type="button">Đặt lại giờ</button>
+          <button id="btnResetQuiz" class="ghost" type="button">Làm lại đề</button>
+        </div>
+
+        <div id="summaryBox" class="summary" hidden></div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <div class="record-box">
+            <div>
+              <div style="font-size:12px; color:#7c5b00; font-weight:700;">🏆 KỶ LỤC IPT</div>
+              <div id="bestScore" style="font-size:20px; font-weight:800;">0.0 / 10 điểm</div>
+            </div>
+            <span id="bestMeta" style="font-size:12px; color:#7c5b00;">Chưa có</span>
+          </div>
+
+          <div class="casio-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>🎹 Nhạc nền Casio 90s</strong>
+              <button id="btnCasioToggle" class="small" type="button">Bật</button>
+            </div>
+            <div class="casio-grid">
+              <select id="presetSelect" aria-label="Chọn preset nhạc Casio 90s">
+                <option value="chill">Preset 1: Chill Maj7 (92 BPM)</option>
+                <option value="bossa">Preset 2: Bossa Café (108 BPM)</option>
+                <option value="ballad">Preset 3: Ballad Quỹ Đạo (76 BPM)</option>
+                <option value="synthpop">Preset 4: SynthPop 90s (122 BPM)</option>
+              </select>
+              <label style="font-size:12.5px; display:flex; align-items:center; gap:4px;">
+                Vol
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55" style="width:68px;" />
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>Lịch sử làm bài (localStorage)</strong>
+            <div style="display:flex; gap:6px;">
+              <button id="btnExport" class="ghost small" type="button">JSON</button>
+              <button id="btnClearHistory" class="danger small" type="button">Xoá</button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </aside>
+    </div>
   </div>
 
   <script>
-    const PROMPTS = [
-      {
-        id: "teacher",
-        title: "Tả thầy/cô giáo (150–250 từ)",
-        text: "Tả một người thầy hoặc cô giáo mà em yêu quý (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["thầy", "cô", "giáo", "lớp", "bảng", "phấn", "bài giảng", "dạy", "học sinh", "giọng nói", "ánh mắt", "tận tụy", "kính yêu", "mái trường"]
-      },
-      {
-        id: "schoolyard",
-        title: "Tả sân trường giờ ra chơi (150–250 từ)",
-        text: "Tả quang cảnh sân trường em trong giờ ra chơi (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["sân trường", "ra chơi", "bàng", "phượng", "trống", "nhóm bạn", "nắng", "gió", "tiếng cười", "ghế đá", "mái trường"]
-      },
-      {
-        id: "memory",
-        title: "Kỷ niệm đáng nhớ (150–250 từ)",
-        text: "Kể lại một kỷ niệm đẹp khiến em xúc động nhất (khoảng 150–250 từ).",
-        minWords: 150,
-        maxWords: 250,
-        keywords: ["kỷ niệm", "nhớ", "xúc động", "gia đình", "bạn bè", "thầy", "cô", "ngày ấy", "bài học", "trân trọng"]
+    // --- NỀN KHÔNG GIAN (SAO + SAO BĂNG NHẸ) ---
+    (() => {
+      const canvas = document.getElementById("spaceCanvas");
+      const ctx = canvas.getContext("2d");
+      let enabled = true;
+      const stars = Array.from({ length: 85 }, () => ({
+        x: Math.random(), y: Math.random(),
+        r: 0.9 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.005 + Math.random() * 0.015
+      }));
+      const shooting = [];
+      let tickCount = 0;
+
+      function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (enabled) {
+          for (const s of stars) {
+            s.phase += s.speed;
+            const alpha = 0.22 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.55;
+            ctx.fillStyle = `rgba(38, 86, 170, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          tickCount++;
+          if (tickCount % 260 === 0 && shooting.length < 2) {
+            shooting.push({
+              x: Math.random() * canvas.width * 0.7,
+              y: Math.random() * canvas.height * 0.35,
+              vx: 7 + Math.random() * 4,
+              vy: 3 + Math.random() * 2,
+              life: 32
+            });
+          }
+          for (let i = shooting.length - 1; i >= 0; i--) {
+            const m = shooting[i];
+            ctx.strokeStyle = `rgba(56, 130, 246, ${m.life / 32})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(m.x - m.vx * 3, m.y - m.vy * 3);
+            ctx.stroke();
+            m.x += m.vx; m.y += m.vy; m.life--;
+            if (m.life <= 0) shooting.splice(i, 1);
+          }
+        }
+        requestAnimationFrame(loop);
       }
+      addEventListener("resize", resize);
+      resize(); loop();
+      document.getElementById("btnSpace").addEventListener("click", (e) => {
+        enabled = !enabled;
+        e.target.textContent = enabled ? "✨ Nền sao: Bật" : "✨ Nền sao: Tắt";
+      });
+    })();
+
+    // --- NGÂN HÀNG 20 CÂU TOÁN LỚP 5 ---
+    const MATH_BANK = [
+      { id: "m1", topic: "Số thập phân", q: "Giá trị của chữ số 7 trong số thập phân 45,278 là:", opts: ["7/10", "7/100", "7/1000", "70"], ans: 1, exp: "Chữ số 7 ở hàng phần trăm nên có giá trị 7/100." },
+      { id: "m2", topic: "Tỉ số %", q: "18% của 250 kg là:", opts: ["36 kg", "40 kg", "45 kg", "50 kg"], ans: 2, exp: "250 × 18 : 100 = 45 kg." },
+      { id: "m3", topic: "Hình học", q: "Diện tích hình tam giác có đáy 12 cm và chiều cao 8 cm là:", opts: ["96 cm²", "48 cm²", "20 cm²", "40 cm²"], ans: 1, exp: "(12 × 8) : 2 = 48 cm²." },
+      { id: "m4", topic: "Hình học", q: "Thể tích hình lập phương cạnh 5 cm là:", opts: ["25 cm³", "100 cm³", "125 cm³", "150 cm³"], ans: 2, exp: "5 × 5 × 5 = 125 cm³." },
+      { id: "m5", topic: "Chuyển động", q: "Ô tô đi 180 km trong 3 giờ. Vận tốc của ô tô là:", opts: ["50 km/h", "55 km/h", "60 km/h", "65 km/h"], ans: 2, exp: "v = s : t = 180 : 3 = 60 km/h." },
+      { id: "m6", topic: "Số thập phân", q: "Kết quả của 12,45 + 7,8 là:", opts: ["19,25", "20,25", "20,35", "19,53"], ans: 1, exp: "12,45 + 7,80 = 20,25." },
+      { id: "m7", topic: "Tỉ số %", q: "Tỉ số phần trăm của 15 và 60 là:", opts: ["20%", "25%", "30%", "40%"], ans: 1, exp: "15 : 60 = 0,25 = 25%." },
+      { id: "m8", topic: "Hình học", q: "Hình thang có hai đáy 9 cm, 15 cm và chiều cao 6 cm có diện tích:", opts: ["72 cm²", "144 cm²", "54 cm²", "60 cm²"], ans: 0, exp: "(9 + 15) × 6 : 2 = 72 cm²." },
+      { id: "m9", topic: "Đơn vị đo", q: "3,5 m³ bằng bao nhiêu đề-xi-mét khối?", opts: ["350 dm³", "3 500 dm³", "35 000 dm³", "0,35 dm³"], ans: 1, exp: "1 m³ = 1 000 dm³ nên 3,5 m³ = 3 500 dm³." },
+      { id: "m10", topic: "Lời văn", q: "Mua 4 quyển vở hết 48 000 đồng. Mua 7 quyển vở như thế hết:", opts: ["72 000 đ", "78 000 đ", "84 000 đ", "96 000 đ"], ans: 2, exp: "1 quyển 12 000 đ → 7 quyển hết 84 000 đ." },
+      { id: "m11", topic: "Chuyển động", q: "Quãng đường 90 km đi với vận tốc 45 km/h hết:", opts: ["1,5 giờ", "2 giờ", "2,5 giờ", "3 giờ"], ans: 1, exp: "t = 90 : 45 = 2 giờ." },
+      { id: "m12", topic: "Số thập phân", q: "Phép tính 6,4 × 0,5 có kết quả là:", opts: ["32", "3,2", "0,32", "6,9"], ans: 1, exp: "6,4 × 0,5 = 3,2." },
+      { id: "m13", topic: "Hình học", q: "Chu vi hình tròn có bán kính 7 cm gần nhất với:", opts: ["21,98 cm", "43,96 cm", "153,86 cm", "14 cm"], ans: 1, exp: "C = 2 × r × 3,14 = 43,96 cm." },
+      { id: "m14", topic: "Tỉ số %", q: "Một lớp có 40 học sinh, 10% là học sinh giỏi. Số học sinh giỏi là:", opts: ["3 em", "4 em", "5 em", "6 em"], ans: 1, exp: "40 × 10% = 4 em." },
+      { id: "m15", topic: "Đơn vị đo", q: "2 giờ 30 phút bằng bao nhiêu giờ?", opts: ["2,3 giờ", "2,5 giờ", "2,75 giờ", "3 giờ"], ans: 1, exp: "30 phút = 0,5 giờ nên bằng 2,5 giờ." },
+      { id: "m16", topic: "Hình học", q: "Diện tích toàn phần hình lập phương cạnh 3 cm là:", opts: ["27 cm²", "36 cm²", "54 cm²", "81 cm²"], ans: 2, exp: "6 × (3 × 3) = 54 cm²." },
+      { id: "m17", topic: "Số thập phân", q: "Tìm x biết x : 0,25 = 16:", opts: ["4", "32", "64", "8"], ans: 0, exp: "x = 16 × 0,25 = 4." },
+      { id: "m18", topic: "Chuyển động", q: "Hai xe đi ngược chiều, vận tốc 40 km/h và 50 km/h. Sau 2 giờ gặp nhau, quãng đường AB dài:", opts: ["140 km", "160 km", "180 km", "200 km"], ans: 2, exp: "(40 + 50) × 2 = 180 km." },
+      { id: "m19", topic: "Lời văn", q: "Giá áo 200 000 đồng, giảm 15%. Giá sau giảm là:", opts: ["160 000 đ", "170 000 đ", "175 000 đ", "185 000 đ"], ans: 1, exp: "Giảm 30 000 đ → còn 170 000 đ." },
+      { id: "m20", topic: "Đơn vị đo", q: "450 dm³ bằng bao nhiêu mét khối?", opts: ["4,5 m³", "0,45 m³", "0,045 m³", "45 m³"], ans: 1, exp: "450 : 1 000 = 0,45 m³." }
     ];
 
-    const FORBIDDEN_WORDS = [
-      "thịt chó", "địt", "đụ", "vcl", "dm", "đm", "ngu", "óc chó", "khùng", "đồ điên"
-    ];
-
-    const STORAGE_KEYS = {
-      history: "ipv_history_v1",
-      draft: "ipv_draft_v1"
+    const DECKS = {
+      de1: { label: "Đề 1 • Giữa HK2", items: MATH_BANK.slice(0, 10) },
+      de2: { label: "Đề 2 • Cuối HK2", items: MATH_BANK.slice(10, 20) },
+      full20: { label: "Tổng hợp 20 câu", items: MATH_BANK },
+      quick10: { label: "Luyện nhanh (10 câu)", items: null }
     };
 
-    // --- CHẤM ĐIỂM ---
-    function countWords(text) {
-      const m = text.trim().match(/[\p{L}\p{N}_-]+/gu);
-      return m ? m.length : 0;
+    const TOPICS = ["Tất cả", "Số thập phân", "Tỉ số %", "Hình học", "Chuyển động", "Đơn vị đo", "Lời văn"];
+    let currentDeckKey = "de1";
+    let currentTopic = "Tất cả";
+    let onlyReview = false;
+    let activeQuestions = [];
+    let userAnswers = {};
+    let flaggedIds = new Set();
+    let graded = false;
+
+    function buildTopicBar() {
+      const bar = document.getElementById("topicBar");
+      bar.innerHTML = `<span style="font-size:12px; color:var(--muted); font-weight:700;">Chuyên đề:</span>` +
+        TOPICS.map(t => `<button class="topic-pill ${t === currentTopic ? "active" : ""}" data-topic="${t}" type="button">${t}</button>`).join("");
+      bar.querySelectorAll(".topic-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentTopic = btn.dataset.topic;
+          buildTopicBar();
+          renderQuestions();
+        });
+      });
     }
 
-    function getParagraphs(text) {
-      return text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    function pickDeck(key) {
+      currentDeckKey = key;
+      document.querySelectorAll(".deck-btn").forEach(b => b.classList.toggle("active", b.dataset.deck === key));
+      activeQuestions = key === "quick10"
+        ? [...MATH_BANK].sort(() => Math.random() - 0.5).slice(0, 10)
+        : DECKS[key].items;
+      userAnswers = {};
+      flaggedIds = new Set();
+      graded = false;
+      onlyReview = false;
+      document.getElementById("btnReviewWrong").textContent = "🔎 Chỉ xem câu sai/đánh dấu: Tắt";
+      document.getElementById("summaryBox").hidden = true;
+      renderQuestions();
     }
 
-    function gradeEssay(rawText, prompt) {
-      const text = rawText.trim();
-      const norm = text.toLowerCase().replace(/\s+/g, " ").trim();
-      const words = countWords(text);
-      const paragraphs = getParagraphs(text);
-      const reasons = [];
-
-      if (!text || words === 0) {
-        return {
-          total: 0, words: 0, paragraphs: 0,
-          breakdown: { content: 0, structure: 0, vocabulary: 0, spelling: 0 },
-          reasons: ["Chưa có nội dung bài làm."]
-        };
-      }
-
-      const hasForbidden = FORBIDDEN_WORDS.some(w => norm.includes(w));
-      if (hasForbidden) reasons.push("Có từ ngữ không phù hợp / vi phạm chuẩn mực.");
-
-      const matched = prompt.keywords.filter(k => norm.includes(k));
-      let content = Math.min(3, Number(((matched.length / 3) * 3).toFixed(1)));
-      if (matched.length === 0) {
-        content = 0;
-        reasons.push("Lạc đề: thiếu từ khóa/ý chính bám sát đề bài.");
-      }
-
-      let structure = 0;
-      if (paragraphs.length >= 3) structure = 2;
-      else if (paragraphs.length === 2) structure = 1.2;
-      else if (words >= 80) structure = 0.5;
-      if (structure < 1.5) reasons.push("Bố cục chưa rõ 3 đoạn (Mở - Thân - Kết).");
-
-      const tokens = norm.match(/[\p{L}\p{N}_-]+/gu) || [];
-      const diversity = new Set(tokens).size / Math.max(tokens.length, 1);
-      let vocabulary = words < 30 ? 0.3 : Math.min(2, Number((diversity * 3.1).toFixed(1)));
-
-      const sentences = text.split(/[.!?…]+/).map(s => s.trim()).filter(Boolean);
-      const capCount = sentences.filter(s => /^[A-ZÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]/.test(s)).length;
-      const capRatio = sentences.length ? capCount / sentences.length : 0;
-      let spelling = Math.min(3, Number((capRatio * 2.1 + (words >= 100 ? 0.9 : 0)).toFixed(1)));
-      if (words < 50) spelling = Math.min(spelling, 1);
-
-      let total = content + structure + vocabulary + spelling;
-
-      if (words < prompt.minWords) {
-        const factor = Math.max(0.15, words / prompt.minWords);
-        reasons.push(`Bài quá ngắn (${words}/${prompt.minWords} từ tối thiểu).`);
-        total = Math.min(total * factor, 4.5);
-      } else if (words > prompt.maxWords) {
-        reasons.push(`Vượt quá ${prompt.maxWords} từ (${words} từ).`);
-        total = Math.max(0, total - 1);
-      }
-
-      if (matched.length === 0 || hasForbidden) {
-        total = hasForbidden ? 0 : Math.min(total, 1);
-        content = 0;
-        vocabulary = Math.min(vocabulary, 0.5);
-        spelling = hasForbidden ? 0 : Math.min(spelling, 0.5);
-      }
-
-      total = Number(Math.max(0, Math.min(10, total)).toFixed(1));
-      return {
-        total,
-        words,
-        paragraphs: paragraphs.length,
-        breakdown: {
-          content: Number(content.toFixed(1)),
-          structure: Number(structure.toFixed(1)),
-          vocabulary: Number(vocabulary.toFixed(1)),
-          spelling: Number(spelling.toFixed(1))
-        },
-        reasons
-      };
+    function updateProgress() {
+      const total = activeQuestions.length;
+      const done = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      document.getElementById("progressLabel").textContent = `Đã làm: ${done}/${total} câu`;
+      document.getElementById("progressFill").style.width = total ? `${(done / total) * 100}%` : "0%";
+      document.getElementById("flagLabel").textContent = `Đánh dấu: ${flaggedIds.size}`;
     }
 
-    // --- NHẠC CASIO 90S (4 PRESET) ---
+    function renderQuestions() {
+      updateProgress();
+      const box = document.getElementById("questionList");
+      const filtered = activeQuestions.filter(q => {
+        if (currentTopic !== "Tất cả" && q.topic !== currentTopic) return false;
+        if (onlyReview) {
+          const isWrong = graded && userAnswers[q.id] !== q.ans;
+          return flaggedIds.has(q.id) || isWrong;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map((item) => {
+        const origIdx = activeQuestions.findIndex(q => q.id === item.id) + 1;
+        const isFlag = flaggedIds.has(item.id);
+        return `
+          <div class="q-card ${isFlag ? "flagged" : ""}">
+            <div class="q-top">
+              <div class="q-title">Câu ${origIdx} [${item.topic}]: ${item.q}</div>
+              <button class="flag-btn ${isFlag ? "active" : ""}" type="button" onclick="toggleFlag('${item.id}')">${isFlag ? "★ Đã lưu" : "☆ Đánh dấu"}</button>
+            </div>
+            <div class="opts">
+              ${item.opts.map((opt, oi) => {
+                let cls = "opt";
+                if (graded) {
+                  if (oi === item.ans) cls += " correct";
+                  else if (userAnswers[item.id] === oi) cls += " wrong";
+                }
+                const checked = userAnswers[item.id] === oi ? "checked" : "";
+                return `<label class="${cls}">
+                  <input type="radio" name="${item.id}" ${checked} ${graded ? "disabled" : ""} onchange="selectAns('${item.id}', ${oi})" />
+                  <span>${String.fromCharCode(65 + oi)}. ${opt}</span>
+                </label>`;
+              }).join("")}
+            </div>
+            ${graded ? `<div class="explain"><strong>Giải thích:</strong> ${item.exp}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectAns = (qid, oi) => { userAnswers[qid] = oi; updateProgress(); };
+    window.toggleFlag = (qid) => {
+      if (flaggedIds.has(qid)) flaggedIds.delete(qid);
+      else flaggedIds.add(qid);
+      renderQuestions();
+    };
+
+    // --- NHẠC CASIO 90S ---
     const casio90s = (() => {
       const PRESETS = {
-        chill: {
-          bpm: 92,
-          chords: [
-            [261.63, 329.63, 392.00, 493.88],
-            [220.00, 261.63, 329.63, 392.00],
-            [174.61, 220.00, 261.63, 349.23],
-            [196.00, 246.94, 293.66, 329.63]
-          ],
-          lead: [523.25, 659.25, 587.33, 493.88, 440.00, 523.25, 392.00, 440.00],
-          leadType: "square",
-          padType: "triangle",
-          padGain: 0.045,
-          leadGain: 0.022
-        },
-        bossa: {
-          bpm: 108,
-          chords: [
-            [293.66, 349.23, 440.00, 523.25],
-            [220.00, 261.63, 329.63, 493.88],
-            [196.00, 246.94, 293.66, 392.00],
-            [261.63, 329.63, 392.00, 493.88]
-          ],
-          lead: [587.33, 0, 523.25, 440.00, 493.88, 0, 392.00, 440.00],
-          leadType: "triangle",
-          padType: "sine",
-          padGain: 0.05,
-          leadGain: 0.04
-        },
-        ballad: {
-          bpm: 76,
-          chords: [
-            [261.63, 329.63, 392.00],
-            [196.00, 246.94, 392.00],
-            [220.00, 261.63, 329.63],
-            [174.61, 220.00, 261.63]
-          ],
-          lead: [659.25, 587.33, 523.25, 0, 493.88, 440.00, 392.00, 0],
-          leadType: "sine",
-          padType: "triangle",
-          padGain: 0.055,
-          leadGain: 0.045
-        },
-        synthpop: {
-          bpm: 122,
-          chords: [
-            [220.00, 261.63, 329.63, 392.00],
-            [174.61, 220.00, 261.63, 349.23],
-            [261.63, 329.63, 392.00, 493.88],
-            [196.00, 246.94, 293.66, 392.00]
-          ],
-          lead: [440.00, 523.25, 659.25, 523.25, 587.33, 659.25, 783.99, 659.25],
-          leadType: "sawtooth",
-          padType: "square",
-          padGain: 0.016,
-          leadGain: 0.02
-        }
+        chill: { bpm: 92, chords: [[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,349.23],[196,246.94,293.66,329.63]], lead: [523.25,659.25,587.33,493.88,440,523.25,392,440], leadType: "square", padType: "triangle", padGain: 0.045, leadGain: 0.022 },
+        bossa: { bpm: 108, chords: [[293.66,349.23,440,523.25],[220,261.63,329.63,493.88],[196,246.94,293.66,392],[261.63,329.63,392,493.88]], lead: [587.33,0,523.25,440,493.88,0,392,440], leadType: "triangle", padType: "sine", padGain: 0.05, leadGain: 0.04 },
+        ballad: { bpm: 76, chords: [[261.63,329.63,392],[196,246.94,392],[220,261.63,329.63],[174.61,220,261.63]], lead: [659.25,587.33,523.25,0,493.88,440,392,0], leadType: "sine", padType: "triangle", padGain: 0.055, leadGain: 0.045 },
+        synthpop: { bpm: 122, chords: [[220,261.63,329.63,392],[174.61,220,261.63,349.23],[261.63,329.63,392,493.88],[196,246.94,293.66,392]], lead: [440,523.25,659.25,523.25,587.33,659.25,783.99,659.25], leadType: "sawtooth", padType: "square", padGain: 0.016, leadGain: 0.02 }
       };
-
-      let ctx = null, timer = null, isPlaying = false, step = 0;
-      let currentPreset = "chill";
-      let masterVol = 0.55;
-
+      let ctx = null, timer = null, isPlaying = false, step = 0, preset = "chill", vol = 0.55;
       function tone(freq, type, dur, peak) {
         if (!freq || !ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
+        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * masterVol), now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * vol), now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.03);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + dur + 0.03);
       }
-
       function tick() {
-        const p = PRESETS[currentPreset];
-        const bar = Math.floor(step / 8) % p.chords.length;
-        const i = step % 8;
-        const chord = p.chords[bar];
-
-        if (i === 0 || (currentPreset === "bossa" && i === 3)) {
-          chord.forEach(f => tone(f, p.padType, 0.95, p.padGain));
-        }
-        if (i % 2 === 0) {
-          tone(chord[0] / 2, "sine", 0.35, 0.085);
-        }
-        const note = p.lead[(bar * 2 + i) % p.lead.length];
-        tone(note, p.leadType, 0.24, p.leadGain);
+        const p = PRESETS[preset], bar = Math.floor(step / 8) % p.chords.length, i = step % 8, chord = p.chords[bar];
+        if (i === 0 || (preset === "bossa" && i === 3)) chord.forEach(f => tone(f, p.padType, 0.95, p.padGain));
+        if (i % 2 === 0) tone(chord[0] / 2, "sine", 0.35, 0.085);
+        tone(p.lead[(bar * 2 + i) % p.lead.length], p.leadType, 0.24, p.leadGain);
         step++;
       }
-
-      function restartTimer() {
-        clearInterval(timer);
-        const ms = Math.round((60 / PRESETS[currentPreset].bpm / 2) * 1000);
-        timer = setInterval(tick, ms);
-      }
-
+      function restart() { clearInterval(timer); timer = setInterval(tick, Math.round((60 / PRESETS[preset].bpm / 2) * 1000)); }
       return {
         toggle() {
-          if (isPlaying) {
-            clearInterval(timer); timer = null; isPlaying = false;
-            return false;
-          }
-          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (isPlaying) { clearInterval(timer); timer = null; isPlaying = false; return false; }
+          ctx = ctx || new (AudioContext || webkitAudioContext)();
           if (ctx.state === "suspended") ctx.resume();
-          isPlaying = true;
-          tick();
-          restartTimer();
-          return true;
+          isPlaying = true; tick(); restart(); return true;
         },
-        setPreset(name) {
-          if (!PRESETS[name]) return;
-          currentPreset = name;
-          if (isPlaying) restartTimer();
-        },
-        setVolume(v) { masterVol = Number(v) || 0; }
+        setPreset(p) { if (PRESETS[p]) { preset = p; if (isPlaying) restart(); } },
+        setVolume(v) { vol = Number(v) || 0; }
       };
     })();
 
-    // --- ĐẾM GIỜ ---
-    const DEFAULT_SECONDS = 15 * 60;
-    let remainingSec = DEFAULT_SECONDS;
-    let timerId = null;
+    // --- ĐỒNG HỒ & LOCALSTORAGE ---
+    const STORAGE_KEY = "ipt_math_history_v2";
+    let remain = 1200, timerId = null;
 
     function renderTimer() {
-      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
-      const s = String(remainingSec % 60).padStart(2, "0");
+      const m = String(Math.floor(remain / 60)).padStart(2, "0");
+      const s = String(remain % 60).padStart(2, "0");
       document.getElementById("timerText").textContent = `${m}:${s}`;
-      document.getElementById("timerBox").classList.toggle("low", remainingSec <= 60);
+      document.getElementById("timerBox").classList.toggle("low", remain <= 60);
     }
 
-    // --- LOCALSTORAGE LỊCH SỬ & NHÁP ---
-    function loadHistory() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"); }
-      catch { return []; }
-    }
-
-    function saveHistory(list) {
-      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list));
-    }
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
+    function saveHistory(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
 
     function renderHistory() {
       const list = loadHistory();
+      const best = list.reduce((max, x) => x.score10 > max.score10 ? x : max, { score10: 0, time: "Chưa có" });
+      document.getElementById("bestScore").textContent = `${best.score10.toFixed(1)} / 10 điểm`;
+      document.getElementById("bestMeta").textContent = list.length ? best.time : "Chưa có";
+
       const box = document.getElementById("historyList");
-      if (!list.length) {
-        box.innerHTML = `<div class="empty">Chưa có bài chấm nào được lưu.</div>`;
-        return;
-      }
-      box.innerHTML = list.map((item, idx) => `
+      if (!list.length) { box.innerHTML = `<div class="empty">Chưa có lượt làm bài IPT nào.</div>`; return; }
+      box.innerHTML = list.map(x => `
         <div class="history-item">
-          <div class="history-top">
-            <span>${escapeHtml(item.student)} • ${escapeHtml(item.classCode)}</span>
-            <span>${item.total}/10</span>
-          </div>
-          <div class="history-sub">
-            <span>${escapeHtml(item.promptTitle)} (${item.words} từ)</span>
-            <span>${item.time}</span>
-          </div>
-          <div style="margin-top:6px; display:flex; gap:6px;">
-            <button class="secondary small" onclick="loadRecord(${idx})">Nạp lại</button>
-            <button class="danger small" onclick="deleteRecord(${idx})">Xoá</button>
-          </div>
+          <div class="history-top"><span>${x.student}</span><span>${x.score10.toFixed(1)}/10</span></div>
+          <div class="history-sub"><span>${x.deckLabel} • ${x.correct}/${x.totalQ} câu</span><span>${x.time}</span></div>
         </div>
       `).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
+    document.querySelectorAll(".deck-btn").forEach(btn => btn.addEventListener("click", () => pickDeck(btn.dataset.deck)));
 
-    window.loadRecord = (idx) => {
-      const item = loadHistory()[idx];
-      if (!item) return;
-      document.getElementById("studentName").value = item.student;
-      document.getElementById("classCode").value = item.classCode;
-      document.getElementById("promptSelect").value = item.promptId;
-      syncPrompt();
-      document.getElementById("essay").value = item.essay;
-      updateMetrics();
-      renderResult(item);
-    };
+    document.getElementById("durationSelect").addEventListener("change", (e) => {
+      clearInterval(timerId); timerId = null;
+      remain = Number(e.target.value) || 1200;
+      renderTimer();
+      document.getElementById("btnTimerToggle").textContent = "Bắt đầu đếm giờ";
+    });
 
-    window.deleteRecord = (idx) => {
-      const list = loadHistory();
-      list.splice(idx, 1);
-      saveHistory(list);
-      renderHistory();
-    };
+    document.getElementById("btnReviewWrong").addEventListener("click", (e) => {
+      onlyReview = !onlyReview;
+      e.target.textContent = onlyReview ? "🔎 Chỉ xem câu sai/đánh dấu: Bật" : "🔎 Chỉ xem câu sai/đánh dấu: Tắt";
+      renderQuestions();
+    });
 
-    function renderResult(res) {
-      const b = res.breakdown;
-      const el = document.getElementById("result");
-      el.hidden = false;
-      el.innerHTML = `
-        <div class="score-big">${res.total}/10 điểm <span style="font-size:14px;font-weight:500;">(${res.words} từ, ${res.paragraphs} đoạn)</span></div>
-        <div class="breakdown">
-          <div>Nội dung: <strong>${b.content}/3</strong></div>
-          <div>Bố cục: <strong>${b.structure}/2</strong></div>
-          <div>Từ ngữ: <strong>${b.vocabulary}/2</strong></div>
-          <div>Chính tả: <strong>${b.spelling}/3</strong></div>
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      if (!activeQuestions.length) return;
+      let correct = 0;
+      const perTopic = {};
+      for (const q of activeQuestions) {
+        if (!perTopic[q.topic]) perTopic[q.topic] = { ok: 0, total: 0 };
+        perTopic[q.topic].total++;
+        if (userAnswers[q.id] === q.ans) { correct++; perTopic[q.topic].ok++; }
+      }
+      const totalQ = activeQuestions.length;
+      const score10 = Number(((correct / totalQ) * 10).toFixed(1));
+      graded = true;
+      renderQuestions();
+
+      const sum = document.getElementById("summaryBox");
+      sum.hidden = false;
+      sum.innerHTML = `
+        <div><strong>Kết quả IPT: ${score10}/10 điểm</strong> (${correct}/${totalQ} câu đúng • ${DECKS[currentDeckKey].label})</div>
+        <div class="topic-stats">
+          ${Object.entries(perTopic).map(([t, s]) => `<div class="stat-chip"><strong>${t}:</strong> ${s.ok}/${s.total} câu</div>`).join("")}
         </div>
-        ${res.reasons.length
-          ? `<ul class="reasons">${res.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul>`
-          : `<div class="reasons ok">Bài làm đạt chuẩn độ dài và chủ đề.</div>`}
       `;
-    }
 
-    function currentPrompt() {
-      const id = document.getElementById("promptSelect").value;
-      return PROMPTS.find(p => p.id === id) || PROMPTS[0];
-    }
-
-    function syncPrompt() {
-      const p = currentPrompt();
-      document.getElementById("promptText").textContent = p.text;
-      updateMetrics();
-    }
-
-    function updateMetrics() {
-      const p = currentPrompt();
-      const text = document.getElementById("essay").value;
-      const words = countWords(text);
-      const paras = getParagraphs(text).length;
-      document.getElementById("wordCount").textContent = words;
-      document.getElementById("paraCount").textContent = paras;
-
-      const status = document.getElementById("lengthStatus");
-      if (words >= p.minWords && words <= p.maxWords) {
-        status.textContent = "Đạt ngưỡng";
-        status.className = "ok";
-      } else {
-        status.textContent = `Cần ${p.minWords}–${p.maxWords} từ`;
-        status.className = "warn";
-      }
-
-      localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify({
-        promptId: p.id,
-        student: document.getElementById("studentName").value,
-        classCode: document.getElementById("classCode").value,
-        essay: text
-      }));
-      document.getElementById("saveStatus").textContent = "Đã lưu nháp";
-    }
-
-    // --- KHỞI TẠO ---
-    const sel = document.getElementById("promptSelect");
-    PROMPTS.forEach(p => {
-      const opt = document.createElement("option");
-      opt.value = p.id;
-      opt.textContent = p.title;
-      sel.appendChild(opt);
-    });
-
-    try {
-      const draft = JSON.parse(localStorage.getItem(STORAGE_KEYS.draft) || "null");
-      if (draft) {
-        sel.value = draft.promptId || PROMPTS[0].id;
-        document.getElementById("studentName").value = draft.student || "";
-        document.getElementById("classCode").value = draft.classCode || "";
-        document.getElementById("essay").value = draft.essay || "";
-      }
-    } catch {}
-
-    syncPrompt();
-    renderTimer();
-    renderHistory();
-
-    sel.addEventListener("change", syncPrompt);
-    ["essay", "studentName", "classCode"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateMetrics);
-    });
-
-    document.getElementById("btnGrade").addEventListener("click", () => {
-      const p = currentPrompt();
-      const essay = document.getElementById("essay").value;
-      const res = gradeEssay(essay, p);
-      renderResult(res);
-
-      const record = {
-        ...res,
-        essay,
-        promptId: p.id,
-        promptTitle: p.title,
-        student: (document.getElementById("studentName").value || "Học sinh IPV").trim(),
-        classCode: (document.getElementById("classCode").value || "HK1-D2A").trim(),
-        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
-      };
       const list = loadHistory();
-      list.unshift(record);
-      saveHistory(list.slice(0, 50));
+      list.unshift({
+        student: (document.getElementById("studentName").value || "Học sinh IPT").trim(),
+        schoolClass: (document.getElementById("schoolClass").value || "Lớp 5").trim(),
+        deckLabel: DECKS[currentDeckKey].label,
+        correct, totalQ, score10,
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveHistory(list.slice(0, 60));
       renderHistory();
     });
 
     document.getElementById("btnTimerToggle").addEventListener("click", (e) => {
-      if (timerId) {
-        clearInterval(timerId); timerId = null;
-        e.target.textContent = "Tiếp tục đếm giờ";
-      } else {
+      if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "Tiếp tục đếm giờ"; }
+      else {
         timerId = setInterval(() => {
-          if (remainingSec > 0) {
-            remainingSec--;
-            renderTimer();
-          } else {
-            clearInterval(timerId); timerId = null;
-            document.getElementById("btnGrade").click();
-          }
+          if (remain > 0) { remain--; renderTimer(); }
+          else { clearInterval(timerId); timerId = null; document.getElementById("btnSubmit").click(); }
         }, 1000);
         e.target.textContent = "Tạm dừng";
       }
@@ -914,511 +636,39 @@
 
     document.getElementById("btnTimerReset").addEventListener("click", () => {
       clearInterval(timerId); timerId = null;
-      remainingSec = DEFAULT_SECONDS;
+      remain = Number(document.getElementById("durationSelect").value) || 1200;
       renderTimer();
       document.getElementById("btnTimerToggle").textContent = "Bắt đầu đếm giờ";
     });
 
-    document.getElementById("btnClear").addEventListener("click", () => {
-      document.getElementById("essay").value = "";
-      document.getElementById("result").hidden = true;
-      updateMetrics();
+    document.getElementById("btnResetQuiz").addEventListener("click", () => {
+      clearInterval(timerId); timerId = null;
+      remain = Number(document.getElementById("durationSelect").value) || 1200;
+      renderTimer();
+      document.getElementById("btnTimerToggle").textContent = "Bắt đầu đếm giờ";
+      pickDeck(currentDeckKey);
     });
 
-    document.getElementById("btnClearHistory").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEYS.history);
-      renderHistory();
-    });
-
+    document.getElementById("btnClearHistory").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); renderHistory(); });
     document.getElementById("btnExport").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(loadHistory(), null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "ipv-lich-su-diem.json";
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "ipt-toan-lop-5-extended.json"; a.click(); URL.revokeObjectURL(url);
     });
 
-    const btnCasio = document.getElementById("btnCasioToggle");
-    btnCasio.addEventListener("click", () => {
-      const on = casio90s.toggle();
-      btnCasio.textContent = on ? "Tắt" : "Bật";
-    });
-    document.getElementById("presetSelect").addEventListener("change", (e) => {
-      casio90s.setPreset(e.target.value);
-    });
-    document.getElementById("volumeSlider").addEventListener("input", (e) => {
-      casio90s.setVolume(e.target.value);
-    });
-  </script>
-</body>
-</html>"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-100/90 text-amber-900 border border-amber-200/90 glass-pill-btn">
-          📼 Sang IPV Tiếng Việt
-        </a>
-        <button id="bgEffectBtn" type="button" onclick="toggleBgEffects()"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-100/90 text-teal-900 border border-teal-200/90 glass-pill-btn">
-          ✨ Nền sao: Bật
-        </button>
-        <button id="synthBtn" type="button" onclick="toggleSynth()"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-violet-100/90 text-violet-900 border border-violet-200/90 glass-pill-btn">
-          🎹 Space Synth: Bật
-        </button>
-        <button type="button" onclick="resetToHome()"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/90 text-slate-800 border border-slate-200/90 glass-pill-btn">
-          🏠 Trang chủ
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-6 pb-16">
-    <!-- Hero Card -->
-    <section class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
-      <div class="flex items-start sm:items-center gap-4">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black text-xl flex items-center justify-center shadow-lg shrink-0">
-          IPT
-        </div>
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-indigo-100 text-indigo-800 border border-indigo-200">
-              🚀 SPACE EDITION
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">
-              HUY HIỆU IPT • GRADE 5
-            </span>
-          </div>
-          <h2 class="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            IPT TOÁN LỚP 5 – VÒNG PHƯỜNG/XÃ 🪐
-          </h2>
-          <div class="flex flex-wrap gap-1.5 pt-0.5">
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">📐 Số thập phân</span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">➗ Phân số</span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">📏 Hình học</span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-50 text-fuchsia-800 border border-fuchsia-200">✍️ Lời văn</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="w-full lg:w-auto min-w-[190px] rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-100/90 border border-amber-300/80 px-5 py-4 text-center shadow-sm shrink-0">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">🏆 KỶ LỤC IPT</div>
-        <div id="bestScoreText" class="text-3xl font-black text-slate-900 mt-0.5">0 điểm</div>
-      </div>
-    </section>
-
-    <!-- Student Info -->
-    <section class="glass-card rounded-3xl p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div>
-        <label for="studentName" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
-          🧑‍🚀 Họ và tên (Tùy chọn)
-        </label>
-        <input id="studentName" type="text" placeholder="VD: Trần Minh Khôi"
-          class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-      </div>
-      <div>
-        <label for="studentClass" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
-          🏫 Trường / Lớp (Tùy chọn)
-        </label>
-        <input id="studentClass" type="text" placeholder="VD: TH Quang Trung - 5/2"
-          class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-400" />
-      </div>
-    </section>
-
-    <!-- Exam Pack Selection -->
-    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-lg sm:text-xl font-black text-slate-900">📚 Chọn bộ đề thi IPT Lớp 5</h3>
-        <span class="text-xs font-semibold text-slate-600">Số thập phân • Phân số • Hình học • Lời văn</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <button id="pack1Card" type="button" onclick="selectPack('pack1')"
-          class="text-left p-5 rounded-2xl bg-sky-50/90 border-2 border-sky-400 shadow-sm glass-pill-btn">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-extrabold text-slate-900">📘 Đề 1 • Giữa HK2</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-200/80 text-sky-900">20 câu</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Trọng tâm số thập phân, tỉ số %, phần trăm, diện tích tam giác và hình thang.
-          </p>
-        </button>
-
-        <button id="pack2Card" type="button" onclick="selectPack('pack2')"
-          class="text-left p-5 rounded-2xl bg-white/80 border border-rose-200 glass-pill-btn">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-extrabold text-slate-900">📕 Đề 2 • Cuối HK2</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">20 câu</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Tổng hợp thể tích hình hộp, chuyển động đều &amp; lời văn nâng cao.
-          </p>
-        </button>
-
-        <button type="button" onclick="openQuizModal('quick')"
-          class="text-left p-5 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white border border-indigo-300/60 shadow-md glass-pill-btn">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="font-extrabold">⚡ Luyện nhanh (10 câu)</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/25 text-white">15 phút</span>
-          </div>
-          <p class="text-xs sm:text-sm text-indigo-50 leading-relaxed">
-            Chọn ngẫu nhiên 10 câu đa dạng để khởi động tư duy Toán học.
-          </p>
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div id="selectedPackLabel" class="text-xs sm:text-sm font-bold text-slate-700">
-          Đang chọn: <span class="text-indigo-700">Đề 1 • Giữa HK2 (20 câu)</span>
-        </div>
-        <button type="button" onclick="openQuizModal('full')"
-          class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-extrabold shadow hover:bg-slate-800 transition">
-          🚀 Bắt đầu làm đề đã chọn
-        </button>
-      </div>
-    </section>
-
-    <!-- Specialty Practice Stations -->
-    <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-lg sm:text-xl font-black text-slate-900">🛰️ Trạm tự luyện chuyên đề</h3>
-        <span class="text-xs font-semibold text-slate-600">Bấm vào trạm để bắt đầu làm bài</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <button type="button" onclick="openQuizModal('decimals')"
-          class="p-4 rounded-2xl bg-sky-50/90 border border-sky-200 text-left glass-pill-btn">
-          <div class="font-extrabold text-sky-950">📐 Số thập phân &amp; %</div>
-          <p class="text-xs text-slate-600 mt-1">Cộng trừ nhân chia, tỉ số phần trăm.</p>
-        </button>
-        <button type="button" onclick="openQuizModal('fractions')"
-          class="p-4 rounded-2xl bg-indigo-50/90 border border-indigo-200 text-left glass-pill-btn">
-          <div class="font-extrabold text-indigo-950">➗ Phân số &amp; Tỉ số</div>
-          <p class="text-xs text-slate-600 mt-1">Rút gọn, so sánh, tìm hai số khi biết tổng/hiệu.</p>
-        </button>
-        <button type="button" onclick="openQuizModal('geometry')"
-          class="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-left glass-pill-btn">
-          <div class="font-extrabold text-emerald-950">📏 Hình học không gian</div>
-          <p class="text-xs text-slate-600 mt-1">Chu vi, diện tích, thể tích hình hộp.</p>
-        </button>
-        <button type="button" onclick="openQuizModal('word')"
-          class="p-4 rounded-2xl bg-fuchsia-50/90 border border-fuchsia-200 text-left glass-pill-btn">
-          <div class="font-extrabold text-fuchsia-950">✍️ Toán lời văn &amp; Vận tốc</div>
-          <p class="text-xs text-slate-600 mt-1">Quãng đường, vận tốc, thời gian gặp nhau.</p>
-        </button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Practice Modal -->
-  <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card bg-white/95 rounded-3xl max-w-2xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
-        <div>
-          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">
-            IPT Quiz
-          </span>
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-slate-900 mt-1">Đang tải đề...</h3>
-          <p id="modalStudent" class="text-xs font-medium text-slate-500"></p>
-        </div>
-        <button type="button" onclick="closeQuizModal()"
-          class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">
-          ✕ Đóng
-        </button>
-      </div>
-
-      <div id="modalBody" class="space-y-4"></div>
-
-      <div id="modalFooter" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
-        <button id="prevQBtn" type="button" onclick="stepQuestion(-1)"
-          class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 text-sm font-bold hover:bg-slate-200">
-          ← Câu trước
-        </button>
-        <div class="flex items-center gap-2">
-          <button id="submitQuizBtn" type="button" onclick="gradeQuiz()"
-            class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-extrabold hover:bg-emerald-700">
-            Nộp bài
-          </button>
-          <button id="nextQBtn" type="button" onclick="stepQuestion(1)"
-            class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-extrabold hover:bg-indigo-700">
-            Câu tiếp →
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // --- 1. Space Canvas (Twinkling stars + rare shooting stars) ---
-    const canvas = document.getElementById('spaceCanvas');
-    const ctx = canvas.getContext('2d');
-    let stars = [];
-    let shootingStars = [];
-    let bgEnabled = true;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = Math.min(120, Math.max(45, Math.floor((window.innerWidth * window.innerHeight) / 14000)));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.9 + 0.6,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.025 + 0.01,
-        hue: Math.random() > 0.5 ? '255,255,255' : '99,102,241'
-      }));
+    function syncCasio(on) {
+      document.getElementById("btnCasioToggle").textContent = on ? "Tắt" : "Bật";
+      document.getElementById("btnCasioTop").textContent = on ? "🎹 Casio 90s: Bật" : "🎹 Casio 90s: Tắt";
     }
+    document.getElementById("btnCasioToggle").addEventListener("click", () => syncCasio(casio90s.toggle()));
+    document.getElementById("btnCasioTop").addEventListener("click", () => syncCasio(casio90s.toggle()));
+    document.getElementById("presetSelect").addEventListener("change", (e) => casio90s.setPreset(e.target.value));
+    document.getElementById("volumeSlider").addEventListener("input", (e) => casio90s.setVolume(e.target.value));
 
-    function spawnShootingStar() {
-      if (!bgEnabled || shootingStars.length >= 2) return;
-      shootingStars.push({
-        x: Math.random() * window.innerWidth * 0.75 + window.innerWidth * 0.1,
-        y: Math.random() * window.innerHeight * 0.35,
-        vx: -(Math.random() * 4 + 5),
-        vy: Math.random() * 2.2 + 2.4,
-        life: 1
-      });
-    }
-
-    function renderSpace(time) {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      if (bgEnabled) {
-        for (const s of stars) {
-          const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.0018 * (s.speed * 50) + s.phase));
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.hue}, ${alpha.toFixed(3)})`;
-          ctx.fill();
-        }
-
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const st = shootingStars[i];
-          st.x += st.vx;
-          st.y += st.vy;
-          st.life -= 0.022;
-          if (st.life <= 0) {
-            shootingStars.splice(i, 1);
-            continue;
-          }
-          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
-          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
-          grad.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(st.x, st.y);
-          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
-          ctx.stroke();
-        }
-      }
-
-      requestAnimationFrame(renderSpace);
-    }
-
-    function toggleBgEffects() {
-      bgEnabled = !bgEnabled;
-      document.body.classList.toggle('bg-paused', !bgEnabled);
-      document.getElementById('bgEffectBtn').textContent = bgEnabled ? '✨ Nền sao: Bật' : '🌑 Nền sao: Tắt';
-      playSynthNote(bgEnabled ? 659.25 : 392.0);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    setInterval(spawnShootingStar, 4800);
-    requestAnimationFrame(renderSpace);
-
-    // --- 2. Gentle Web Audio Space Synth ---
-    let audioCtx = null;
-    let synthEnabled = true;
-
-    function playSynthNote(freq = 523.25) {
-      if (!synthEnabled) return;
-      try {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.14);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.05, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.3);
-      } catch (_) {}
-    }
-
-    function toggleSynth() {
-      synthEnabled = !synthEnabled;
-      document.getElementById('synthBtn').textContent = synthEnabled ? '🎹 Space Synth: Bật' : '🔇 Space Synth: Tắt';
-      if (synthEnabled) playSynthNote(587.33);
-    }
-
-    // --- 3. Question Bank & Practice Modal ---
-    const MATH_BANK = [
-      { topic: 'decimals', q: 'Tính: 12,5 + 3,75 = ?', opts: ['15,25', '16,25', '16,00', '15,75'], ans: '16,25' },
-      { topic: 'decimals', q: '25% của 200 là bao nhiêu?', opts: ['25', '40', '50', '75'], ans: '50' },
-      { topic: 'fractions', q: 'Phân số 3/4 bằng phân số nào dưới đây?', opts: ['6/12', '9/12', '12/15', '15/16'], ans: '9/12' },
-      { topic: 'fractions', q: 'Tổng hai số là 60, hiệu là 16. Số lớn là:', opts: ['22', '38', '44', '30'], ans: '38' },
-      { topic: 'geometry', q: 'Hình tam giác có đáy 10 cm, chiều cao 6 cm. Diện tích là:', opts: ['60 cm²', '30 cm²', '16 cm²', '32 cm²'], ans: '30 cm²' },
-      { topic: 'geometry', q: 'Hình hộp chữ nhật dài 5 cm, rộng 4 cm, cao 3 cm có thể tích là:', opts: ['12 cm³', '47 cm³', '60 cm³', '94 cm³'], ans: '60 cm³' },
-      { topic: 'word', q: 'Ô tô đi 120 km trong 2 giờ. Vận tốc của ô tô là:', opts: ['50 km/h', '60 km/h', '240 km/h', '80 km/h'], ans: '60 km/h' },
-      { topic: 'word', q: 'Một bể nước chứa được 1,5 m³. Đổi sang lít được:', opts: ['150 lít', '1 500 lít', '15 000 lít', '150 000 lít'], ans: '1 500 lít' }
-    ];
-
-    let selectedPack = 'pack1';
-    let bestScore = Number(localStorage.getItem('ipt_space_best') || '0') || 0;
-    let quizQuestions = [];
-    let quizAnswers = {};
-    let quizIndex = 0;
-
-    function updateBestScoreDisplay() {
-      document.getElementById('bestScoreText').textContent = `${bestScore} điểm`;
-    }
-
-    function selectPack(pack) {
-      selectedPack = pack;
-      playSynthNote(523.25);
-      const p1 = document.getElementById('pack1Card');
-      const p2 = document.getElementById('pack2Card');
-      if (pack === 'pack1') {
-        p1.className = 'text-left p-5 rounded-2xl bg-sky-50/90 border-2 border-sky-400 shadow-sm glass-pill-btn';
-        p2.className = 'text-left p-5 rounded-2xl bg-white/80 border border-rose-200 glass-pill-btn';
-        document.getElementById('selectedPackLabel').innerHTML =
-          'Đang chọn: <span class="text-indigo-700">Đề 1 • Giữa HK2 (20 câu)</span>';
-      } else {
-        p2.className = 'text-left p-5 rounded-2xl bg-rose-50/90 border-2 border-rose-400 shadow-sm glass-pill-btn';
-        p1.className = 'text-left p-5 rounded-2xl bg-white/80 border border-sky-200 glass-pill-btn';
-        document.getElementById('selectedPackLabel').innerHTML =
-          'Đang chọn: <span class="text-rose-700">Đề 2 • Cuối HK2 (20 câu)</span>';
-      }
-    }
-
-    function getStudentSummary() {
-      const n = (document.getElementById('studentName').value || '').trim();
-      const c = (document.getElementById('studentClass').value || '').trim();
-      if (!n && !c) return 'Thí sinh tự do • IPT Grade 5';
-      return `${n || 'Học sinh'}${c ? ` • ${c}` : ''}`;
-    }
-
-    function openQuizModal(mode) {
-      playSynthNote(659.25);
-      quizAnswers = {};
-      quizIndex = 0;
-
-      const topicMap = {
-        decimals: 'Số thập phân & %',
-        fractions: 'Phân số & Tỉ số',
-        geometry: 'Hình học không gian',
-        word: 'Toán lời văn & Vận tốc'
-      };
-
-      if (topicMap[mode]) {
-        const filtered = MATH_BANK.filter(item => item.topic === mode);
-        quizQuestions = [...filtered, ...filtered.slice(0, 2)];
-        document.getElementById('modalBadge').textContent = 'Trạm chuyên đề';
-        document.getElementById('modalTitle').textContent = `🛰️ ${topicMap[mode]}`;
-      } else if (mode === 'quick') {
-        quizQuestions = MATH_BANK.slice(0, 5);
-        document.getElementById('modalBadge').textContent = 'Luyện nhanh • 15 phút';
-        document.getElementById('modalTitle').textContent = '⚡ Luyện nhanh (10 câu — bản thử 5 câu)';
-      } else {
-        quizQuestions = MATH_BANK;
-        document.getElementById('modalBadge').textContent = selectedPack === 'pack1' ? 'Đề 1 • Giữa HK2' : 'Đề 2 • Cuối HK2';
-        document.getElementById('modalTitle').textContent =
-          selectedPack === 'pack1' ? '📘 Đề 1 • Giữa HK2 (20 câu — bản thử)' : '📕 Đề 2 • Cuối HK2 (20 câu — bản thử)';
-      }
-
-      document.getElementById('modalStudent').textContent = getStudentSummary();
-      document.getElementById('quizModal').classList.remove('hidden');
-      renderModalQuestion();
-    }
-
-    function closeQuizModal() {
-      document.getElementById('quizModal').classList.add('hidden');
-    }
-
-    function renderModalQuestion() {
-      const item = quizQuestions[quizIndex];
-      const selected = quizAnswers[quizIndex];
-      const body = document.getElementById('modalBody');
-
-      body.innerHTML = `
-        <div class="text-xs font-extrabold text-indigo-700">Câu ${quizIndex + 1} / ${quizQuestions.length}</div>
-        <div class="text-base sm:text-lg font-extrabold text-slate-900">${item.q}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${item.opts.map(opt => {
-            const active = selected === opt;
-            return `<button type="button" onclick="pickAnswer('${opt.replace(/'/g, "\\'")}')"
-              class="p-3 rounded-xl text-left text-sm font-bold border transition ${
-                active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-indigo-50'
-              }">${opt}</button>`;
-          }).join('')}
-        </div>
-      `;
-
-      document.getElementById('prevQBtn').disabled = quizIndex === 0;
-      document.getElementById('nextQBtn').disabled = quizIndex === quizQuestions.length - 1;
-    }
-
-    function pickAnswer(opt) {
-      playSynthNote(783.99);
-      quizAnswers[quizIndex] = opt;
-      renderModalQuestion();
-    }
-
-    function stepQuestion(delta) {
-      const next = quizIndex + delta;
-      if (next >= 0 && next < quizQuestions.length) {
-        quizIndex = next;
-        playSynthNote(523.25);
-        renderModalQuestion();
-      }
-    }
-
-    function gradeQuiz() {
-      let correct = 0;
-      quizQuestions.forEach((item, idx) => {
-        if (quizAnswers[idx] === item.ans) correct++;
-      });
-      const score = Math.round((correct / quizQuestions.length) * 100);
-      if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem('ipt_space_best', String(bestScore));
-        updateBestScoreDisplay();
-      }
-      playSynthNote(880);
-      document.getElementById('modalBody').innerHTML = `
-        <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 border border-indigo-200 text-center space-y-2">
-          <div class="text-4xl">🪐</div>
-          <div class="text-xl font-black text-slate-900">Điểm số: ${score} / 100</div>
-          <p class="text-sm font-semibold text-slate-600">
-            ${getStudentSummary()} • Đúng ${correct}/${quizQuestions.length} câu
-          </p>
-        </div>
-      `;
-    }
-
-    function resetToHome() {
-      closeQuizModal();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      playSynthNote(523.25);
-    }
-
-    updateBestScoreDisplay();
+    buildTopicBar();
+    renderTimer();
+    renderHistory();
+    pickDeck("de1");
   </script>
 </body>
 </html>
