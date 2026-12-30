@@ -3,339 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPT Toán Lớp 5 – Vòng Phường/Xã | Space Edition</title>
+  <title>IPT Toán Lớp 5 – Vòng Phường/Xã</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap');
-    :root {
-      --bg-void: #050816;
-      --surface-1: rgba(13, 20, 44, 0.72);
-      --surface-2: rgba(20, 30, 62, 0.82);
-      --border-glow: rgba(125, 211, 252, 0.22);
-    }
-    * { box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
     body {
       font-family: 'Inter', sans-serif;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(ellipse 80% 55% at 15% -5%, rgba(56, 189, 248, 0.22), transparent 60%),
-        radial-gradient(ellipse 75% 50% at 88% 8%, rgba(139, 92, 246, 0.22), transparent 62%),
-        radial-gradient(ellipse 65% 45% at 50% 100%, rgba(14, 165, 233, 0.16), transparent 65%),
-        linear-gradient(180deg, #050816 0%, #090f26 55%, #0d1533 100%);
-      color: #f1f5f9;
+      background: radial-gradient(circle at 15% 10%, #e0e7ff 0%, transparent 38%),
+                  radial-gradient(circle at 85% 15%, #cffafe 0%, transparent 40%),
+                  linear-gradient(180deg, #eff6ff 0%, #e0f2fe 48%, #ede9fe 100%);
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
-    .space-stars {
-      position: relative;
+    .hud-bar {
+      background: linear-gradient(180deg, #4f46e5 0%, #0284c7 100%);
+      border: 2px solid #c7d2fe;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
     }
-    .space-stars::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.55;
-      background-image:
-        radial-gradient(1.5px 1.5px at 8% 14%, #e0f2fe, transparent),
-        radial-gradient(1px 1px at 22% 48%, #c4b5fd, transparent),
-        radial-gradient(2px 2px at 37% 21%, #ffffff, transparent),
-        radial-gradient(1.2px 1.2px at 54% 76%, #7dd3fc, transparent),
-        radial-gradient(1.5px 1.5px at 73% 19%, #f5d0fe, transparent),
-        radial-gradient(1px 1px at 86% 58%, #e2e8f0, transparent),
-        radial-gradient(1.8px 1.8px at 93% 84%, #67e8f9, transparent),
-        radial-gradient(1px 1px at 14% 89%, #ffffff, transparent);
-      background-size: 520px 520px;
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(224,242,254,0.96) 55%, rgba(237,233,254,0.96) 100%);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
     }
-    .space-stars > * {
-      position: relative;
-      z-index: 1;
-    }
-    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(16, 25, 54, 0.82), rgba(10, 15, 34, 0.88));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glow);
-      box-shadow:
-        0 20px 45px -15px rgba(2, 6, 23, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .hero-panel {
-      background:
-        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.24), transparent 48%),
-        radial-gradient(circle at 88% 80%, rgba(168, 85, 247, 0.25), transparent 52%),
-        linear-gradient(135deg, rgba(15, 23, 52, 0.9), rgba(24, 19, 58, 0.88));
-      border: 1px solid rgba(165, 243, 252, 0.32);
-      box-shadow:
-        0 24px 60px -18px rgba(14, 165, 233, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-    .exam-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(22, 33, 70, 0.85), rgba(11, 17, 38, 0.92));
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .exam-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 34px -12px rgba(56, 189, 248, 0.24);
-    }
-    .exam-card.cyan:hover { border-color: rgba(56, 189, 248, 0.75); }
-    .exam-card.rose:hover { border-color: rgba(251, 113, 133, 0.75); }
-    .exam-card.violet:hover { border-color: rgba(192, 132, 252, 0.75); }
-    .station-card {
-      background: linear-gradient(160deg, rgba(19, 29, 62, 0.78), rgba(9, 14, 32, 0.88));
-      border: 1px solid rgba(125, 211, 252, 0.18);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .station-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(125, 211, 252, 0.55);
-      background: linear-gradient(160deg, rgba(27, 41, 86, 0.88), rgba(13, 20, 44, 0.94));
-    }
-    .cosmic-input {
-      background: rgba(6, 11, 28, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #f8fafc;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .cosmic-input:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-    .nav-pill {
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .nav-pill:hover { transform: translateY(-1px); }
-    @keyframes floatOrbit {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(3deg); }
-    }
-    .orbit-float { animation: floatOrbit 4.2s ease-in-out infinite; }
     .math-pill { white-space: nowrap; }
-
   </style>
 </head>
-<body class="space-stars">
-  <header class="sticky top-0 z-30 bg-[#070c1e]/80 backdrop-blur-xl border-b border-sky-400/20">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<body class="text-slate-800">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-indigo-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-display font-bold flex items-center justify-center shadow-lg shadow-sky-500/25 ring-1 ring-white/25">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-sky-600 to-cyan-500 text-white font-black flex items-center justify-center shadow">
           IPT
         </div>
         <div>
-          <h1 class="font-display font-bold text-base sm:text-lg text-white tracking-tight leading-tight">
-            IPT Toán Lớp 5 – Vòng Phường/Xã <span class="text-sky-300">🚀</span>
-          </h1>
-          <p class="text-xs text-slate-400">Chinh phục đại ngân hà Toán học • Space Edition</p>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">IPT Toán Lớp 5 – Vòng Phường/Xã 🚀</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">Luyện thi chuẩn cấu trúc • Đồng bộ bố cục IPE</p>
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
         <a href="./index.html"
-          class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/35 hover:bg-sky-500/25">
-          🌊 IPE Biển Xanh
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">
+          🌊 Sang IPE Biển Xanh
         </a>
         <a href="./ipv_tieng_viet_lop_5.html"
-          class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/35 hover:bg-amber-500/25">
-          📻 IPV Tiếng Việt
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+          📻 Sang IPV Tiếng Việt
         </a>
         <button id="bgmBtn" type="button" onclick="toggleSpaceBgm()"
-          class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/40 hover:bg-violet-500/30">
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
           🌌 Space Synth: Bật
         </button>
         <button type="button" onclick="goHome()"
-          class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-100 border border-white/15 hover:bg-white/15">
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           🏠 Trang chủ
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-7 pb-20 space-y-6">
-    <!-- Hero Banner -->
-    <div class="flex justify-center">
-      <div class="hero-panel w-full max-w-3xl rounded-3xl px-6 py-5 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-        <div class="orbit-float shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-600 p-[2px] shadow-lg shadow-indigo-500/30">
-          <div class="w-full h-full rounded-[14px] bg-[#080d22] flex items-center justify-center relative overflow-hidden">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(56,189,248,0.45),transparent_65%)]"></div>
-            <span class="font-display font-bold text-lg text-white relative">IPT</span>
-          </div>
+  <main class="max-w-6xl mx-auto px-4 py-6 pb-16 space-y-6">
+    <div class="flex justify-center text-center">
+      <div class="hero-card inline-flex flex-wrap items-center justify-center gap-4 px-7 py-4 rounded-3xl border-2 border-indigo-200">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 via-sky-600 to-cyan-500 text-white flex items-center justify-center shadow-lg ring-4 ring-indigo-100 font-black text-lg">
+          IPT
         </div>
-        <div class="space-y-2 flex-1">
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
+        <div class="text-left space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-sky-500 text-white text-[10px] font-black tracking-wider uppercase">
               🚀 Space Edition
             </span>
-            <span class="text-xs font-semibold uppercase tracking-widest text-sky-300/90">Huy hiệu IPT • Grade 5</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-700">Huy hiệu IPT • Grade 5</span>
           </div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-sky-200 to-fuchsia-200 bg-clip-text text-transparent">
+          <div class="text-xl md:text-2xl font-black text-slate-900">
             IPT TOÁN LỚP 5 – VÒNG PHƯỜNG/XÃ 🪐
-          </h2>
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
-            <span class="math-pill px-3 py-1 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30 text-xs font-semibold">📐 Số thập phân</span>
-            <span class="math-pill px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/30 text-xs font-semibold">➗ Phân số</span>
-            <span class="math-pill px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 text-xs font-semibold">📏 Hình học</span>
-            <span class="math-pill px-3 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/30 text-xs font-semibold">🎯 Toán có lời văn</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="math-pill px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold uppercase border border-sky-200">📐 Số thập phân</span>
+            <span class="math-pill px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold uppercase border border-indigo-200">➗ Phân số</span>
+            <span class="math-pill px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase border border-emerald-200">📏 Hình học</span>
+            <span class="math-pill px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-extrabold uppercase border border-purple-200">🎯 Lời văn</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Home Screen -->
     <section id="homeScreen" class="space-y-6">
-      <div class="glass-card rounded-3xl p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div class="md:col-span-4">
-          <label class="block text-xs font-bold uppercase tracking-wider text-sky-300 mb-1.5">👨‍🚀 Họ và tên (Tùy chọn)</label>
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-indigo-100 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div>
+          <label class="block text-xs font-bold text-indigo-700 mb-1">👨‍🚀 Họ và tên (Tùy chọn)</label>
           <input id="studentNameInput" type="text" placeholder="VD: Trần Minh Khôi"
-            class="cosmic-input w-full px-4 py-2.5 rounded-2xl text-sm font-medium" />
+            class="w-full px-4 py-2.5 rounded-2xl border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
         </div>
-        <div class="md:col-span-5">
-          <label class="block text-xs font-bold uppercase tracking-wider text-fuchsia-300 mb-1.5">🛸 Trường / Lớp (Tùy chọn)</label>
+        <div>
+          <label class="block text-xs font-bold text-sky-700 mb-1">🛸 Trường / Lớp (Tùy chọn)</label>
           <input id="studentClassInput" type="text" placeholder="VD: TH Quang Trung - 5/2"
-            class="cosmic-input w-full px-4 py-2.5 rounded-2xl text-sm font-medium" />
+            class="w-full px-4 py-2.5 rounded-2xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400" />
         </div>
-        <div class="md:col-span-3 rounded-2xl bg-gradient-to-br from-amber-400/15 to-orange-500/10 border border-amber-300/35 p-3.5 flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-slate-950 flex items-center justify-center text-xl font-black shrink-0 shadow-md shadow-amber-500/20">
-            ☄️
-          </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-400 text-white flex items-center justify-center text-xl font-black">♛</div>
           <div>
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">🏆 Kỷ lục IPT</div>
-            <div id="bestScoreDisplay" class="font-display text-2xl font-bold text-white leading-tight">0 điểm</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">🏆 Kỷ lục IPT</div>
+            <div id="bestScoreDisplay" class="text-xl font-black text-amber-900">0 điểm</div>
           </div>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-6 space-y-5">
+      <div class="bg-gradient-to-br from-indigo-50/90 via-sky-50/90 to-cyan-50/90 rounded-3xl p-5 border border-indigo-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-display text-lg sm:text-xl font-bold text-white">🛰️ Chọn bộ đề thi IPT Lớp 5</h3>
-          <span class="text-xs font-medium text-sky-300/90">Số thập phân • Phân số • Hình học • Tỉ số % • Chuyển động đều</span>
+          <h2 class="text-lg font-extrabold text-slate-900">📚 Chọn bộ đề thi IPT Lớp 5</h2>
+          <span class="text-xs font-semibold text-indigo-700">Số thập phân • Phân số • Hình học • Tỉ số % • Chuyển động đều</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button type="button" onclick="startMathExam('de1')"
-            class="exam-card cyan text-left p-5 rounded-2xl border-l-4 border-l-sky-400 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-white text-base">📘 Đề 1 • Giữa HK2</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-400/15 text-sky-200 border border-sky-400/30">20 câu</span>
+            class="text-left bg-white p-4 rounded-2xl border-2 border-indigo-400 hover:border-indigo-600 shadow-sm transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-slate-900">📘 Đề 1 • Giữa HK2</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">20 câu</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-              Trọng tâm số thập phân, tỉ số %, phần trăm, diện tích tam giác và hình thang.
-            </p>
+            <p class="text-xs text-slate-600">Trọng tâm số thập phân, tỉ số %, phần trăm, diện tích tam giác và hình thang.</p>
           </button>
 
           <button type="button" onclick="startMathExam('de2')"
-            class="exam-card rose text-left p-5 rounded-2xl border-l-4 border-l-rose-400 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-white text-base">📕 Đề 2 • Cuối HK2</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-400/15 text-rose-200 border border-rose-400/30">20 câu</span>
+            class="text-left bg-white p-4 rounded-2xl border-2 border-rose-200 hover:border-rose-400 shadow-sm transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-slate-900">📕 Đề 2 • Cuối HK2</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">20 câu</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-              Tổng hợp thể tích hình hộp, chuyển động đều &amp; lời văn nâng cao.
-            </p>
+            <p class="text-xs text-slate-600">Tổng hợp thể tích hình hộp, chuyển động đều &amp; lời văn nâng cao.</p>
           </button>
 
           <button type="button" onclick="startMathExam('quick')"
-            class="exam-card violet text-left p-5 rounded-2xl border-l-4 border-l-fuchsia-400 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-white text-base">⚡ Luyện nhanh (10 câu)</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-400/15 text-fuchsia-200 border border-fuchsia-400/30">15 phút</span>
+            class="text-left bg-gradient-to-br from-indigo-500 to-sky-600 text-white p-4 rounded-2xl border-2 border-indigo-300 shadow hover:brightness-105 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold">⚡ Luyện nhanh (10 câu)</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20">15 phút</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-              Chọn ngẫu nhiên 10 câu đa dạng để tăng tốc phản xạ Toán học.
-            </p>
+            <p class="text-xs text-indigo-50">Chọn ngẫu nhiên 10 câu đa dạng để tăng tốc phản xạ Toán học.</p>
           </button>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-6 space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-indigo-100 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-display text-lg font-bold text-white">🌌 3 Trạm tự luyện chuyên đề</h3>
-          <span class="text-xs text-slate-400">Bấm vào trạm để khởi động phi thuyền luyện tập</span>
+          <h2 class="text-lg font-extrabold text-slate-900">🌌 3 Trạm tự luyện chuyên đề</h2>
+          <span class="text-xs font-semibold text-indigo-700">Bấm vào trạm để bắt đầu làm bài</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <button type="button" onclick="startMathExam('calc')"
-            class="station-card p-5 rounded-2xl text-left flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-sky-500/20 border border-sky-400/35 flex items-center justify-center text-xl shrink-0">🧮</div>
-            <div>
-              <div class="font-display font-bold text-sky-200">Trạm Tính toán</div>
-              <div class="text-xs text-slate-300/90 mt-1">Cộng trừ nhân chia số thập phân &amp; tỉ số %</div>
-            </div>
+            class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sky-900">🧮 Trạm Tính toán</div>
+            <div class="text-xs text-sky-700 mt-0.5">Cộng trừ nhân chia số thập phân &amp; tỉ số %</div>
           </button>
           <button type="button" onclick="startMathExam('geo')"
-            class="station-card p-5 rounded-2xl text-left flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center text-xl shrink-0">📐</div>
-            <div>
-              <div class="font-display font-bold text-emerald-200">Trạm Hình học</div>
-              <div class="text-xs text-slate-300/90 mt-1">Chu vi, diện tích, thể tích hình hộp &amp; lập phương</div>
-            </div>
+            class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left transition cursor-pointer">
+            <div class="font-extrabold text-emerald-900">📐 Trạm Hình học</div>
+            <div class="text-xs text-emerald-700 mt-0.5">Chu vi, diện tích, thể tích hình hộp &amp; lập phương</div>
           </button>
           <button type="button" onclick="startMathExam('word')"
-            class="station-card p-5 rounded-2xl text-left flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/35 flex items-center justify-center text-xl shrink-0">🛰️</div>
-            <div>
-              <div class="font-display font-bold text-fuchsia-200">Trạm Toán có lời văn</div>
-              <div class="text-xs text-slate-300/90 mt-1">Vận tốc, quãng đường, thời gian &amp; tỉ lệ</div>
-            </div>
+            class="p-4 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-left transition cursor-pointer">
+            <div class="font-extrabold text-purple-900">🛰️ Trạm Toán có lời văn</div>
+            <div class="text-xs text-purple-700 mt-0.5">Vận tốc, quãng đường, thời gian &amp; tỉ lệ</div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Quiz Screen -->
-    <section id="quizScreen" class="hidden glass-card rounded-3xl p-6 md:p-7 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span id="examBadge" class="px-3.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/35 text-xs font-extrabold uppercase tracking-wider">Đề thi</span>
-          <span id="qCounter" class="text-sm font-bold text-slate-200">Câu 1/20</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <span id="timerText" class="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-sky-400/40 font-mono text-lg font-bold text-sky-300 shadow-inner">30:00</span>
+    <section id="quizScreen" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-3 hud-bar rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
+          <div id="qCounter" class="text-lg font-black tracking-wide">Câu 1/20</div>
+          <div id="timerText" class="text-2xl font-black tracking-wider bg-white/15 px-4 py-1 rounded-2xl">30:00</div>
           <button type="button" onclick="submitMathExam()"
-            class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-orange-500/20 hover:brightness-105 transition">
-            Nộp bài
+            class="mt-1 px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-extrabold transition cursor-pointer">
+            ✈️ Nộp bài
           </button>
         </div>
-      </div>
 
-      <div class="relative overflow-hidden rounded-2xl border border-sky-400/25 bg-gradient-to-r from-[#09122b] via-[#111e47] to-[#0a2540] h-16 flex items-center px-5">
-        <div class="text-xs font-bold text-sky-200/80">🌍 Quỹ đạo</div>
-        <div class="flex-1 mx-4 h-1 rounded-full bg-white/10 relative">
-          <div id="rocketRunner" class="absolute -top-3.5 text-2xl transition-all duration-500 select-none" style="left: 12%;">🚀</div>
+        <div class="lg:col-span-9 bg-white/95 rounded-3xl p-5 md:p-6 border-2 border-indigo-200 shadow-lg space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="examBadge" class="inline-block text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+              Bài thi
+            </span>
+            <div class="text-xs font-bold text-slate-500">Quỹ đạo: <span id="rocketRunner">🚀</span></div>
+          </div>
+
+          <div id="questionBox" class="space-y-4"></div>
+
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <button type="button" onclick="prevQ()"
+              class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition cursor-pointer">
+              ← Câu trước
+            </button>
+            <button type="button" onclick="nextQ()"
+              class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition cursor-pointer">
+              Câu tiếp →
+            </button>
+          </div>
         </div>
-        <div class="text-xs font-bold text-fuchsia-200/80">🪐 Đích</div>
-      </div>
-
-      <div id="questionBox" class="space-y-4"></div>
-
-      <div class="flex items-center justify-between pt-3 border-t border-white/10">
-        <button type="button" onclick="prevQ()"
-          class="px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 font-bold text-sm transition">
-          ← Câu trước
-        </button>
-        <button type="button" onclick="nextQ()"
-          class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/30 transition">
-          Câu tiếp →
-        </button>
       </div>
     </section>
 
-    <!-- Result Screen -->
-    <section id="resultScreen" class="hidden glass-card rounded-3xl p-6 md:p-8 space-y-5">
-      <div class="text-center space-y-1.5">
-        <div class="text-4xl">🛸🏆</div>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Kết quả hành trình IPT</h2>
-        <p id="resultSummary" class="font-semibold text-sky-200"></p>
+    <section id="resultScreen" class="hidden bg-white rounded-3xl p-6 md:p-8 border border-indigo-100 shadow-lg space-y-5">
+      <div class="text-center space-y-2">
+        <div class="text-4xl">🏆🎉🚀</div>
+        <h2 class="text-2xl font-black text-slate-900">Hoàn thành bài Toán IPT!</h2>
+        <p id="resultSummary" class="text-slate-600 font-semibold"></p>
       </div>
-      <div id="resultReview" class="space-y-2.5"></div>
-      <div class="text-center pt-2">
+      <div id="resultReview" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+      <div class="flex justify-center pt-2">
         <button type="button" onclick="goHome()"
-          class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white font-extrabold shadow-lg transition">
+          class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition cursor-pointer">
           🏠 Về trang chọn đề
         </button>
       </div>
@@ -390,7 +270,7 @@
     let spaceCtx = null, spaceTimer = null, spaceOn = false;
     function toggleSpaceBgm() {
       spaceOn = !spaceOn;
-      document.getElementById('bgmBtn').textContent = spaceOn ? '🪐 Space Synth: Bật' : '🔇 Space Synth: Tắt';
+      document.getElementById('bgmBtn').textContent = spaceOn ? '🎹 Space Synth: Bật' : '🔇 Space Synth: Tắt';
       if (spaceOn) startSpaceBgm(); else stopSpaceBgm();
     }
     function startSpaceBgm() {
@@ -399,23 +279,40 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!spaceCtx) spaceCtx = new AC();
         if (spaceCtx.state === 'suspended') spaceCtx.resume();
-        const freqs = [196.0, 246.94, 293.66, 392.0];
+        // Giai điệu kiểu Casio/Retro rõ nét hơn (C5 - E5 - G5 - A5 - G5 - E5 - D5 - E5)
+        const notes = [523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 659.25];
         let step = 0;
         const play = () => {
           if (!spaceOn || !spaceCtx) return;
+          const now = spaceCtx.currentTime;
+          const freq = notes[step++ % notes.length];
+
+          // Lớp 1: triangle rõ tiếng như nhạc đàn hồi nãy
           const osc = spaceCtx.createOscillator();
           const g = spaceCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freqs[step++ % freqs.length], spaceCtx.currentTime);
-          g.gain.setValueAtTime(0.0001, spaceCtx.currentTime);
-          g.gain.linearRampToValueAtTime(0.03, spaceCtx.currentTime + 0.15);
-          g.gain.exponentialRampToValueAtTime(0.0001, spaceCtx.currentTime + 1.8);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
           osc.connect(g).connect(spaceCtx.destination);
-          osc.start();
-          osc.stop(spaceCtx.currentTime + 1.9);
+          osc.start(now);
+          osc.stop(now + 0.45);
+
+          // Lớp 2: quãng 8 trầm nhẹ để có độ dày không gian
+          const sub = spaceCtx.createOscillator();
+          const sg = spaceCtx.createGain();
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(freq * 0.5, now);
+          sg.gain.setValueAtTime(0.001, now);
+          sg.gain.linearRampToValueAtTime(0.045, now + 0.04);
+          sg.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          sub.connect(sg).connect(spaceCtx.destination);
+          sub.start(now);
+          sub.stop(now + 0.5);
         };
         play();
-        spaceTimer = setInterval(play, 2000);
+        spaceTimer = setInterval(play, 480);
       } catch (_) {}
     }
     function stopSpaceBgm() {
@@ -475,7 +372,7 @@
         renderQuestion();
       } catch (err) {
         console.error('Lỗi mở đề IPT:', err);
-        alert('Không mở được đề Toán: ' + err.message);
+        console.error(err);
       }
     };
 
@@ -490,15 +387,15 @@
       if (!q) return;
       document.getElementById('qCounter').textContent = `Câu ${state.idx + 1}/${state.questions.length}`;
       const pct = Math.min(82, Math.max(12, Math.round(((state.idx + 1) / Math.max(1, state.questions.length)) * 78) + 8));
-      document.getElementById('rocketRunner').style.left = `${pct}%`;
+      const rr = document.getElementById('rocketRunner'); if (rr) rr.style.marginLeft = `${Math.max(0, pct - 12)}%`;
       const saved = state.answers[state.idx];
       const box = document.getElementById('questionBox');
       box.innerHTML = `
-        <div class="text-lg font-extrabold text-white">${q.q}</div>
+        <div class="text-lg font-extrabold text-slate-900">${q.q}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${q.opts.map((opt, i) => `
             <button type="button" data-opt="${encodeURIComponent(opt)}"
-              class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 transition ${saved === opt ? 'border-cyan-300 bg-sky-500/30 text-white' : 'border-slate-700 bg-slate-900/75 text-slate-200 hover:border-sky-400'}">
+              class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 transition cursor-pointer ${saved === opt ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400'}">
               <span class="w-7 h-7 rounded-lg bg-slate-800 grid place-items-center text-xs font-black">${'ABCD'[i]}</span>
               <span>${opt}</span>
             </button>
@@ -528,9 +425,9 @@
         const ok = picked === q.ans;
         if (ok) correct++;
         return `
-          <div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-500/15 border-emerald-400/50' : 'bg-rose-500/15 border-rose-400/50'} text-sm">
-            <div class="font-extrabold text-white">Câu ${i + 1}: ${ok ? '✅ Đúng' : '❌ Sai'} — ${q.q}</div>
-            <div class="text-slate-200 mt-1">Bạn chọn: <b>${picked}</b> • Đáp án: <b>${q.ans}</b> • <i>${q.exp}</i></div>
+          <div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-sm">
+            <div class="font-extrabold text-slate-900">Câu ${i + 1}: ${ok ? '✅ Đúng' : '❌ Sai'} — ${q.q}</div>
+            <div class="text-slate-700 mt-1">Bạn chọn: <b>${picked}</b> • Đáp án: <b>${q.ans}</b> • <i>${q.exp}</i></div>
           </div>
         `;
       }).join('');
