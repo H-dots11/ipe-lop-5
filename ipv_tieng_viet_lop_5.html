@@ -73,7 +73,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <a href="./index.html"
+        <a href="./index-v5-u9.html"
           class="win95-btn px-3 py-1.5 bg-[#b8e2f4] text-[#0c4a6e] text-xs sm:text-sm font-extrabold">
           🌊 IPE Biển Xanh
         </a>
@@ -130,7 +130,7 @@
           <button type="button" onclick="startIpvExam('de2')"
             class="win95-btn text-left p-4 bg-[#dcfce7] hover:bg-[#bbf7d0]">
             <div class="font-black text-[#14532d]">📼 Đề 2 • Cuối HK2</div>
-            <div class="text-xs text-[#166534] mt-1">10 câu trắc nghiệm + 1 bài văn (có điểm &amp; nhận xét)</div>
+            <div class="text-xs text-[#166534] mt-1">10 câu • Biện pháp tu từ, đọc hiểu, ngữ pháp</div>
           </button>
           <button type="button" onclick="startIpvExam('quick')"
             class="win95-btn text-left p-4 bg-[#e0f2fe] hover:bg-[#bae6fd]">
@@ -166,17 +166,6 @@
     <section id="resultScreen" class="hidden win95-panel p-6 space-y-4">
       <h2 class="text-2xl font-black text-center text-[#2b2115]">📻 Kết quả băng thi IPV</h2>
       <p id="resultSummary" class="text-center font-extrabold text-[#4a3723]"></p>
-            <div id="essayGradeBox" class="hidden p-4 border-2 border-[#3d2e1e] bg-[#fffdf7] space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#b8a484] pb-2">
-          <div class="font-black text-[#2b2115]">✍️ Phần Tập làm văn (Đề 2 – 1 bài văn)</div>
-          <span id="essayScoreBadge" class="px-3 py-0.5 bg-[#2b5b4c] text-[#fef3c7] text-xs font-black">9,0 / 10 điểm</span>
-        </div>
-        <div id="essayPromptText" class="text-xs font-bold text-[#5c4730]"></div>
-        <div id="essayTitleText" class="font-black text-base text-[#2b2115]"></div>
-        <p id="essayBodyText" class="text-sm leading-relaxed text-[#2b2115] whitespace-pre-line"></p>
-        <div id="essayCommentText" class="p-2.5 bg-[#fef3c7] border border-[#3d2e1e] text-xs font-bold text-[#451a03]"></div>
-      </div>
-
       <div id="resultReview" class="space-y-2.5"></div>
       <div class="text-center pt-2">
         <button type="button" onclick="goHome()" class="win95-btn px-6 py-2.5 bg-[#2b5b4c] text-[#fef3c7] font-black">🏠 Về trang chọn đề</button>
@@ -185,15 +174,6 @@
   </main>
 
   <script>
-    
-    const ESSAY_DE2 = {
-      prompt: 'Đề bài Tập làm văn (Đề 2): Tả một cảnh đẹp quê hương hoặc một người thân mà em yêu quý (chỉ 1 bài văn mẫu, kèm điểm và nhận xét).',
-      title: 'Bài văn mẫu: Buổi sớm trên quê hương em',
-      text: 'Khi những tia nắng đầu tiên vừa ló rạng sau rặng tre đầu làng, quê hương em bừng tỉnh trong làn sương mỏng bảng lảng. Trên con đường đất dẫn ra cánh đồng, những giọt sương còn đọng trên lá lúa lấp lánh như ngọc. Xa xa, tiếng gà gáy vang lên hòa cùng tiếng gió xào xạc khiến khung cảnh thật thanh bình. Em yêu nhất là khoảnh khắc bác nông dân nở nụ cười hiền hậu, bắt đầu một ngày lao động mới đầy niềm tin.',
-      score: '9,0 / 10 điểm',
-      comment: 'Nhận xét: Bài viết đúng trọng tâm, có cảm xúc chân thật và hình ảnh gợi tả. Cần viết hoa đầu câu ("Xa xa") và mở rộng thêm đoạn thân bài để bài văn trọn vẹn hơn.'
-    };
-
     const IPV_BANK = {
       de1: [
         { q: 'Từ nào dưới đây là từ láy?', opts: ['lung linh', 'hoa hồng', 'bàn ghế', 'học tập'], ans: 'lung linh', exp: 'Lung linh là từ láy âm đầu l.' },
@@ -258,7 +238,6 @@
     }
 
     function startIpvExam(key) {
-      state.key = key;
       state.questions = key === 'quick' ? [...IPV_BANK.de1.slice(0, 3), ...IPV_BANK.de2.slice(0, 2)] : (IPV_BANK[key] || IPV_BANK.de1).slice();
       state.answers = {};
       state.idx = 0;
@@ -327,19 +306,6 @@
           <div class="mt-1">Bạn chọn: <b>${picked}</b> • Đáp án: <b>${q.ans}</b> • <i>${q.exp}</i></div>
         </div>`;
       }).join('');
-      const essayBox = document.getElementById('essayGradeBox');
-      if (essayBox) {
-        if (state.key === 'de2') {
-          essayBox.classList.remove('hidden');
-          document.getElementById('essayPromptText').textContent = ESSAY_DE2.prompt;
-          document.getElementById('essayTitleText').textContent = ESSAY_DE2.title;
-          document.getElementById('essayBodyText').textContent = ESSAY_DE2.text;
-          document.getElementById('essayScoreBadge').textContent = ESSAY_DE2.score;
-          document.getElementById('essayCommentText').textContent = ESSAY_DE2.comment;
-        } else {
-          essayBox.classList.add('hidden');
-        }
-      }
       const score = Math.round((correct / Math.max(1, state.questions.length)) * 100);
       const name = (document.getElementById('studentNameInput').value || '').trim() || 'Học sinh IPV';
       document.getElementById('resultSummary').textContent = `${name} • Đúng ${correct}/${state.questions.length} câu • ${score} điểm`;
