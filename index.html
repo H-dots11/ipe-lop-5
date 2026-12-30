@@ -410,6 +410,16 @@
   <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl"></div>
 
   <script>
+    function toDialogueScript(speakText, idx) {
+      const raw = String(speakText || '').trim();
+      if (!raw) return '';
+      const parts = raw.split(/(?<=[?.!])\s+/).map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        return `A: ${parts[0]}\nB: ${parts.slice(1).join(' ')}`;
+      }
+      const starters = ['Excuse me, what do you think?', 'Listen to this!', 'Can you tell me more?'];
+      return `A: ${starters[idx % starters.length]}\nB: ${raw}`;
+    }
     const LISTEN_BASE = [
       ['Where are you from? I am from Da Nang.', ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], 'Da Nang'],
       ['My favorite subject is English.', ['Maths', 'English', 'Art', 'Music'], 'English'],
@@ -450,7 +460,8 @@
       ['They collected plastic bottles along the coast to protect sea turtles.', ['protect sea turtles', 'sell souvenirs', 'build castles', 'catch birds'], 'protect sea turtles'],
       ['A weather forecast says it will be foggy tomorrow morning.', ['foggy', 'snowy', 'stormy', 'icy'], 'foggy'],
       ['We bought fresh strawberries at the weekend market.', ['strawberries', 'pineapples', 'coconuts', 'watermelons'], 'strawberries'],
-      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water'],
+      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water']
+,
       ['The ferry leaves the harbor at six thirty.', ['6:30', '6:00', '7:00', '7:30'], '6:30'],
       ['Our school team won the swimming contest.', ['swimming', 'chess', 'running', 'volleyball'], 'swimming'],
       ['Please put the empty bottles in the blue bin.', ['blue bin', 'red bag', 'wooden box', 'desk drawer'], 'blue bin'],
@@ -460,8 +471,7 @@
       ['The bakery is famous for coconut cakes.', ['coconut cakes', 'apple pies', 'cheese rolls', 'egg tarts'], 'coconut cakes'],
       ['He forgot his umbrella at the library.', ['umbrella', 'jacket', 'notebook', 'calculator'], 'umbrella'],
       ['The wind turbine produces clean power.', ['wind turbine', 'diesel generator', 'coal stove', 'gas lamp'], 'wind turbine'],
-      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']
-    ];
+      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']    ];
 
     const FILL_BASE = [
       ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address', ['address', 'airport', 'animal', 'autumn']],
@@ -471,7 +481,7 @@
       ['The sun rises in the ___.', 'hướng Đông', 'east', ['east', 'earth', 'eagle', 'early']],
       ['Can you ___ me with this exercise?', 'giúp đỡ', 'help', ['help', 'held', 'hill', 'hope']],
       ['They ___ football every Sunday.', 'chơi', 'play', ['play', 'plan', 'plant', 'plate']],
-      ['My father is a ___.', 'bác sĩ', 'doctor', ['doctor', 'driver', 'dancer', 'drawer']],
+      ['My father is a ___.', 'bác sĩ', 'doctor', ['doctor', 'driver', ' dancer', 'drawer'].map(s => s.trim())],
       ['Don’t forget to bring your ___.', 'ô / dù', 'umbrella', ['umbrella', 'uncle', 'uniform', 'union']],
       ['We are ___ for the English test.', 'chuẩn bị / học', 'studying', ['studying', 'standing', 'starting', 'stopping']],
       ['Solar panels turn sunlight into clean ___.', 'điện năng', 'electricity', ['electricity', 'elevator', 'engine', 'envelope']],
@@ -546,7 +556,8 @@
       [['brings', 'Nam', 'a', 'reusable', 'bottle', 'to', 'school.'], 'Nam brings a reusable bottle to school.'],
       [['opens', 'The', 'library', 'at', 'seven', 'thirty', 'am.'], 'The library opens at seven thirty am.'],
       [['need', 'We', 'a', 'compass', 'in', 'the', 'forest.'], 'We need a compass in the forest.'],
-      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.'],
+      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.']
+,
       [['is', 'Where', 'the', 'lighthouse', 'located?'], 'Where is the lighthouse located?'],
       [['like', 'Children', 'playing', 'on', 'the', 'beach.'], 'Children like playing on the beach.'],
       [['should', 'We', 'recycle', 'plastic', 'bottles.'], 'We should recycle plastic bottles.'],
@@ -576,8 +587,7 @@
       [['practices', 'Nam', 'swimming', 'three', 'times', 'a', 'week.'], 'Nam practices swimming three times a week.'],
       [['was', 'The', 'weather', 'foggy', 'early', 'this', 'morning.'], 'The weather was foggy early this morning.'],
       [['bring', 'Remember', 'to', 'a', 'reusable', 'bag.'], 'Remember to bring a reusable bag.'],
-      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']
-    ];
+      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']    ];
 
     const PRON_RAW = [
       [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
@@ -722,21 +732,93 @@
       return chosen;
     }
 
+    function pickEnglishVoice(preferFemale = true) {
+      const synth = window.speechSynthesis;
+      if (!synth || !synth.getVoices) return null;
+      const voices = synth.getVoices() || [];
+      if (!voices.length) return null;
+      const enVoices = voices.filter(v => /en(-|_|$)/i.test(v.lang || ''));
+      const pool = enVoices.length ? enVoices : voices;
+      const femaleHints = /(aria|jenny|samantha|victoria|zira|ava|allison|google us english|google uk english female|emma|olivia|claire|fiona|female)/i;
+      const maleHints = /(guy|ryan|daniel|david|mark|arthur|george|male)/i;
+      if (preferFemale) {
+        return (
+          pool.find(v => femaleHints.test(v.name)) ||
+          pool.find(v => !maleHints.test(v.name)) ||
+          pool[0]
+        );
+      }
+      return (
+        pool.find(v => maleHints.test(v.name)) ||
+        pool.find(v => !femaleHints.test(v.name)) ||
+        pool[0]
+      );
+    }
+
+    function parseDialogueTurns(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return [];
+      const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const turns = [];
+      for (const line of lines) {
+        const m = line.match(/^(A|B|Tom|Mai|Lan|Nam|Minh|Anna|Ben|Teacher|Student)\s*:\s*(.+)$/i);
+        if (m) {
+          const speaker = m[1].toUpperCase();
+          const isSecond = ['B', 'MAI', 'LAN', 'ANNA', 'TEACHER'].includes(speaker);
+          turns.push({ speaker: m[1], text: m[2].trim(), isSecond });
+        }
+      }
+      if (turns.length >= 2) return turns;
+      const parts = raw.split(/(?<=[?.!])\s+/).map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        return [
+          { speaker: 'A', text: parts[0], isSecond: false },
+          { speaker: 'B', text: parts.slice(1).join(' '), isSecond: true }
+        ];
+      }
+      return [{ speaker: 'A', text: raw, isSecond: false }];
+    }
+
+    let speakSessionId = 0;
     function speakText(text) {
       const clean = String(text || '').trim();
       if (!clean || !('speechSynthesis' in window)) return;
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(clean);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
+        const synth = window.speechSynthesis;
+        speakSessionId += 1;
+        const mySession = speakSessionId;
+        synth.cancel();
+
+        const turns = parseDialogueTurns(clean);
+        const playTurn = (idx) => {
+          if (mySession !== speakSessionId || idx >= turns.length) return;
+          const turn = turns[idx];
+          const utter = new SpeechSynthesisUtterance(turn.text);
+          utter.lang = 'en-US';
+          const voice = pickEnglishVoice(true);
+          if (voice) utter.voice = voice;
+          utter.pitch = turn.isSecond ? 1.38 : 1.24;
+          utter.rate = 0.96;
+          utter.volume = 1;
+          utter.onend = () => {
+            if (mySession !== speakSessionId) return;
+            setTimeout(() => playTurn(idx + 1), 260);
+          };
+          utter.onerror = () => {
+            if (mySession !== speakSessionId) return;
+            setTimeout(() => playTurn(idx + 1), 200);
+          };
+          synth.speak(utter);
+        };
+        playTurn(0);
       } catch (_) {}
     }
 
     function speakCurrentQuestion() {
       const q = state.questions[state.currentIndex];
-      if (q?.speak) speakText(q.speak);
+      if (!q) return;
+      const script = q.dialogue || q.speak;
+      if (script) speakText(script);
     }
 
     let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null, bgmReverbBus = null;
@@ -749,11 +831,13 @@
         bgmMasterGain = audioCtx.createGain();
         bgmMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
 
+        // Warm master lowpass so nothing sounds sharp or electronic
         const masterLp = audioCtx.createBiquadFilter();
         masterLp.type = 'lowpass';
         masterLp.frequency.setValueAtTime(1600, audioCtx.currentTime);
         masterLp.Q.setValueAtTime(0.7, audioCtx.currentTime);
 
+        // Gentle room reverb using feedback delay
         const delay = audioCtx.createDelay(1.0);
         delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
         const fbGain = audioCtx.createGain();
@@ -784,6 +868,7 @@
       if (!audioCtx || !bgmEnabled || !bgmReverbBus) return;
       const now = audioCtx.currentTime + delay;
 
+      // Fundamental warm sine + soft harmonic overtone
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
       osc1.type = 'sine';
@@ -797,6 +882,7 @@
       g1.gain.setValueAtTime(1.0, now);
       g2.gain.setValueAtTime(0.11, now);
 
+      // Per-note lowpass envelope (felt piano attack)
       const noteLp = audioCtx.createBiquadFilter();
       noteLp.type = 'lowpass';
       noteLp.frequency.setValueAtTime(Math.min(2200, freq * 4.5), now);
@@ -823,6 +909,7 @@
       try {
         ensureBgmBus();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        // Warm lo-fi felt piano progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
         const chords = [
           { bass: 174.61, notes: [261.63, 329.63, 392.00, 440.00], melody: [523.25, 440.00] },
           { bass: 164.81, notes: [246.94, 293.66, 392.00, 493.88], melody: [493.88, 392.00] },
@@ -838,6 +925,7 @@
             const jitter = (Math.random() - 0.5) * 0.03;
             playPianoNote(f, 2.8, 0.026, 0.12 + i * 0.36 + jitter);
           });
+          // Soft sparse melody note
           const mNote = c.melody[bar % c.melody.length];
           playPianoNote(mNote, 2.6, 0.022, 1.55);
         };
@@ -891,6 +979,7 @@
       startPackExam(slot, chosen);
     }
 
+    
     const PACK_SLICES = {
       pack3: { tag: 'Gói A • Khởi động', lStart: 0, fStart: 0, oStart: 0, pStart: 0 },
       pack4: { tag: 'Gói B • Tăng tốc', lStart: 12, fStart: 15, oStart: 12, pStart: 4 },
@@ -922,7 +1011,7 @@
       const pool = [];
       for (let i = 0; i < 50; i++) {
         const [speak, options, answer] = listenSrc[i % listenSrc.length];
-        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${cfg.tag} • Nguồn: LISTEN #${(cfg.lStart + (i % listenSrc.length)) % LISTEN_BASE.length + 1}]:`, speak, options: shuffle(options), answer });
+        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${cfg.tag} • Nguồn: LISTEN #${(cfg.lStart + (i % listenSrc.length)) % LISTEN_BASE.length + 1}]:`, speak, dialogue: toDialogueScript(speak, i), options: shuffle(options), answer });
       }
       for (let i = 0; i < 60; i++) {
         pool.push(makeFillQuestion(fillSrc[i % fillSrc.length], pool.length + 1, `(${drawnPack.toUpperCase()} #${i + 1})`));
@@ -936,6 +1025,7 @@
         const opts = shuffle(p.options);
         pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
       }
+
 
       state.questions = isMidterm ? pool : shuffle(pool);
       beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (${state.questions.length} câu)`);
@@ -992,7 +1082,7 @@
         state.questions = PASSAGE_BLANKS.map(b => ({
           id: b.num, type: 'passage2col', points: 20,
           prompt: `Hoàn thành chỗ trống (${b.num}) trong đoạn văn [${deckTag}]:`,
-          passage: PASSAGE_TEXT, hint: '', choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
+          passage: PASSAGE_TEXT, hint: `💡 `, choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
         }));
       } else if (num === 2) {
         state.questions = rotateArray(ORDER_BASE, deckIdx).slice(0, 10).map(([words, answer], i) => ({
@@ -1121,6 +1211,7 @@
           }).join('') + `</div>
         </div>
         <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">${q.hint || ''}</div>
         <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white hover:border-sky-300'}">${ch}</button>`).join('')}</div>`;
       } else if (q.type === 'mcq') {
         html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
@@ -1136,6 +1227,7 @@
         const startLetter = q.firstLetter || String(q.answer || '').charAt(0).toUpperCase();
         html += `<div class="flex flex-wrap items-center gap-2 text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-2xl px-3.5 py-2">
           <span>🔤 Chữ cái đầu: <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-black">${startLetter}___</span></span>
+          ${q.hint ? `<span class="text-slate-600 font-semibold">• </span>` : ''}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${String(saved || '').toLowerCase() === String(opt).toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${opt}</span></button>`).join('') + `</div>
         <input id="fillAnswerInput" type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" placeholder="Hoặc gõ từ bắt đầu bằng ${startLetter}..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
