@@ -3,718 +3,869 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPV Tiếng Việt Lớp 5 – Phiên bản mở rộng (4 phần • Casio 90s)</title>
+  <title>IPT Toán Lớp 5 – Tết Edition Full (8 Đề • 240 Câu • Nhạc Tết Thật &amp; WebAudio)</title>
   <style>
     :root {
-      --bg: #e7e1cf;
-      --paper: #f7f2e4;
-      --sheet: #fffdf7;
-      --ink: #221f1a;
-      --muted: #625a4c;
-      --border: #2a241b;
-      --accent: #1d4d3a;
-      --accent-dark: #102b20;
-      --accent-soft: #e4efe9;
-      --gold: #9a6700;
-      --warn: #9e1b1b;
-      --ok: #196942;
+      --red-1: #3b0409;
+      --red-2: #7a0c18;
+      --red-3: #a81524;
+      --gold: #f6c453;
+      --gold-soft: #fde68a;
+      --paper: #fffdf7;
+      --ink: #2a1114;
+      --muted: #6c464a;
+      --line: #ebd0a0;
+      --ok: #15803d;
+      --bad: #b91c1c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 18px 18px 48px;
+      min-height: 100vh;
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(42, 36, 27, 0.03) 0px,
-          rgba(42, 36, 27, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        var(--bg);
+        radial-gradient(ellipse at 12% 0%, rgba(246, 196, 83, 0.28), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(251, 113, 133, 0.22), transparent 48%),
+        linear-gradient(165deg, var(--red-1) 0%, var(--red-2) 55%, #260307 100%);
+      overflow-x: hidden;
     }
-    .page { max-width: 1240px; margin: 0 auto; }
+    #tetCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 16px 76px;
+    }
 
-    /* Top bar & cross-links */
-    .topnav {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; background: var(--paper); border: 2px solid var(--border);
-      padding: 11px 16px; box-shadow: 5px 5px 0 var(--border); margin-bottom: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .badge {
-      width: 40px; height: 40px; background: var(--accent); color: #fff;
-      border: 2px solid var(--border); font-weight: 900; display: grid; place-items: center;
-    }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-link {
-      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 13px;
-      padding: 7px 12px; background: var(--sheet); border: 1.5px solid var(--border);
-    }
-    .nav-link.primary { background: var(--accent); color: #fff; }
-
-    .wrap {
-      display: grid; grid-template-columns: 1.95fr 1fr; gap: 18px; align-items: start;
-    }
-    @media (max-width: 980px) { .wrap { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--paper); border: 2px solid var(--border);
-      padding: 20px; box-shadow: 6px 6px 0 var(--border); margin-bottom: 16px;
-    }
+    /* Topbar */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed var(--border);
+      gap: 10px; background: var(--paper); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 10px 16px; margin-bottom: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
     }
-    h1, h2, h3 { margin: 0; }
-    h1 { font-size: 20px; }
-    h2 { font-size: 16.5px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, #b91c1c, #ea580c, #eab308);
+      color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center;
+      border: 1.5px solid #fef08a;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 12px;
+      border: 1px solid #d9b06a; background: #fef7e6; color: #4a060d;
+      font-weight: 700; font-size: 12px; text-decoration: none; cursor: pointer;
+    }
+    .nav-pill:hover { background: #fde68a; }
+    .nav-pill.active { background: linear-gradient(135deg, #991b1b, #b45309); color: #fff; border-color: var(--gold); }
 
-    .meta-grid {
-      display: grid; grid-template-columns: 1fr 1fr 1.35fr 104px; gap: 10px; margin-bottom: 14px;
+    /* Music Dock (Nhạc Tết Thật + Synth) */
+    .music-dock {
+      background: rgba(255, 253, 247, 0.96); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 11px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
     }
-    @media (max-width: 820px) { .meta-grid { grid-template-columns: 1fr; } }
-    input, select, textarea {
-      font-family: inherit; color: var(--ink); background: var(--sheet);
-      border: 1.5px solid var(--border); padding: 8px 10px; font-size: 14px;
+    .music-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .music-title { font-weight: 900; font-size: 13px; color: #7f0d19; }
+    .music-status { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(122, 12, 24, 0.96), rgba(168, 21, 36, 0.94) 56%, rgba(120, 53, 15, 0.95));
+      border: 2px solid var(--gold); border-radius: 24px; padding: 20px 24px; color: #fff;
+      display: grid; grid-template-columns: 1.6fr auto; gap: 18px; align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.44); margin-bottom: 14px;
     }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(253, 230, 138, 0.6);
+      font-size: 12px; font-weight: 800; color: var(--gold-soft); margin-bottom: 7px;
+    }
+    .hero h1 { margin: 0; font-size: 24px; color: var(--gold-soft); }
+    .hero p { margin: 6px 0 0; font-size: 13.5px; color: #fef3c7; }
+    .couplet {
+      background: rgba(42, 6, 10, 0.76); border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 12px 18px; text-align: center;
+      color: var(--gold-soft); font-weight: 800; font-size: 13.5px; line-height: 1.55;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 14px 18px; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr repeat(4, 132px); gap: 10px; align-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+    }
+    @media (max-width: 1120px) { .info-strip { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+    @media (max-width: 680px) { .info-strip { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 8px 11px; border-radius: 11px;
+      border: 1px solid #d7b887; font-size: 13px; background: #fff; color: var(--ink);
+    }
+    .kpi { border-radius: 14px; padding: 9px 12px; border: 1px solid #e7c587; background: #fef7e6; }
+    .kpi.gold { background: linear-gradient(135deg, #fffbeb, #fde68a); border-color: #d97706; }
+    .kpi .k-l { font-size: 10.5px; font-weight: 800; color: #92400e; }
+    .kpi .k-v { font-size: 18px; font-weight: 900; color: #4a060d; margin-top: 2px; }
+
+    /* Cards & Lobby */
+    .card {
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 20px; margin-bottom: 14px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 18px; color: #5c0912; }
+    .deck-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .deck-grid-2 { grid-template-columns: 1fr; } }
+    .deck-box {
+      border: 2px solid #dec08e; border-radius: 18px; padding: 17px; background: #fff9eb;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .deck-box.hidden-box { border-style: dashed; background: #fff4f2; border-color: #d97706; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: #fde68a; color: #7f0d19; margin-bottom: 6px;
+    }
+    .deck-box h3 { margin: 0 0 5px; font-size: 16px; color: #4a060d; }
+    .deck-box p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .mode-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .mode-row { grid-template-columns: 1fr; } }
+    .mode-banner {
+      border-radius: 18px; padding: 17px; color: #fff; border: 1.5px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .mode-banner.exam { background: linear-gradient(135deg, #991b1b, #b45309); }
+    .mode-banner.quick { background: linear-gradient(135deg, #7f0d19, #d97706); }
+
+    /* Workspace 2-column */
+    .exam-layout { display: grid; grid-template-columns: 285px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .exam-layout { grid-template-columns: 1fr; } }
+    .side-panel {
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 15px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); position: sticky; top: 14px;
+    }
+    @media (max-width: 920px) { .side-panel { position: static; } }
     .timer-box {
-      display: grid; place-items: center; background: var(--sheet);
-      border: 1.5px solid var(--border); font-weight: 900; font-variant-numeric: tabular-nums;
+      border-radius: 15px; padding: 12px; text-align: center;
+      background: #fef7e6; border: 1.5px solid #e2b86d; margin: 10px 0;
     }
-    .timer-box.low { background: #fdecec; color: var(--warn); }
+    .timer-val { font-size: 28px; font-weight: 900; color: #7f0d19; font-variant-numeric: tabular-nums; }
+    .timer-val.low { color: var(--bad); }
 
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+    .part-nav { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .part-btn {
+      width: 100%; text-align: left; padding: 8px 11px; border-radius: 11px;
+      border: 1px solid #dec08e; background: #fff9eb; color: #4a060d; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    @media (max-width: 720px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
-    .tab-btn {
-      padding: 10px; background: #efe7cf; color: var(--border);
-      border: 2px solid var(--border); font-weight: 800; font-size: 13px;
-      cursor: pointer; text-align: left;
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 3px 3px 0 var(--border); }
-    .tab-sub { display: block; font-size: 11.5px; opacity: 0.9; margin-top: 2px; font-weight: 600; }
+    .part-btn.active { background: #991b1b; color: #fff; border-color: var(--gold); }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .passage {
-      background: var(--sheet); border: 1.5px solid var(--border);
-      padding: 14px 16px; line-height: 1.72; font-size: 14.5px; margin-bottom: 14px;
+    /* Grid nhảy câu 1..30 */
+    .jump-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 10px 0 12px; }
+    .j-btn {
+      padding: 5px 0; border-radius: 8px; border: 1px solid #dec08e; background: #fff;
+      color: #4a060d; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
-    .passage p { margin: 0 0 8px; }
-    .passage p:last-child { margin-bottom: 0; }
+    .j-btn.done { background: #fde68a; border-color: #b45309; }
+    .j-btn.flag { box-shadow: inset 0 0 0 2px #dc2626; }
 
-    .q-item {
-      background: var(--sheet); border: 1.5px solid var(--border);
-      padding: 13px 15px; margin-bottom: 11px;
+    .q-stage {
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 20px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
-    .q-title { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
-    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (max-width: 620px) { .opts { grid-template-columns: 1fr; } }
+    .stage-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #ebd0a0; margin-bottom: 14px;
+    }
+    .q-card { border: 1px solid #e5caa0; border-radius: 16px; padding: 15px 17px; background: #fff; margin-bottom: 12px; }
+    .q-title { font-weight: 800; font-size: 15px; margin-bottom: 10px; color: #4a060d; line-height: 1.45; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } }
     .opt {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-      border: 1px solid #8a8272; background: var(--paper); cursor: pointer; font-size: 13.5px;
+      display: flex; align-items: center; gap: 8px; padding: 10px 13px;
+      border: 1px solid #ead4b3; border-radius: 12px; background: #fffcf5; cursor: pointer; font-size: 13.5px;
     }
-    .opt.correct { background: #e3f5eb; border-color: var(--ok); color: var(--ok); font-weight: 700; }
-    .opt.wrong { background: #fdecec; border-color: var(--warn); color: var(--warn); }
+    .opt.correct { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .opt.wrong { background: #fee2e2; border-color: var(--bad); color: var(--bad); }
+
+    .fill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .fill-input {
+      flex: 1; min-width: 200px; padding: 10px 13px; border-radius: 12px;
+      border: 1.5px solid #d7b887; font-size: 14px; background: #fffdf7;
+    }
     .exp {
-      margin-top: 8px; font-size: 12.5px; color: var(--muted);
-      background: #f2ece0; border-left: 3px solid var(--accent); padding: 7px 10px;
+      margin-top: 10px; font-size: 13px; color: var(--muted);
+      background: #fef7e6; padding: 9px 12px; border-radius: 10px; border-left: 3.5px solid #b45309;
     }
 
-    .outline-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-    }
-    @media (max-width: 720px) { .outline-grid { grid-template-columns: 1fr; } }
-    .outline-box {
-      background: #f4efe2; border: 1px dashed var(--border); padding: 10px; font-size: 12.5px;
-    }
-    .outline-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
-
-    textarea { width: 100%; min-height: 230px; line-height: 1.7; resize: vertical; }
-    .status-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-      margin: 10px 0 12px; font-size: 13.5px; color: var(--muted);
-    }
-    .ok { color: var(--ok); }
-    .warn { color: var(--warn); }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .nav-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
     button {
-      padding: 9px 14px; font-size: 13.5px; font-weight: 700;
-      background: var(--accent); color: #fff; border: 2px solid var(--accent-dark); cursor: pointer;
+      border: none; border-radius: 12px; padding: 9px 15px; font-size: 13px;
+      font-weight: 800; cursor: pointer; background: #991b1b; color: #fff;
     }
-    button.secondary { background: #efe7cf; color: var(--border); border-color: var(--border); }
-    button.danger { background: var(--warn); border-color: #5b0e0e; }
-    button.small { padding: 5px 9px; font-size: 12px; }
+    button.ghost { background: #fef3c7; color: #4a060d; border: 1px solid #d9b06a; }
+    button.warn { background: #b45309; }
+    button.danger { background: var(--bad); }
+    button.small { padding: 6px 10px; font-size: 12px; }
 
-    .summary-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px;
-    }
-    @media (max-width: 620px) { .summary-grid { grid-template-columns: 1fr; } }
-    .box-stat { background: var(--sheet); border: 1.5px solid var(--border); padding: 12px; }
-    .rubric-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    @media (max-width: 720px) { .rubric-bars { grid-template-columns: repeat(2, 1fr); } }
-    .r-cell { background: #f4efe2; border: 1px solid var(--border); padding: 8px; font-size: 12.5px; }
+    .summary { margin-top: 16px; padding: 16px; border-radius: 16px; background: #fef7e6; border: 1.5px solid #e2b86d; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+    .t-box { background: #fff; border: 1px solid #e7c587; border-radius: 11px; padding: 10px 12px; font-size: 12.5px; }
 
-    .result-box {
-      margin-top: 14px; padding: 15px; background: var(--sheet); border: 2px solid var(--border);
-    }
-    .reasons { margin: 8px 0 0; padding-left: 18px; color: var(--warn); font-size: 13.5px; }
-
-    .casio-box { background: #efe7cf; border: 1.5px solid var(--border); padding: 12px; margin-bottom: 14px; }
-    .casio-grid { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; align-items: center; }
-
-    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 490px; overflow: auto; margin-top: 10px; }
-    .history-item { background: var(--sheet); border: 1.5px solid var(--border); padding: 10px 12px; font-size: 13px; }
-    .history-top { display: flex; justify-content: space-between; font-weight: 800; }
-    .history-sub { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+    .hist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .h-card { border: 1px solid #e5caa0; border-radius: 13px; padding: 11px 13px; background: #fff; font-size: 13px; }
   </style>
 </head>
 <body>
+  <canvas id="tetCanvas"></canvas>
+
   <div class="page">
-    <nav class="topnav" aria-label="Điều hướng bộ đề">
-      <div class="brand">
-        <div class="badge">IPV</div>
+    <header class="topbar">
+      <a class="brand" href="#lobby" onclick="goLobby();return false;">
+        <div class="logo">IPT</div>
         <div>
-          <strong>IPV Tiếng Việt Lớp 5 – Phiên bản mở rộng</strong>
-          <div style="font-size:12px; color:var(--muted);">4 bộ đề (HK1 &amp; HK2) • 4 phần • Rubric chi tiết • Casio 90s</div>
+          <div style="font-weight:900;font-size:15px;color:#5c0912;">IPT Toán Lớp 5 – Tết Edition Full 🌸</div>
+          <div style="font-size:11.5px;color:var(--muted);">8 Đề • 240 Câu thực tế (lời văn, hình học, đổi đơn vị, tìm x, %) • Nhạc Tết thật</div>
         </div>
-      </div>
+      </a>
       <div class="nav-links">
-        <a class="nav-link primary" href="index.html">🌊 Sang IPE Tiếng Anh</a>
-        <a class="nav-link" href="ipt_toan_lop_5.html">🚀 Sang IPT Toán (Vũ trụ)</a>
+        <a class="nav-pill" href="index.html">🧧 IPE Tiếng Anh</a>
+        <a class="nav-pill" href="ipv_tieng_viet_lop_5_tet.html">📜 IPV Tiếng Việt</a>
+        <button id="btnPetal" class="nav-pill" type="button">🌼 Hoa rơi: Bật</button>
+        <button id="btnFirework" class="nav-pill" type="button">🎆 Pháo hoa</button>
       </div>
-    </nav>
+    </header>
 
-    <div class="wrap">
-      <main class="card" style="margin-bottom:0;">
-        <div class="topbar">
-          <div>
-            <h1>Bảng làm bài &amp; Chấm điểm IPV</h1>
-            <div style="font-size:13px; color:var(--muted);">Đọc hiểu (2,5đ) • LT&amp;C (2,5đ) • Tập làm văn (3,5đ) • Nghe &amp; Tổng hợp (1,5đ)</div>
-          </div>
-          <div class="actions" style="margin-top:0;">
-            <button id="btnGradeAll" type="button">Chấm &amp; Lưu tổng điểm</button>
-            <button id="btnTimerToggle" class="secondary" type="button">Bắt đầu đếm giờ</button>
-            <button id="btnTimerReset" class="secondary" type="button">Đặt lại giờ</button>
+    <!-- Trình phát Nhạc Tết Thật (MP3/Stream + Upload/URL + Fallback Synth) -->
+    <section class="music-dock">
+      <div class="music-left">
+        <span class="music-title">🎶 Nhạc Tết Thật:</span>
+        <select id="trackSelect" style="padding:6px 10px;border-radius:10px;border:1px solid #d9b06a;background:#fffdf7;color:#4a060d;font-weight:700;font-size:12px;">
+          <option value="Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc].mp3" selected>🎵 Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)</option>
+          <option value="synth_spring">🎹 Nhạc Xuân Synth (Offline - Không cần mạng)</option>
+          <option value="custom">📁 File MP3/WAV khác (Chọn bên cạnh)</option>
+        </select>
+        <input id="audioFileInput" type="file" accept="audio/*" style="max-width:190px;font-size:11.5px;" />
+        <button id="btnPlayAudio" class="small" type="button">▶ Phát</button>
+        <button id="btnStopAudio" class="ghost small" type="button">⏹ Dừng</button>
+        <label style="font-size:11.5px;font-weight:700;color:#4a060d;">Âm lượng <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;vertical-align:middle;" /></label>
+      </div>
+      <div id="musicStatus" class="music-status">Sẵn sàng (hỗ trợ MP3/URL/File riêng + Synth offline)</div>
+      <audio id="tetAudio" preload="auto" loop src="Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc].mp3"></audio>
+    </section>
+
+    <section class="hero">
+      <div>
+        <div class="hero-tag">🧧 XUÂN SUM VẦY • 8 ĐỀ × 30 CÂU = 240 CÂU MỞ RỘNG</div>
+        <h1>IPT TOÁN LỚP 5 – TẾT EDITION FULL</h1>
+        <p>Ngân hàng câu hỏi phân hóa theo từng đề (không lặp công thức): bài toán lời văn, hình học, đổi đơn vị, tìm x, tỉ số % &amp; chuyển động.</p>
+      </div>
+      <div class="couplet">
+        Chúc mừng năm mới<br/>
+        Tính nhanh như chớp<br/>
+        Đạt điểm tuyệt đối
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <div class="field">
+        <label for="studentName">🧧 Họ và tên</label>
+        <input id="studentName" type="text" placeholder="VD: Trần Minh Khôi" />
+      </div>
+      <div class="field">
+        <label for="schoolClass">🏫 Trường / Lớp</label>
+        <input id="schoolClass" type="text" placeholder="VD: TH An Hải - 5/2" />
+      </div>
+      <div class="kpi gold">
+        <div class="k-l">🏆 KỶ LỤC</div>
+        <div id="bestScore" class="k-v">0.0 đ</div>
+      </div>
+      <div class="kpi">
+        <div class="k-l">📊 ĐÃ LÀM</div>
+        <div id="doneKpi" class="k-v">0/0</div>
+      </div>
+      <div class="kpi">
+        <div class="k-l">⭐ ĐÃ LƯU</div>
+        <div id="flagKpi" class="k-v">0 câu</div>
+      </div>
+      <div class="kpi">
+        <div class="k-l">📚 TỔNG KHO</div>
+        <div class="k-v">240 câu</div>
+      </div>
+    </section>
+
+    <section id="viewLobby">
+      <div class="card">
+        <div class="card-head">
+          <h2>🌸 Chọn bộ đề thi IPT Tết (2 Đề hiện + 6 Đề ẩn random • 30 câu/đề)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnDrawHidden" type="button">🎲 Rút ngẫu nhiên 1 trong 6 đề ẩn</button>
+            <button id="btnToggleHidden" class="ghost" type="button">Hiện/Ẩn danh sách 6 đề ẩn</button>
           </div>
         </div>
 
-        <div class="meta-grid">
-          <input id="studentName" type="text" placeholder="Họ tên (vd: Học sinh IPV)" />
-          <input id="classCode" type="text" placeholder="Lớp / Mã (vd: HK1-D2A)" />
-          <select id="variantSelect" aria-label="Chọn bộ đề IPV"></select>
-          <div id="timerBox" class="timer-box"><span id="timerText">30:00</span></div>
+        <div class="deck-grid-2">
+          <div class="deck-box">
+            <div>
+              <span class="badge">ĐỀ HIỆN 1 • 30 CÂU</span>
+              <h3>📘 Đề 1 • Khai Xuân (Số thập phân &amp; Diện tích)</h3>
+              <p>Cộng/trừ/nhân/chia thập phân, diện tích tam giác &amp; hình thang, bài toán mua sắm ngày Tết.</p>
+            </div>
+            <button type="button" onclick="openDeck(1)">Vào trang Đề 1 →</button>
+          </div>
+          <div class="deck-box">
+            <div>
+              <span class="badge">ĐỀ HIỆN 2 • 30 CÂU</span>
+              <h3>📙 Đề 2 • Hội Hoa Xuân (Thể tích &amp; Chuyển động)</h3>
+              <p>Thể tích hình hộp/lập phương, đổi đơn vị m³–dm³–cm³, quãng đường – vận tốc – thời gian.</p>
+            </div>
+            <button type="button" onclick="openDeck(2)">Vào trang Đề 2 →</button>
+          </div>
         </div>
 
-        <nav class="tabs" aria-label="4 phần IPV">
-          <button class="tab-btn active" data-tab="p1" type="button">
-            1. Đọc hiểu (2,5đ)
-            <span class="tab-sub" id="tabScoreP1">Chưa chấm</span>
-          </button>
-          <button class="tab-btn" data-tab="p2" type="button">
-            2. Luyện từ &amp; câu (2,5đ)
-            <span class="tab-sub" id="tabScoreP2">Chưa chấm</span>
-          </button>
-          <button class="tab-btn" data-tab="p3" type="button">
-            3. Tập làm văn (3,5đ)
-            <span class="tab-sub" id="tabScoreP3">Chưa chấm</span>
-          </button>
-          <button class="tab-btn" data-tab="p4" type="button">
-            4. Nghe &amp; Tổng hợp (1,5đ)
-            <span class="tab-sub" id="tabScoreP4">Chưa chấm</span>
-          </button>
-        </nav>
+        <div id="hiddenWrap" hidden style="margin-bottom:14px;">
+          <h3 style="margin:0 0 10px;color:#7f0d19;font-size:15px;">🔒 6 Đề ẩn (Đề 3 – Đề 8) – Mỗi đề có bộ câu hỏi riêng biệt</h3>
+          <div id="hiddenGrid" class="deck-grid-2"></div>
+        </div>
 
-        <!-- PHẦN 1 -->
-        <section id="panel-p1" class="panel active">
-          <div class="passage" id="readingPassage"></div>
-          <div id="p1Questions"></div>
-        </section>
+        <div class="mode-row">
+          <div class="mode-banner exam">
+            <div>
+              <div style="font-weight:900;font-size:16px;">⏱️ Thi chính thức (30:00)</div>
+              <div style="font-size:12.5px;opacity:0.95;">Đếm ngược, bảng nhảy câu 1–30, chấm điểm &amp; phân tích chuyên đề.</div>
+            </div>
+            <button class="ghost" type="button" onclick="openDeck(currentDeckId || 1, true)">Bắt đầu thi</button>
+          </div>
+          <div class="mode-banner quick">
+            <div>
+              <div style="font-weight:900;font-size:16px;">⚡ Luyện nhanh (15 câu xoay vòng)</div>
+              <div style="font-size:12.5px;opacity:0.95;">Trộn ngẫu nhiên 15 câu từ 240 câu của 8 đề.</div>
+            </div>
+            <button class="ghost" type="button" onclick="openQuick15()">Luyện ngay</button>
+          </div>
+        </div>
+      </div>
 
-        <!-- PHẦN 2 -->
-        <section id="panel-p2" class="panel">
-          <div id="p2Questions"></div>
-        </section>
+      <div class="card">
+        <div class="card-head">
+          <h2>🧧 Lịch sử làm bài IPT Tết (localStorage)</h2>
+          <div style="display:flex;gap:8px;">
+            <button id="btnExport" class="ghost small" type="button">Xuất JSON</button>
+            <button id="btnClearHist" class="danger small" type="button">Xoá lịch sử</button>
+          </div>
+        </div>
+        <div id="histGrid" class="hist-grid"></div>
+      </div>
+    </section>
 
-        <!-- PHẦN 3 -->
-        <section id="panel-p3" class="panel">
-          <div class="passage">
-            <div><strong>Đề bài:</strong> <span id="essayPrompt"></span></div>
-            <div style="margin-top:4px; color:var(--muted);">
-              <strong>Rubric chặt (quy đổi 3,5đ • hiển thị thang 10):</strong> Nội dung 3 • Bố cục 2 • Từ ngữ 2 • Chính tả 3
+    <section id="viewExam" hidden>
+      <div class="exam-layout">
+        <aside class="side-panel">
+          <button id="btnBackLobby" class="ghost small" type="button" style="width:100%;">← Về sảnh chọn đề</button>
+          <div class="timer-box">
+            <div style="font-size:11px;font-weight:800;color:var(--muted);">THỜI GIAN CÒN LẠI</div>
+            <div id="timerVal" class="timer-val">30:00</div>
+            <button id="btnTimerToggle" class="small" type="button" style="margin-top:6px;">Bắt đầu</button>
+          </div>
+
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px;">CHUYÊN ĐỀ</div>
+          <div class="part-nav">
+            <button class="part-btn active" data-part="all" type="button">📋 Tất cả câu</button>
+            <button class="part-btn" data-part="Số thập phân" type="button">📐 Số thập phân &amp; Tìm x</button>
+            <button class="part-btn" data-part="Tỉ số %" type="button">➗ Tỉ số % &amp; Lì xì</button>
+            <button class="part-btn" data-part="Hình học" type="button">📏 Hình học &amp; Đổi đơn vị</button>
+            <button class="part-btn" data-part="Chuyển động" type="button">🏮 Chuyển động &amp; Lời văn</button>
+          </div>
+
+          <div style="font-size:12px;font-weight:800;color:var(--muted);">NHẢY NHANH CÂU HỎI</div>
+          <div id="jumpGrid" class="jump-grid"></div>
+
+          <button id="btnSubmitSide" class="warn" type="button" style="width:100%;">Nộp bài &amp; Chấm điểm</button>
+        </aside>
+
+        <main class="q-stage">
+          <div class="stage-top">
+            <div>
+              <h2 id="examTitle" style="margin:0;font-size:18px;color:#5c0912;">Đề 1</h2>
+              <div id="examSub" style="font-size:12.5px;color:var(--muted);"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnOnlyFlag" class="ghost small" type="button">Chỉ xem đã lưu: Tắt</button>
+              <button id="btnResetDeck" class="ghost small" type="button">Làm lại</button>
             </div>
           </div>
-          <div class="outline-grid" id="outlineGrid"></div>
-          <textarea id="essayInput" placeholder="Viết bài văn (nên chia 3 đoạn: Mở bài, Thân bài, Kết bài)..."></textarea>
-          <div class="status-bar">
-            <span>Số từ: <strong id="wordCount">0</strong></span>
-            <span>Đoạn: <strong id="paraCount">0</strong></span>
-            <span>Ngưỡng: <strong id="lengthStatus" class="warn">Chưa đạt</strong></span>
-            <span>Nháp: <strong id="draftStatus">Đã lưu</strong></span>
-          </div>
-          <div class="actions">
-            <button id="btnInsertSample" class="secondary" type="button">Chèn dàn ý mẫu</button>
-            <button id="btnClearEssay" class="secondary" type="button">Xoá bài văn</button>
-          </div>
-        </section>
 
-        <!-- PHẦN 4 -->
-        <section id="panel-p4" class="panel">
-          <div class="passage">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-              <div><strong>Audio đối thoại:</strong> <span id="audioScriptTitle"></span></div>
-              <div class="actions" style="margin-top:0;">
-                <button id="btnPlayDialogue" type="button">▶ Phát đối thoại</button>
-                <button id="btnStopDialogue" class="secondary" type="button">⏹ Dừng</button>
-              </div>
-            </div>
-            <p id="audioScriptText" style="margin-top:10px; color:var(--muted); font-size:13.5px;"></p>
-          </div>
-          <div id="p4Questions"></div>
-        </section>
+          <div id="qContainer"></div>
 
-        <div id="overallResult" class="result-box" hidden></div>
-      </main>
+          <div class="nav-pager">
+            <button id="btnPrevPage" class="ghost small" type="button">← Trang trước</button>
+            <span id="pageLabel" style="font-size:13px;font-weight:800;color:var(--muted);">Trang 1/1</span>
+            <button id="btnNextPage" class="ghost small" type="button">Trang sau →</button>
+          </div>
 
-      <aside class="card" style="margin-bottom:0;">
-        <div class="casio-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>🎹 Nhạc nền Casio 90s</strong>
-            <button id="btnCasioToggle" class="small" type="button">Bật</button>
-          </div>
-          <div class="casio-grid">
-            <select id="presetSelect" aria-label="Chọn preset nhạc Casio 90s">
-              <option value="chill">Preset 1: Chill Maj7 (92 BPM)</option>
-              <option value="bossa">Preset 2: Bossa Café (108 BPM)</option>
-              <option value="ballad">Preset 3: Ballad Phấn Trắng (76 BPM)</option>
-              <option value="synthpop">Preset 4: SynthPop 90s (122 BPM)</option>
-            </select>
-            <label style="font-size:12.5px; display:flex; align-items:center; gap:4px;">
-              Vol
-              <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55" style="width:68px;" />
-            </label>
-          </div>
-        </div>
-
-        <div class="topbar" style="margin-bottom:8px;">
-          <h2>Lịch sử điểm (localStorage)</h2>
-          <div class="actions" style="margin-top:0;">
-            <button id="btnExportJson" class="secondary small" type="button">Xuất JSON</button>
-            <button id="btnClearHistory" class="danger small" type="button">Xoá</button>
-          </div>
-        </div>
-        <div id="historyList" class="history-list"></div>
-      </aside>
-    </div>
+          <div id="summaryBox" class="summary" hidden></div>
+        </main>
+      </div>
+    </section>
   </div>
 
   <script>
-    const VARIANTS = [
-      {
-        id: "hk1-v1",
-        label: "HK1 • Đề 1 (Tả thầy/cô giáo)",
-        passage: [
-          "Mỗi buổi sáng, nắng nhẹ trải vàng trên sân trường. Cô giáo bước vào lớp với nụ cười hiền hậu, giọng nói ấm áp dẫn dắt chúng em qua từng trang sách.",
-          "Trên bục giảng, những nét phấn trắng thẳng hàng như gửi gắm niềm tin. Nhờ sự kiên nhẫn của cô, nhiều bạn nhút nhát đã mạnh dạn phát biểu."
-        ],
-        p1: [
-          { id: "p1q1", q: "Cảnh vật mở đầu đoạn văn có chi tiết nào?", opts: ["Mưa rào đầu mùa", "Nắng nhẹ trên sân trường", "Gió lạnh cuối đông", "Trăng sáng trên đê"], ans: 1, exp: "Câu mở đầu viết: 'nắng nhẹ trải vàng trên sân trường'." },
-          { id: "p1q2", q: "Hình ảnh cô giáo gợi lên cảm xúc gì?", opts: ["Xa cách, nghiêm khắc", "Hiền hậu, ấm áp", "Vội vã, mệt mỏi", "Lặng lẽ, buồn bã"], ans: 1, exp: "Đoạn văn nhấn mạnh nụ cười hiền hậu và giọng nói ấm áp." },
-          { id: "p1q3", q: "Nhờ đâu nhiều bạn nhút nhát mạnh dạn hơn?", opts: ["Nhờ kiểm tra liên tục", "Nhờ sự kiên nhẫn của cô", "Nhờ đổi chỗ ngồi", "Nhờ nghỉ tiết học"], ans: 1, exp: "Đoạn 2 nêu rõ 'Nhờ sự kiên nhẫn của cô'." }
-        ],
-        p2: [
-          { id: "p2q1", q: "Từ nào là tính từ trong câu: 'Giọng nói ấm áp dẫn dắt chúng em'?", opts: ["Giọng nói", "ấm áp", "dẫn dắt", "chúng em"], ans: 1, exp: "'ấm áp' biểu thị tính chất." },
-          { id: "p2q2", q: "Cặp quan hệ từ phù hợp cho câu ghép chỉ nguyên nhân – kết quả:", opts: ["Tuy ... nhưng ...", "Vì ... nên ...", "Nếu ... thì ...", "Không những ... mà ..."], ans: 1, exp: "'Vì ... nên ...' biểu thị nguyên nhân – kết quả." },
-          { id: "p2q3", q: "Biện pháp tu từ trong 'nét phấn trắng thẳng hàng như gửi gắm niềm tin':", opts: ["Nhân hoá", "So sánh", "Điệp từ", "Hoán dụ"], ans: 1, exp: "Có từ so sánh 'như'." }
-        ],
-        essayPrompt: "Tả một người thầy hoặc cô giáo mà em yêu quý (khoảng 150–250 từ).",
-        outline: [
-          { t: "Mở bài", d: "Giới thiệu thầy/cô giáo và ấn tượng ban đầu." },
-          { t: "Thân bài", d: "Ngoại hình, giọng nói, cử chỉ, một tiết dạy đáng nhớ." },
-          { t: "Kết bài", d: "Tình cảm, lời tri ân và mong ước của em." }
-        ],
-        sampleText: "Mở bài: Trong suốt năm học lớp 5, cô Mai là người để lại cho em nhiều kỷ niệm đẹp nhất.\n\nThân bài: Cô có dáng người thon gọn, mái tóc búi gọn gàng và ánh mắt luôn dịu dàng. Mỗi khi giảng bài, giọng cô chậm rãi, rõ ràng, giúp những phép tính khó trở nên dễ hiểu. Em nhớ nhất buổi ôn tập cuối kỳ, cô kiên nhẫn hướng dẫn từng bạn sửa lỗi.\n\nKết bài: Em luôn kính yêu cô và sẽ cố gắng học thật tốt để đáp lại công ơn dạy dỗ của cô.",
-        keywords: ["thầy", "cô", "giáo", "lớp", "bảng", "phấn", "bài giảng", "dạy", "học sinh", "giọng nói", "ánh mắt", "tận tụy", "kính yêu"],
-        dialogueTitle: "Hội thoại: Chuẩn bị tiết kể chuyện",
-        dialogueText: "Lan: Hôm nay bạn chuẩn bị câu chuyện gì? Minh: Mình kể về cô chủ nhiệm lớp 5 đã giúp mình tự tin đọc trước lớp.",
-        p4: [
-          { id: "p4q1", q: "Minh kể về ai trong đoạn đối thoại?", opts: ["Bác bảo vệ", "Cô chủ nhiệm lớp 5", "Anh trai", "Bạn cùng bàn"], ans: 1, exp: "Minh nhắc tới cô chủ nhiệm lớp 5." },
-          { id: "p4q2", q: "Cô chủ nhiệm đã giúp Minh điều gì?", opts: ["Tự tin đọc trước lớp", "Vẽ tranh phong cảnh", "Chạy việt dã", "Làm thí nghiệm"], ans: 0, exp: "Cô giúp Minh tự tin đọc trước lớp." }
-        ]
-      },
-      {
-        id: "hk1-v2",
-        label: "HK1 • Đề 2 (Kể kỷ niệm tuổi thơ)",
-        passage: [
-          "Chiều hè ở quê thường có cơn gió mát lùa qua hàng xoan. Lũ trẻ rủ nhau thả diều trên bãi cỏ rộng, tiếng cười vang khắp xóm nhỏ.",
-          "Dù thời gian trôi qua, buổi chiều cùng bạn bè vẫn là ký ức trong trẻo nhất trong lòng mỗi người."
-        ],
-        p1: [
-          { id: "p1q1", q: "Hoạt động chính của lũ trẻ là gì?", opts: ["Đá bóng trong nhà", "Thả diều trên bãi cỏ", "Học thêm buổi tối", "Câu cá trên sông"], ans: 1, exp: "Đoạn 1 nêu 'rủ nhau thả diều trên bãi cỏ rộng'." },
-          { id: "p1q2", q: "Ký ức ấy được miêu tả thế nào?", opts: ["Mơ hồ, nhạt nhoà", "Trong trẻo nhất", "Buồn bã, tiếc nuối", "Xa lạ"], ans: 1, exp: "Đoạn 2 dùng cụm từ 'ký ức trong trẻo nhất'." }
-        ],
-        p2: [
-          { id: "p2q1", q: "Từ đồng nghĩa với 'trong trẻo' trong ngữ cảnh kỷ niệm:", opts: ["Trong sáng", "Đục ngầu", "Nặng nề", "Khô khan"], ans: 0, exp: "'trong sáng' đồng nghĩa sắc thái tích cực." },
-          { id: "p2q2", q: "Câu 'Dù thời gian trôi qua, buổi chiều ấy vẫn đẹp' là câu gì?", opts: ["Câu đơn", "Câu ghép", "Câu hỏi", "Câu cảm"], ans: 1, exp: "Có 2 vế chỉ quan hệ tương phản." }
-        ],
-        essayPrompt: "Kể lại một kỷ niệm đẹp cùng bạn bè hoặc gia đình (khoảng 150–250 từ).",
-        outline: [
-          { t: "Mở bài", d: "Nêu kỷ niệm đẹp và thời điểm diễn ra." },
-          { t: "Thân bài", d: "Diễn biến chính, hành động và cảm xúc của mọi người." },
-          { t: "Kết bài", d: "Bài học hoặc ý nghĩa của kỷ niệm đó." }
-        ],
-        sampleText: "Mở bài: Chuyến dã ngoại cùng gia đình ở bãi biển là kỷ niệm đẹp nhất của em.\n\nThân bài: Sáng sớm, cả nhà cùng chuẩn bị đồ ăn và khởi hành. Trên bãi cát vàng, ba mẹ hướng dẫn em dựng lều, còn em và các bạn nhặt vỏ sò. Tiếng sóng vỗ rì rào hoà cùng tiếng cười vang vọng.\n\nKết bài: Kỷ niệm ấy giúp em thêm gắn bó với gia đình và biết trân trọng thiên nhiên.",
-        keywords: ["kỷ niệm", "bạn bè", "gia đình", "nhớ", "vui", "cười", "ngày", "cùng", "ý nghĩa", "trân trọng"],
-        dialogueTitle: "Hội thoại: Chia sẻ ảnh cũ",
-        dialogueText: "Nam: Tấm ảnh này chụp ở đâu thế? Hoa: Chụp lúc lớp mình đi trồng cây đầu xuân ở công viên.",
-        p4: [
-          { id: "p4q1", q: "Tấm ảnh chụp hoạt động gì?", opts: ["Trồng cây đầu xuân", "Thi đấu bóng rổ", "Hội chợ sách", "Văn nghệ 20/11"], ans: 0, exp: "Hoa nói 'đi trồng cây đầu xuân ở công viên'." }
-        ]
-      },
-      {
-        id: "hk2-v1",
-        label: "HK2 • Đề 3 (Tả cảnh quê hương)",
-        passage: [
-          "Chiều buông, làn gió mát thổi qua rặng tre đầu làng. Những cánh diều no gió chao nghiêng như lời chào tạm biệt mùa hè rực rỡ.",
-          "Xa xa, khói bếp lam chiều bảng lảng bên mái ngói, gợi cảm giác bình yên đến lạ."
-        ],
-        p1: [
-          { id: "p1q1", q: "Hình ảnh so sánh trong đoạn văn là gì?", opts: ["Cánh diều như lời chào", "Rặng tre như bức tường", "Chiều buông như dòng sông", "Nắng như mật ong"], ans: 0, exp: "'Những cánh diều no gió chao nghiêng như lời chào'." },
-          { id: "p1q2", q: "Thời điểm được miêu tả là lúc nào?", opts: ["Rạng sáng", "Giữa trưa", "Chiều buông", "Nửa đêm"], ans: 2, exp: "Mở đầu viết 'Chiều buông'." }
-        ],
-        p2: [
-          { id: "p2q1", q: "Từ 'no gió' mang sắc thái gì?", opts: ["Gợi tả sinh động", "Thuật ngữ khoa học", "Từ Hán Việt cổ", "Tiếng lóng"], ans: 0, exp: "'no gió' gợi hình ảnh cánh diều căng gió." },
-          { id: "p2q2", q: "Dấu phẩy trong câu ghép dùng để làm gì?", opts: ["Kết thúc đoạn văn", "Ngăn cách các vế câu", "Thay dấu chấm than", "Mở đầu lời thoại"], ans: 1, exp: "Ngăn cách các vế câu." }
-        ],
-        essayPrompt: "Tả cảnh đẹp quê hương hoặc mái trường em vào buổi sáng (khoảng 150–250 từ).",
-        outline: [
-          { t: "Mở bài", d: "Giới thiệu cảnh đẹp và thời điểm quan sát." },
-          { t: "Thân bài", d: "Tả bao quát rồi tả chi tiết âm thanh, màu sắc, hoạt động." },
-          { t: "Kết bài", d: "Cảm xúc gắn bó và mong muốn giữ gìn." }
-        ],
-        sampleText: "Mở bài: Buổi sáng trên quê hương em luôn mang vẻ đẹp thanh bình và tươi mới.\n\nThân bài: Ánh nắng sớm trải nhẹ trên cánh đồng lúa xanh mướt, làm những giọt sương lấp lánh. Xa xa, hàng cây rì rào trong gió, tiếng chim hót rộn ràng khắp xóm làng. Người dân bắt đầu ngày mới với nụ cười rạng rỡ.\n\nKết bài: Dù đi đâu xa, em vẫn luôn tự hào và yêu quý quê hương mình.",
-        keywords: ["quê hương", "trường", "nắng", "gió", "hàng cây", "sân", "buổi sáng", "yêu quý", "bình yên", "tươi đẹp"],
-        dialogueTitle: "Hội thoại: Ôn tập cuối năm",
-        dialogueText: "An: Bạn đã kiểm tra chính tả bài văn chưa? Hà: Mình đã rà soát dấu câu, viết hoa và đủ 3 đoạn rồi.",
-        p4: [
-          { id: "p4q1", q: "Hà đã kiểm tra nội dung nào?", opts: ["Dấu câu, viết hoa, 3 đoạn", "Chỉ đếm số trang", "Đổi sang tiếng Anh", "Xoá phần kết bài"], ans: 0, exp: "Hà rà soát dấu câu, viết hoa và đủ 3 đoạn." }
-        ]
-      }
-    ];
-
-    const FORBIDDEN_WORDS = ["thịt chó", "địt", "đụ", "vcl", "dm", "đm", "ngu", "óc chó", "khùng", "đồ điên"];
-    const STORAGE_KEYS = { history: "ipv_4parts_ext_history_v1", draft: "ipv_4parts_ext_draft_v1" };
-
-    let currentVariant = VARIANTS[0];
-    let currentTab = "p1";
-    let answers = { p1: {}, p2: {}, p4: {} };
-    let graded = false;
-
-    function countWords(text) {
-      const m = text.trim().match(/[\p{L}\p{N}_-]+/gu);
-      return m ? m.length : 0;
-    }
-    function getParagraphs(text) {
-      return text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    }
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    function renderMcqGroup(containerId, partKey, list) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = list.map((item, idx) => `
-        <div class="q-item">
-          <div class="q-title">Câu ${idx + 1}: ${escapeHtml(item.q)}</div>
-          <div class="opts">
-            ${item.opts.map((opt, oi) => {
-              let cls = "opt";
-              if (graded) {
-                if (oi === item.ans) cls += " correct";
-                else if (answers[partKey][item.id] === oi) cls += " wrong";
-              }
-              const checked = answers[partKey][item.id] === oi ? "checked" : "";
-              return `<label class="${cls}">
-                <input type="radio" name="${partKey}_${item.id}" ${checked} ${graded ? "disabled" : ""} onchange="setMcq('${partKey}','${item.id}',${oi})" />
-                <span>${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</span>
-              </label>`;
-            }).join("")}
-          </div>
-          ${graded ? `<div class="exp">Giải thích: ${escapeHtml(item.exp)}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    window.setMcq = (partKey, qid, oi) => { answers[partKey][qid] = oi; saveDraft(); };
-
-    function renderVariant() {
-      document.getElementById("readingPassage").innerHTML = currentVariant.passage.map(p => `<p>${escapeHtml(p)}</p>`).join("");
-      document.getElementById("essayPrompt").textContent = currentVariant.essayPrompt;
-      document.getElementById("outlineGrid").innerHTML = currentVariant.outline.map(o => `
-        <div class="outline-box"><strong>${escapeHtml(o.t)}</strong>${escapeHtml(o.d)}</div>
-      `).join("");
-      document.getElementById("audioScriptTitle").textContent = currentVariant.dialogueTitle;
-      document.getElementById("audioScriptText").textContent = currentVariant.dialogueText;
-      renderMcqGroup("p1Questions", "p1", currentVariant.p1);
-      renderMcqGroup("p2Questions", "p2", currentVariant.p2);
-      renderMcqGroup("p4Questions", "p4", currentVariant.p4);
-      updateEssayMetrics();
-    }
-
-    function gradeEssayStrict(rawText, keywords) {
-      const text = rawText.trim();
-      const norm = text.toLowerCase().replace(/\s+/g, " ").trim();
-      const words = countWords(text);
-      const paras = getParagraphs(text);
-      const reasons = [];
-
-      if (!text || words === 0) {
-        return { score10: 0, scorePart: 0, words: 0, paras: 0, breakdown: { content: 0, structure: 0, vocabulary: 0, spelling: 0 }, reasons: ["Chưa có bài tập làm văn."] };
-      }
-      const hasForbidden = FORBIDDEN_WORDS.some(w => norm.includes(w));
-      if (hasForbidden) reasons.push("Có từ ngữ không phù hợp / vi phạm chuẩn mực.");
-
-      const matched = keywords.filter(k => norm.includes(k));
-      let content = Math.min(3, Number(((matched.length / 3) * 3).toFixed(1)));
-      if (matched.length === 0) { content = 0; reasons.push("Lạc đề: thiếu từ khóa bám sát đề bài."); }
-
-      let structure = paras.length >= 3 ? 2 : paras.length === 2 ? 1.2 : words >= 80 ? 0.5 : 0;
-      if (structure < 1.5) reasons.push("Bố cục chưa rõ 3 đoạn (Mở - Thân - Kết).");
-
-      const tokens = norm.match(/[\p{L}\p{N}_-]+/gu) || [];
-      const diversity = new Set(tokens).size / Math.max(tokens.length, 1);
-      let vocabulary = words < 30 ? 0.3 : Math.min(2, Number((diversity * 3.1).toFixed(1)));
-
-      const sentences = text.split(/[.!?…]+/).map(s => s.trim()).filter(Boolean);
-      const capCount = sentences.filter(s => /^[A-ZÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬĐÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ]/.test(s)).length;
-      const capRatio = sentences.length ? capCount / sentences.length : 0;
-      let spelling = Math.min(3, Number((capRatio * 2.1 + (words >= 100 ? 0.9 : 0)).toFixed(1)));
-      if (words < 50) spelling = Math.min(spelling, 1);
-
-      let score10 = content + structure + vocabulary + spelling;
-      if (words < 150) {
-        reasons.push(`Bài quá ngắn (${words}/150 từ tối thiểu).`);
-        score10 = Math.min(score10 * Math.max(0.15, words / 150), 4.5);
-      } else if (words > 250) {
-        reasons.push(`Vượt quá 250 từ (${words} từ).`);
-        score10 = Math.max(0, score10 - 1);
-      }
-      if (matched.length === 0 || hasForbidden) {
-        score10 = hasForbidden ? 0 : Math.min(score10, 1);
-        content = 0; vocabulary = Math.min(vocabulary, 0.5); spelling = hasForbidden ? 0 : Math.min(spelling, 0.5);
-      }
-      score10 = Number(Math.max(0, Math.min(10, score10)).toFixed(1));
-      const scorePart = Number(((score10 / 10) * 3.5).toFixed(2));
-      return { score10, scorePart, words, paras: paras.length, breakdown: { content, structure, vocabulary, spelling }, reasons };
-    }
-
-    function scoreMcqPart(partKey, list, maxPts) {
-      let ok = 0;
-      for (const q of list) if (answers[partKey][q.id] === q.ans) ok++;
-      return { ok, total: list.length, pts: Number(((ok / Math.max(list.length, 1)) * maxPts).toFixed(2)) };
-    }
-
-    function updateEssayMetrics() {
-      const text = document.getElementById("essayInput").value;
-      const words = countWords(text), paras = getParagraphs(text);
-      document.getElementById("wordCount").textContent = words;
-      document.getElementById("paraCount").textContent = paras;
-      const st = document.getElementById("lengthStatus");
-      if (words >= 150 && words <= 250) { st.textContent = "Đạt 150–250 từ"; st.className = "ok"; }
-      else { st.textContent = "Cần 150–250 từ"; st.className = "warn"; }
-      saveDraft();
-    }
-
-    function saveDraft() {
-      localStorage.setItem(STORAGE_KEYS.draft, JSON.stringify({
-        variantId: currentVariant.id,
-        student: document.getElementById("studentName").value,
-        classCode: document.getElementById("classCode").value,
-        essay: document.getElementById("essayInput").value,
-        answers
+    // Hoa rơi + Pháo hoa Tết
+    (() => {
+      const c = document.getElementById("tetCanvas"), ctx = c.getContext("2d");
+      let petalOn = true;
+      const petals = Array.from({ length: 55 }, () => ({
+        x: Math.random(), y: Math.random(), r: 3 + Math.random() * 4,
+        vy: 0.001 + Math.random() * 0.002, vx: (Math.random() - 0.5) * 0.0015,
+        color: Math.random() > 0.45 ? "#fbbf24" : "#fda4af"
       }));
-      document.getElementById("draftStatus").textContent = "Đã lưu";
+      const sparks = [];
+      window.launchFirework = () => {
+        const cx = (0.2 + Math.random() * 0.6) * c.width;
+        const cy = (0.15 + Math.random() * 0.35) * c.height;
+        const palette = ["#fde047", "#fb7185", "#38bdf8", "#f97316", "#a78bfa"];
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 2 + Math.random() * 4.5;
+          sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: palette[i % palette.length] });
+        }
+      };
+      function resize() { c.width = innerWidth; c.height = innerHeight; }
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        if (petalOn) {
+          for (const p of petals) {
+            p.y += p.vy; p.x += p.vx + Math.sin(p.y * 22) * 0.0008;
+            if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+            ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x * c.width, p.y * c.height, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.022;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(draw);
+      }
+      addEventListener("resize", resize); resize(); draw();
+      document.getElementById("btnPetal").addEventListener("click", (e) => {
+        petalOn = !petalOn; e.target.textContent = petalOn ? "🌼 Hoa rơi: Bật" : "🌼 Hoa rơi: Tắt";
+      });
+      document.getElementById("btnFirework").addEventListener("click", () => {
+        window.launchFirework(); setTimeout(window.launchFirework, 260);
+      });
+    })();
+
+    // Nhạc Tết Thật (Audio MP3/CDN/File + Offline Synth Fallback)
+    (() => {
+      const audio = document.getElementById("tetAudio");
+      const sel = document.getElementById("trackSelect");
+      const fileInp = document.getElementById("audioFileInput");
+      const vol = document.getElementById("volSlider");
+      const status = document.getElementById("musicStatus");
+      let synthCtx = null, synthId = null, mode = "stopped";
+      const MEL = [523.25,659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,0,440,523.25,659.25,587.33,523.25,0];
+      let step = 0;
+
+      function stopSynth() { if (synthId) { clearInterval(synthId); synthId = null; } }
+      function startSynth() {
+        stopSynth();
+        synthCtx = synthCtx || new (AudioContext || webkitAudioContext)();
+        synthId = setInterval(() => {
+          const f = MEL[step++ % MEL.length]; if (!f) return;
+          const o = synthCtx.createOscillator(), g = synthCtx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.value = Math.max(0.005, Number(vol.value) * 0.08);
+          o.connect(g); g.connect(synthCtx.destination); o.start(); o.stop(synthCtx.currentTime + 0.24);
+        }, 290);
+      }
+
+      fileInp.addEventListener("change", () => {
+        const f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        audio.src = URL.createObjectURL(f);
+        sel.value = "custom";
+        status.textContent = "Đã nạp file: " + f.name;
+      });
+
+      vol.addEventListener("input", () => { audio.volume = Number(vol.value); });
+
+      document.getElementById("btnPlayAudio").addEventListener("click", async () => {
+        const v = sel.value;
+        if (v === "synth_spring") {
+          mode = "synth"; audio.pause(); startSynth();
+          status.textContent = "Đang phát: Nhạc Xuân Synth (Offline)";
+          return;
+        }
+        if (v !== "custom" && v !== "synth_spring") { audio.src = v; }
+        if (!audio.src) { status.textContent = "Hãy chọn file MP3 hoặc chuyển sang Synth Offline."; return; }
+        stopSynth(); mode = "audio"; audio.volume = Number(vol.value);
+        try {
+          await audio.play();
+          status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+        } catch {
+          mode = "synth"; startSynth();
+          status.textContent = "CDN bị chặn/offline → Tự chuyển Nhạc Xuân Synth";
+        }
+      });
+
+      document.getElementById("btnStopAudio").addEventListener("click", () => {
+        mode = "stopped"; stopSynth(); audio.pause();
+        status.textContent = "Đã dừng nhạc.";
+      });
+
+      // Tự mồi phát nhạc ở cú chạm/click đầu tiên nếu trình duyệt chặn autoplay
+      const autoUnlockAudio = () => {
+        if (mode === "stopped") {
+          const v = sel.value;
+          if (v === "synth_spring") {
+            mode = "synth"; audio.pause(); startSynth();
+            status.textContent = "Đang phát: Nhạc Xuân Synth (Offline)";
+          } else if (audio.src) {
+            mode = "audio"; audio.volume = Number(vol.value);
+            audio.play().then(() => {
+              status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+            }).catch(() => {
+              mode = "synth"; startSynth();
+              status.textContent = "Không tìm thấy MP3 → Đã bật Nhạc Xuân Synth";
+            });
+          }
+        }
+        document.removeEventListener("pointerdown", autoUnlockAudio);
+        document.removeEventListener("keydown", autoUnlockAudio);
+      };
+      document.addEventListener("pointerdown", autoUnlockAudio, { once: true });
+      document.addEventListener("keydown", autoUnlockAudio, { once: true });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const v = sel.value;
+        if (v !== "synth_spring" && audio.src) {
+          audio.volume = Number(vol.value);
+          audio.play().then(() => {
+            mode = "audio";
+            status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+          }).catch(() => {
+            status.textContent = "Chạm bất kỳ đâu trên trang (hoặc bấm ▶ Phát) để mở nhạc Tết";
+          });
+        }
+      });
+
+    })();
+
+    // 8 Đề × 30 Câu = 240 câu phân hóa rõ rệt
+    const DECK_META = {
+      1: { name: "Đề 1 • Khai Xuân", desc: "Số thập phân, tìm x, diện tích tam giác & hình thang" },
+      2: { name: "Đề 2 • Hội Hoa Xuân", desc: "Thể tích hình hộp/lập phương, đổi đơn vị, chuyển động" },
+      3: { name: "Đề 3 • Ẩn • Lì Xì & Lãi Suất", desc: "Giảm giá kép, tỉ số %, chia tỉ lệ tiền lì xì" },
+      4: { name: "Đề 4 • Ẩn • Mâm Ngũ Quả & Khối Hộp", desc: "Chu vi/diện tích hình tròn, diện tích xung quanh" },
+      5: { name: "Đề 5 • Ẩn • Chuyến Xe Về Tết", desc: "Ngược chiều, cùng chiều, ca nô xuôi/ngược dòng" },
+      6: { name: "Đề 6 • Ẩn • Câu Đối & Trung Bình", desc: "Trung bình cộng có điều kiện, phân số & thập phân" },
+      7: { name: "Đề 7 • Ẩn • Bản Đồ Du Xuân", desc: "Tỉ lệ bản đồ, quy đổi thời gian, ước lượng thực tế" },
+      8: { name: "Đề 8 • Ẩn • Trạng Nguyên Tết", desc: "Tổng hợp suy luận nâng cao vòng phường/xã" }
+    };
+    const TOPICS = ["Số thập phân", "Tỉ số %", "Hình học", "Chuyển động"];
+
+    function buildDeck30(deckId) {
+      const qs = [];
+      for (let i = 0; i < 30; i++) {
+        const topic = TOPICS[i % 4];
+        const idx = i + 1;
+        const isFill = i % 5 === 4; // 6 câu điền đáp án / đề
+        if (topic === "Số thập phân") {
+          const x = Number((2.5 + deckId * 0.75 + i * 0.35).toFixed(2));
+          const b = Number((4.2 + i * 0.5).toFixed(2));
+          const sum = Number((x + b).toFixed(2));
+          const mode = (deckId + i) % 3;
+          if (mode === 0) {
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Tìm x biết: x + ${b} = ${sum} (nếu điền số, ghi giá trị của x):`,
+              opts: [String(x), String((x + 1.2).toFixed(2)), String((sum + b).toFixed(2)), String((x - 0.4).toFixed(2))],
+              ans: 0, answerText: String(x), exp: `x = ${sum} - ${b} = ${x}.` });
+          } else if (mode === 1) {
+            const p = Number((1.5 + deckId * 0.2).toFixed(1));
+            const res = Number((b * p).toFixed(2));
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Một hộp mứt nặng ${b} kg. ${p} hộp mứt như vậy nặng bao nhiêu kg?`,
+              opts: [`${res} kg`, `${(res + 0.8).toFixed(2)} kg`, `${(b + p).toFixed(2)} kg`, `${(res - 0.5).toFixed(2)} kg`],
+              ans: 0, answerText: String(res), exp: `Khối lượng = ${b} × ${p} = ${res} kg.` });
+          } else {
+            const diff = Number((sum - x).toFixed(2));
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Giá trị của biểu thức ${sum} - ${x} : 1 là bao nhiêu?`,
+              opts: [String(diff), String((diff + 2.5).toFixed(2)), String((diff - 1.5).toFixed(2)), String(sum)],
+              ans: 0, answerText: String(diff), exp: `Thực hiện phép chia trước rồi trừ: ${sum} - ${x} = ${diff}.` });
+          }
+        } else if (topic === "Tỉ số %") {
+          const price = (20 + deckId * 10 + i * 5) * 1000;
+          const off = 10 + ((deckId * 5 + i * 3) % 30);
+          const pay = price * (100 - off) / 100;
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: `Áo dài Tết giá ${price.toLocaleString("vi-VN")}đ được giảm ${off}%. Giá sau giảm (đồng)?`,
+            opts: [String(pay), String(price - off * 1000), String(pay + 15000), String(price * off / 100)],
+            ans: 0, answerText: String(pay), exp: `Tiền giảm = ${price} × ${off}% = ${price - pay}đ → Còn ${pay}đ.` });
+        } else if (topic === "Hình học") {
+          const a = 4 + ((deckId * 2 + i) % 8);
+          const b = a + 3;
+          const h = 3 + ((deckId + i) % 5);
+          const isTrap = i % 2 === 0;
+          const area = isTrap ? ((a + b) * h) / 2 : (a * h) / 2;
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: isTrap
+              ? `Hình thang có đáy ${a} cm, ${b} cm và chiều cao ${h} cm. Diện tích (cm²)?`
+              : `Tam giác có đáy ${a} cm, chiều cao ${h} cm. Diện tích (cm²)?`,
+            opts: [`${area} cm²`, `${area * 2} cm²`, `${area + h} cm²`, `${Math.max(1, area - 3)} cm²`],
+            ans: 0, answerText: String(area),
+            exp: isTrap ? `S = (a + b) × h : 2 = (${a} + ${b}) × ${h} : 2 = ${area} cm².` : `S = a × h : 2 = ${a} × ${h} : 2 = ${area} cm².` });
+        } else {
+          const v1 = 38 + deckId * 3 + (i % 9);
+          const v2 = 12 + (deckId % 5) + (i % 6);
+          const t = 1.5 + ((deckId + i) % 4) * 0.5;
+          const sameDir = i % 2 === 0;
+          const dist = Number(((sameDir ? (v1 - v2) : (v1 + v2)) * t).toFixed(1));
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: sameDir
+              ? `Hai xe đi cùng chiều (${v1} km/h và ${v2} km/h). Sau ${t} giờ, khoảng cách hai xe thay đổi (km)?`
+              : `Hai xe đi ngược chiều (${v1} km/h và ${v2} km/h). Sau ${t} giờ, tổng quãng đường đi được (km)?`,
+            opts: [`${dist} km`, `${(dist + 12).toFixed(1)} km`, `${(v1 + v2).toFixed(1)} km`, `${Math.max(5, dist - 8).toFixed(1)} km`],
+            ans: 0, answerText: String(dist),
+            exp: sameDir ? `Hiệu vận tốc = ${v1 - v2} km/h → ${dist} km.` : `Tổng vận tốc = ${v1 + v2} km/h → ${dist} km.` });
+        }
+      }
+      return qs;
     }
 
-    // Casio 90s
-    const casio90s = (() => {
-      const PRESETS = {
-        chill: { bpm: 92, chords: [[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,349.23],[196,246.94,293.66,329.63]], lead: [523.25,659.25,587.33,493.88,440,523.25,392,440], leadType: "square", padType: "triangle", padGain: 0.045, leadGain: 0.022 },
-        bossa: { bpm: 108, chords: [[293.66,349.23,440,523.25],[220,261.63,329.63,493.88],[196,246.94,293.66,392],[261.63,329.63,392,493.88]], lead: [587.33,0,523.25,440,493.88,0,392,440], leadType: "triangle", padType: "sine", padGain: 0.05, leadGain: 0.04 },
-        ballad: { bpm: 76, chords: [[261.63,329.63,392],[196,246.94,392],[220,261.63,329.63],[174.61,220,261.63]], lead: [659.25,587.33,523.25,0,493.88,440,392,0], leadType: "sine", padType: "triangle", padGain: 0.055, leadGain: 0.045 },
-        synthpop: { bpm: 122, chords: [[220,261.63,329.63,392],[174.61,220,261.63,349.23],[261.63,329.63,392,493.88],[196,246.94,293.66,392]], lead: [440,523.25,659.25,523.25,587.33,659.25,783.99,659.25], leadType: "sawtooth", padType: "square", padGain: 0.016, leadGain: 0.02 }
-      };
-      let ctx = null, timer = null, isPlaying = false, step = 0, preset = "chill", vol = 0.55;
-      function tone(freq, type, dur, peak) {
-        if (!freq || !ctx) return;
-        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * vol), now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.03);
+    let currentDeckId = 1, isQuick = false, questions = [], partFilter = "all", onlyFlag = false;
+    let page = 1; const PER_PAGE = 6;
+    let ansMap = {}, fillMap = {}, flags = new Set(), graded = false;
+    const HKEY = "ipt_tet_full_240q_hist_v1";
+
+    function goLobby() { document.getElementById("viewExam").hidden = true; document.getElementById("viewLobby").hidden = false; renderHist(); }
+    window.goLobby = goLobby;
+
+    function openDeck(deckId, autoStart = false) {
+      currentDeckId = deckId; isQuick = false;
+      questions = buildDeck30(deckId);
+      resetState();
+      document.getElementById("examTitle").textContent = DECK_META[deckId].name;
+      document.getElementById("examSub").textContent = `${DECK_META[deckId].desc} • 30 câu phân hóa`;
+      document.getElementById("viewLobby").hidden = true; document.getElementById("viewExam").hidden = false;
+      if (autoStart && !timerId) startTimer();
+      renderStage();
+    }
+    window.openDeck = openDeck;
+
+    function openQuick15() {
+      isQuick = true;
+      const pool = [1,2,3,4,5,6,7,8].flatMap(d => buildDeck30(d));
+      questions = pool.sort(() => Math.random() - 0.5).slice(0, 15).map((q, i) => ({ ...q, id: `q15-${i}` }));
+      resetState();
+      document.getElementById("examTitle").textContent = "⚡ Luyện nhanh (15 câu xoay vòng)";
+      document.getElementById("examSub").textContent = "Trộn ngẫu nhiên từ 240 câu của 8 đề";
+      document.getElementById("viewLobby").hidden = true; document.getElementById("viewExam").hidden = false;
+      renderStage();
+    }
+    window.openQuick15 = openQuick15;
+
+    function resetState() {
+      ansMap = {}; fillMap = {}; flags = new Set(); graded = false;
+      partFilter = "all"; onlyFlag = false; page = 1;
+      document.getElementById("btnOnlyFlag").textContent = "Chỉ xem đã lưu: Tắt";
+      document.getElementById("summaryBox").hidden = true;
+      document.querySelectorAll(".part-btn").forEach(b => b.classList.toggle("active", b.dataset.part === "all"));
+      updateKpi();
+    }
+
+    function isAnswered(q) {
+      return q.kind === "fill" ? (fillMap[q.id] || "").trim() !== "" : ansMap[q.id] !== undefined;
+    }
+
+    function updateKpi() {
+      const done = questions.filter(isAnswered).length;
+      document.getElementById("doneKpi").textContent = `${done}/${questions.length}`;
+      document.getElementById("flagKpi").textContent = `${flags.size} câu`;
+      renderJumpGrid();
+    }
+
+    function renderJumpGrid() {
+      document.getElementById("jumpGrid").innerHTML = questions.map((q, i) => {
+        const cls = ["j-btn"];
+        if (isAnswered(q)) cls.push("done");
+        if (flags.has(q.id)) cls.push("flag");
+        return `<button class="${cls.join(" ")}" type="button" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+    window.jumpTo = (idx) => {
+      partFilter = "all"; onlyFlag = false;
+      document.querySelectorAll(".part-btn").forEach(b => b.classList.toggle("active", b.dataset.part === "all"));
+      page = Math.floor(idx / PER_PAGE) + 1;
+      renderStage();
+    };
+
+    function filteredQuestions() {
+      return questions.filter(q => {
+        if (partFilter !== "all" && q.topic !== partFilter) return false;
+        if (onlyFlag) return flags.has(q.id);
+        return true;
+      });
+    }
+
+    function renderStage() {
+      const list = filteredQuestions();
+      const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      page = Math.min(page, totalPages);
+      const slice = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+      document.getElementById("pageLabel").textContent = `Trang ${page}/${totalPages} (${list.length} câu)`;
+
+      document.getElementById("qContainer").innerHTML = slice.map((q) => {
+        const idx = questions.findIndex(x => x.id === q.id) + 1;
+        const fl = flags.has(q.id);
+        let body = "";
+        if (q.kind === "fill") {
+          const val = fillMap[q.id] || "";
+          const ok = graded && val.trim().replace(",", ".") === q.answerText;
+          body = `<div class="fill-row">
+            <input class="fill-input" type="text" value="${val}" ${graded ? "disabled" : ""} placeholder="Nhập đáp án số..." oninput="pickFill('${q.id}',this.value)" />
+            ${graded ? `<span style="font-weight:800;color:${ok ? "var(--ok)" : "var(--bad)"}">${ok ? "✅ Đúng" : "❌ Đáp án: " + q.answerText}</span>` : ""}
+          </div>`;
+        } else {
+          body = `<div class="opts">
+            ${q.opts.map((o, oi) => {
+              let cls = "opt";
+              if (graded) { if (oi === q.ans) cls += " correct"; else if (ansMap[q.id] === oi) cls += " wrong"; }
+              return `<label class="${cls}"><input type="radio" name="${q.id}" ${ansMap[q.id] === oi ? "checked" : ""} ${graded ? "disabled" : ""} onchange="pickMcq('${q.id}',${oi})" /> ${String.fromCharCode(65+oi)}. ${o}</label>`;
+            }).join("")}
+          </div>`;
+        }
+        return `<div class="q-card">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+            <span class="badge">${q.topic} • ${q.kind === "fill" ? "Điền số" : "Trắc nghiệm"}</span>
+            <button class="ghost small" type="button" onclick="toggleFlag('${q.id}')">${fl ? "★ Đã lưu" : "☆ Lưu"}</button>
+          </div>
+          <div class="q-title">Câu ${idx}: ${q.q}</div>
+          ${body}
+          ${graded ? `<div class="exp">Giải thích: ${q.exp}</div>` : ""}
+        </div>`;
+      }).join("") || `<div style="color:var(--muted);">Không có câu phù hợp bộ lọc.</div>`;
+      renderJumpGrid();
+    }
+    window.pickMcq = (id, oi) => { ansMap[id] = oi; updateKpi(); };
+    window.pickFill = (id, v) => { fillMap[id] = v; updateKpi(); };
+    window.toggleFlag = (id) => { if (flags.has(id)) flags.delete(id); else flags.add(id); updateKpi(); renderStage(); };
+
+    document.getElementById("hiddenGrid").innerHTML = [3,4,5,6,7,8].map(id => `
+      <div class="deck-box hidden-box">
+        <div>
+          <span class="badge">ĐỀ ẨN ${id} • 30 CÂU</span>
+          <h3>🔒 ${DECK_META[id].name}</h3>
+          <p>${DECK_META[id].desc}</p>
+        </div>
+        <button class="ghost" type="button" onclick="openDeck(${id})">Mở Đề ${id} →</button>
+      </div>
+    `).join("");
+
+    document.getElementById("btnToggleHidden").addEventListener("click", () => {
+      const w = document.getElementById("hiddenWrap"); w.hidden = !w.hidden;
+    });
+    document.getElementById("btnDrawHidden").addEventListener("click", () => {
+      openDeck([3,4,5,6,7,8][Math.floor(Math.random() * 6)], true);
+    });
+    document.getElementById("btnBackLobby").addEventListener("click", goLobby);
+    document.getElementById("btnOnlyFlag").addEventListener("click", (e) => {
+      onlyFlag = !onlyFlag; page = 1;
+      e.target.textContent = onlyFlag ? "Chỉ xem đã lưu: Bật" : "Chỉ xem đã lưu: Tắt";
+      renderStage();
+    });
+    document.getElementById("btnResetDeck").addEventListener("click", () => isQuick ? openQuick15() : openDeck(currentDeckId));
+    document.querySelectorAll(".part-btn").forEach(b => b.addEventListener("click", () => {
+      partFilter = b.dataset.part; page = 1;
+      document.querySelectorAll(".part-btn").forEach(x => x.classList.toggle("active", x === b));
+      renderStage();
+    }));
+    document.getElementById("btnPrevPage").addEventListener("click", () => { if (page > 1) { page--; renderStage(); } });
+    document.getElementById("btnNextPage").addEventListener("click", () => {
+      const maxP = Math.max(1, Math.ceil(filteredQuestions().length / PER_PAGE));
+      if (page < maxP) { page++; renderStage(); }
+    });
+
+    function submitExam() {
+      let ok = 0; const byTopic = {};
+      for (const q of questions) {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { ok: 0, tot: 0 };
+        byTopic[q.topic].tot++;
+        const hit = q.kind === "fill" ? (fillMap[q.id] || "").trim().replace(",", ".") === q.answerText : ansMap[q.id] === q.ans;
+        if (hit) { ok++; byTopic[q.topic].ok++; }
       }
-      function tick() {
-        const p = PRESETS[preset], bar = Math.floor(step / 8) % p.chords.length, i = step % 8, chord = p.chords[bar];
-        if (i === 0 || (preset === "bossa" && i === 3)) chord.forEach(f => tone(f, p.padType, 0.95, p.padGain));
-        if (i % 2 === 0) tone(chord[0] / 2, "sine", 0.35, 0.085);
-        tone(p.lead[(bar * 2 + i) % p.lead.length], p.leadType, 0.24, p.leadGain);
-        step++;
-      }
-      function restart() { clearInterval(timer); timer = setInterval(tick, Math.round((60 / PRESETS[preset].bpm / 2) * 1000)); }
-      return {
-        toggle() {
-          if (isPlaying) { clearInterval(timer); timer = null; isPlaying = false; return false; }
-          ctx = ctx || new (AudioContext || webkitAudioContext)();
-          if (ctx.state === "suspended") ctx.resume();
-          isPlaying = true; tick(); restart(); return true;
-        },
-        setPreset(p) { if (PRESETS[p]) { preset = p; if (isPlaying) restart(); } },
-        setVolume(v) { vol = Number(v) || 0; }
-      };
-    })();
+      const tot = questions.length, score = Number(((ok / tot) * 10).toFixed(1));
+      graded = true; renderStage();
+      if (score >= 8) { window.launchFirework(); setTimeout(window.launchFirework, 300); }
+      const box = document.getElementById("summaryBox"); box.hidden = false;
+      box.innerHTML = `
+        <strong>Kết quả IPT Tết: ${score}/10 điểm</strong> (${ok}/${tot} câu đúng)
+        <div class="topic-grid">
+          ${Object.entries(byTopic).map(([k, v]) => `<div class="t-box"><strong>${k}:</strong> ${v.ok}/${v.tot}</div>`).join("")}
+        </div>
+      `;
+      const hist = JSON.parse(localStorage.getItem(HKEY) || "[]");
+      hist.unshift({
+        student: (document.getElementById("studentName").value || "Học sinh IPT").trim(),
+        deck: isQuick ? "Luyện nhanh 15 câu" : DECK_META[currentDeckId].name,
+        ok, tot, score,
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem(HKEY, JSON.stringify(hist.slice(0, 60)));
+      renderHist();
+    }
+    document.getElementById("btnSubmitSide").addEventListener("click", submitExam);
 
     let remain = 1800, timerId = null;
     function renderTimer() {
       const m = String(Math.floor(remain / 60)).padStart(2, "0"), s = String(remain % 60).padStart(2, "0");
-      document.getElementById("timerText").textContent = `${m}:${s}`;
-      document.getElementById("timerBox").classList.toggle("low", remain <= 60);
+      const el = document.getElementById("timerVal");
+      el.textContent = `${m}:${s}`; el.classList.toggle("low", remain <= 120);
     }
-    function loadHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"); } catch { return []; } }
-    function saveHistory(list) { localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list)); }
-    function renderHistory() {
-      const list = loadHistory(), box = document.getElementById("historyList");
-      if (!list.length) { box.innerHTML = `<div class="empty">Chưa có bài chấm IPV nào được lưu.</div>`; return; }
-      box.innerHTML = list.map(x => `
-        <div class="history-item">
-          <div class="history-top"><span>${escapeHtml(x.student)} • ${escapeHtml(x.classCode)}</span><span>${x.total10}/10</span></div>
-          <div class="history-sub"><span>${escapeHtml(x.variantLabel)}</span><span>${x.time}</span></div>
-          <div class="history-sub"><span>ĐH ${x.p1} • LT ${x.p2} • TLV ${x.p3} • Nghe ${x.p4}</span></div>
-        </div>
-      `).join("");
+    function startTimer() {
+      if (timerId) return;
+      document.getElementById("btnTimerToggle").textContent = "Tạm dừng";
+      timerId = setInterval(() => { if (remain > 0) { remain--; renderTimer(); } else { clearInterval(timerId); timerId = null; submitExam(); } }, 1000);
     }
-
-    const vSel = document.getElementById("variantSelect");
-    VARIANTS.forEach(v => { const o = document.createElement("option"); o.value = v.id; o.textContent = v.label; vSel.appendChild(o); });
-
-    try {
-      const d = JSON.parse(localStorage.getItem(STORAGE_KEYS.draft) || "null");
-      if (d) {
-        currentVariant = VARIANTS.find(v => v.id === d.variantId) || VARIANTS[0];
-        vSel.value = currentVariant.id;
-        document.getElementById("studentName").value = d.student || "";
-        document.getElementById("classCode").value = d.classCode || "";
-        document.getElementById("essayInput").value = d.essay || "";
-        answers = d.answers || { p1: {}, p2: {}, p4: {} };
-      }
-    } catch {}
-
-    renderVariant(); renderTimer(); renderHistory();
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentTab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
-        document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `panel-${currentTab}`));
-      });
-    });
-
-    vSel.addEventListener("change", () => {
-      currentVariant = VARIANTS.find(v => v.id === vSel.value) || VARIANTS[0];
-      answers = { p1: {}, p2: {}, p4: {} }; graded = false;
-      document.getElementById("overallResult").hidden = true;
-      renderVariant();
-    });
-
-    document.getElementById("essayInput").addEventListener("input", updateEssayMetrics);
-    document.getElementById("studentName").addEventListener("input", saveDraft);
-    document.getElementById("classCode").addEventListener("input", saveDraft);
-    document.getElementById("btnInsertSample").addEventListener("click", () => {
-      document.getElementById("essayInput").value = currentVariant.sampleText;
-      updateEssayMetrics();
-    });
-    document.getElementById("btnClearEssay").addEventListener("click", () => {
-      document.getElementById("essayInput").value = ""; updateEssayMetrics();
-    });
-
-    document.getElementById("btnGradeAll").addEventListener("click", () => {
-      graded = true;
-      const r1 = scoreMcqPart("p1", currentVariant.p1, 2.5);
-      const r2 = scoreMcqPart("p2", currentVariant.p2, 2.5);
-      const r3 = gradeEssayStrict(document.getElementById("essayInput").value, currentVariant.keywords);
-      const r4 = scoreMcqPart("p4", currentVariant.p4, 1.5);
-      const total10 = Number((r1.pts + r2.pts + r3.scorePart + r4.pts).toFixed(1));
-
-      document.getElementById("tabScoreP1").textContent = `${r1.pts}/2,5`;
-      document.getElementById("tabScoreP2").textContent = `${r2.pts}/2,5`;
-      document.getElementById("tabScoreP3").textContent = `${r3.scorePart}/3,5 (TLV ${r3.score10}/10)`;
-      document.getElementById("tabScoreP4").textContent = `${r4.pts}/1,5`;
-      renderVariant();
-
-      const resBox = document.getElementById("overallResult");
-      resBox.hidden = false;
-      resBox.innerHTML = `
-        <div style="font-size:20px; font-weight:900; margin-bottom:8px;">Tổng kết IPV: ${total10}/10 điểm</div>
-        <div class="summary-grid">
-          <div class="box-stat">1. Đọc hiểu: <strong>${r1.pts}/2,5</strong> (${r1.ok}/${r1.total})</div>
-          <div class="box-stat">2. Luyện từ &amp; câu: <strong>${r2.pts}/2,5</strong> (${r2.ok}/${r2.total})</div>
-          <div class="box-stat">3. Tập làm văn: <strong>${r3.scorePart}/3,5</strong> (${r3.words} từ • ${r3.score10}/10)</div>
-          <div class="box-stat">4. Nghe &amp; Tổng hợp: <strong>${r4.pts}/1,5</strong> (${r4.ok}/${r4.total})</div>
-        </div>
-        <div class="rubric-bars">
-          <div class="r-cell">Nội dung: <strong>${r3.breakdown.content}/3</strong></div>
-          <div class="r-cell">Bố cục: <strong>${r3.breakdown.structure}/2</strong></div>
-          <div class="r-cell">Từ ngữ: <strong>${r3.breakdown.vocabulary}/2</strong></div>
-          <div class="r-cell">Chính tả: <strong>${r3.breakdown.spelling}/3</strong></div>
-        </div>
-        ${r3.reasons.length ? `<ul class="reasons">${r3.reasons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div class="ok" style="margin-top:8px;"><strong>Tập làm văn đạt chuẩn độ dài &amp; chủ đề.</strong></div>`}
-      `;
-
-      const list = loadHistory();
-      list.unshift({
-        student: (document.getElementById("studentName").value || "Học sinh IPV").trim(),
-        classCode: (document.getElementById("classCode").value || "HK1-D2A").trim(),
-        variantLabel: currentVariant.label,
-        p1: r1.pts, p2: r2.pts, p3: r3.scorePart, p4: r4.pts, total10,
-        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
-      });
-      saveHistory(list.slice(0, 60)); renderHistory();
-    });
-
-    document.getElementById("btnPlayDialogue").addEventListener("click", () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(currentVariant.dialogueText);
-        u.lang = "vi-VN"; u.pitch = 1.15; window.speechSynthesis.speak(u);
-      }
-    });
-    document.getElementById("btnStopDialogue").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
     document.getElementById("btnTimerToggle").addEventListener("click", (e) => {
-      if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "Tiếp tục đếm giờ"; }
-      else { timerId = setInterval(() => { if (remain > 0) { remain--; renderTimer(); } else { clearInterval(timerId); timerId = null; document.getElementById("btnGradeAll").click(); } }, 1000); e.target.textContent = "Tạm dừng"; }
+      if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "Tiếp tục"; }
+      else startTimer();
     });
-    document.getElementById("btnTimerReset").addEventListener("click", () => {
-      clearInterval(timerId); timerId = null; remain = 1800; renderTimer();
-      document.getElementById("btnTimerToggle").textContent = "Bắt đầu đếm giờ";
-    });
-    document.getElementById("btnClearHistory").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEYS.history); renderHistory(); });
-    document.getElementById("btnExportJson").addEventListener("click", () => {
+
+    function renderHist() {
+      const hist = JSON.parse(localStorage.getItem(HKEY) || "[]");
+      const best = hist.reduce((m, x) => x.score > m ? x.score : m, 0);
+      document.getElementById("bestScore").textContent = `${best.toFixed(1)} đ`;
+      document.getElementById("histGrid").innerHTML = hist.length ? hist.map(x => `
+        <div class="h-card"><div style="display:flex;justify-content:space-between;font-weight:800;"><span>${x.student}</span><span>${x.score}/10</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:4px;"><span>${x.deck}</span><span>${x.time}</span></div></div>
+      `).join("") : `<div style="color:var(--muted);font-size:13px;">Chưa có lịch sử làm bài.</div>`;
+    }
+    document.getElementById("btnClearHist").addEventListener("click", () => { localStorage.removeItem(HKEY); renderHist(); });
+    document.getElementById("btnExport").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(loadHistory(), null, 2)], { type: "application/json" }));
-      a.download = "ipv-tieng-viet-lop-5-mo-rong.json"; a.click();
+      a.href = URL.createObjectURL(new Blob([localStorage.getItem(HKEY) || "[]"], { type: "application/json" }));
+      a.download = "ipt-tet-240q-history.json"; a.click();
     });
-    const btnCasio = document.getElementById("btnCasioToggle");
-    btnCasio.addEventListener("click", () => { btnCasio.textContent = casio90s.toggle() ? "Tắt" : "Bật"; });
-    document.getElementById("presetSelect").addEventListener("change", (e) => casio90s.setPreset(e.target.value));
-    document.getElementById("volumeSlider").addEventListener("input", (e) => casio90s.setVolume(e.target.value));
+
+    renderTimer();
+    renderHist();
   </script>
 </body>
 </html>
