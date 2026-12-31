@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPE Lớp 5 - Vòng Phường/Xã (Update 5)</title>
+  <title>IPE Lớp 5 - Vòng Phường/Xã (Tết Edition)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
@@ -91,21 +91,56 @@
     }
     .bubble-anim { animation: bubbleFloat 5s ease-in-out infinite; }
     .fish-anim { animation: fishSwim 4.2s ease-in-out infinite; }
+  
+    /* Tet Edition visual layer (keeps all quiz/audio/match logic intact) */
+    body.tet-theme {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(246, 196, 83, 0.28), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(251, 113, 133, 0.22), transparent 48%),
+        linear-gradient(165deg, #3b0409 0%, #7a0c18 55%, #260307 100%) !important;
+    }
+    .tet-theme .sea-hud {
+      background: linear-gradient(180deg, #991b1b 0%, #b45309 100%) !important;
+      border: 2px solid #f6c453 !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+    .tet-theme .timer-frame {
+      background: linear-gradient(90deg, rgba(254,240,138,0.18), rgba(246,196,83,0.45), rgba(254,240,138,0.18)) !important;
+      border-top: 2px solid #fde68a !important;
+      border-bottom: 2px solid #fde68a !important;
+    }
+    .tet-theme .ipe-hero-card {
+      background: linear-gradient(135deg, rgba(122,12,24,0.96) 0%, rgba(168,21,36,0.94) 55%, rgba(120,53,15,0.95) 100%) !important;
+      border-color: #f6c453 !important;
+      color: #fef3c7 !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42) !important;
+    }
+    .tet-theme .ipe-hero-card .text-sky-800,
+    .tet-theme .ipe-hero-card .text-sky-900 { color: #fde68a !important; }
+    .tet-theme header.sticky {
+      background: rgba(255, 253, 247, 0.96) !important;
+      border-bottom-color: #f6c453 !important;
+    }
+    #tetPetalCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 5;
+    }
+
   </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 tet-theme">
+  <canvas id="tetPetalCanvas"></canvas>
   <header class="sticky top-0 z-30 bg-sky-50/90 backdrop-blur border-b border-sky-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 via-sky-600 to-teal-500 text-white font-black flex items-center justify-center shadow">
-          IPE
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-700 via-amber-600 to-yellow-500 text-amber-100 font-black flex items-center justify-center shadow border border-amber-300">
+          🧧
         </div>
         <div>
-          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">IPE Lớp 5 – Vòng Phường/Xã 🌊</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500">Luyện thi chuẩn cấu trúc • 🐢 Rùa biển &amp; 🎶 Âm nhạc</p>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">IPE Lớp 5 – Vòng Phường/Xã • Tết Edition 🌸</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">Luyện thi chuẩn cấu trúc • 🌸 Mai Đào Sum Vầy • 🎶 Âm nhạc</p>
         </div>
       </div>
-
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
         <a href="./ipt_toan_lop_5.html"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
@@ -126,7 +161,6 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
     <div class="mb-6 flex flex-col items-center justify-center text-center relative">
       <div class="ipe-hero-card relative inline-flex flex-wrap items-center justify-center gap-4 px-7 py-4 rounded-3xl border-2 border-sky-300/90 overflow-hidden">
@@ -142,12 +176,12 @@
         <div class="text-left space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-600 to-teal-500 text-white text-[10px] font-black tracking-wider uppercase shadow-sm">
-              🌊 OCEAN EDITION
+              🧧 TẾT EDITION
             </span>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-800">Huy hiệu IPE Biển Xanh • Grade 5</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-200">Huy hiệu Xuân Sum Vầy • Grade 5</span>
           </div>
           <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-sky-900 via-cyan-700 to-teal-700 bg-clip-text text-transparent">
-            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ 🐬🌊
+            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ 🌸🧧
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
             <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
@@ -166,7 +200,6 @@
         </div>
       </div>
     </div>
-
     <section id="homeScreen" class="space-y-6">
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div>
@@ -187,13 +220,11 @@
           </div>
         </div>
       </div>
-
       <div class="bg-gradient-to-br from-sky-100/90 via-cyan-50/90 to-teal-50/90 rounded-3xl p-5 border border-sky-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-sky-950">📚 Chọn bộ đề thi IPE Lớp 5</h2>
           <span class="text-xs font-semibold text-sky-700">50 Nghe • 50 Sắp xếp • 60 Điền từ (4 đáp án + chữ đầu) • 40 Phát âm</span>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button id="pack1Btn" type="button" onclick="selectPack('pack1')"
             class="text-left bg-white p-4 rounded-2xl border-2 border-sky-500 shadow-sm transition">
@@ -203,7 +234,6 @@
             </div>
             <p class="text-xs text-slate-600">50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm</p>
           </button>
-
           <button id="pack2Btn" type="button" onclick="selectPack('pack2')"
             class="text-left bg-white p-4 rounded-2xl border-2 border-sky-200 hover:border-sky-400 transition">
             <div class="flex items-center justify-between gap-2 mb-1">
@@ -212,7 +242,6 @@
             </div>
             <p class="text-xs text-slate-600">Đảo cấu trúc lựa chọn &amp; luyện phản xạ xoay vòng</p>
           </button>
-
           <button id="pronBtn" type="button" onclick="startPronunciationSet()"
             class="text-left bg-gradient-to-br from-sky-500 to-cyan-600 text-white p-4 rounded-2xl border-2 border-sky-300 shadow hover:brightness-105 transition">
             <div class="flex items-center justify-between gap-2 mb-1">
@@ -222,7 +251,6 @@
             <p class="text-xs text-sky-50">40 câu phân biệt phát âm khác nhau • Có loa nghe thử</p>
           </button>
         </div>
-
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-semibold text-sky-900">
           <span>🔗 Chuyển sang môn khác (Giữa HK2 &amp; Cuối HK2):</span>
           <div class="flex flex-wrap items-center gap-3">
@@ -237,7 +265,6 @@
           </div>
         </div>
       </div>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button type="button" onclick="startExam('full')"
           class="text-left bg-gradient-to-br from-sky-100 to-cyan-100 hover:from-sky-200/80 hover:to-cyan-200/80 border-2 border-sky-600 rounded-3xl p-5 transition flex items-start gap-4">
@@ -248,7 +275,6 @@
             <p class="text-xs text-slate-600 mt-1">Làm toàn bộ đề được xáo trộn, chấm điểm &amp; phân tích chi tiết.</p>
           </div>
         </button>
-
         <button type="button" onclick="startExam('quick')"
           class="text-left bg-gradient-to-br from-teal-50 to-emerald-100/80 hover:from-teal-100 hover:to-emerald-200/70 border-2 border-teal-500 rounded-3xl p-5 transition flex items-start gap-4">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-600 text-white flex items-center justify-center text-2xl shrink-0">⚡</div>
@@ -259,7 +285,6 @@
           </div>
         </button>
       </div>
-
       <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold text-slate-900">🐢 5 Bài tự luyện (50 đề • Mỗi bài 1 đề hiện, 9 đề ẩn) ✨</h2>
@@ -309,7 +334,6 @@
         </div>
       </div>
     </section>
-
     <section id="quizScreen" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div class="lg:col-span-3 sea-hud rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
@@ -319,7 +343,6 @@
           </div>
           <div id="hudStudent" class="text-sm font-bold text-sky-50 truncate max-w-full">🐢 Học sinh IPE</div>
         </div>
-
         <div class="lg:col-span-9 bg-white/95 rounded-3xl p-5 md:p-6 border-2 border-sky-200 shadow-lg space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -339,9 +362,7 @@
               </button>
             </div>
           </div>
-
           <div id="questionArea" class="space-y-4"></div>
-
           <div class="pt-2 flex items-center justify-between gap-3">
             <button type="button" onclick="prevQuestion()"
               class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
@@ -354,7 +375,6 @@
           </div>
         </div>
       </div>
-
       <div class="relative overflow-hidden rounded-3xl border-2 border-sky-300 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 h-28 shadow-inner">
         <div class="absolute left-3 top-2 text-3xl select-none">🌴☀️🌺</div>
         <div class="absolute right-4 top-2 text-3xl select-none">🦀⭐🐚🐬</div>
@@ -370,7 +390,6 @@
         <div class="wave-anim absolute -bottom-3 left-0 right-0 h-5 bg-cyan-400/45 rounded-t-full"></div>
       </div>
     </section>
-
     <section id="resultScreen" class="hidden bg-white rounded-3xl p-6 md:p-8 border border-indigo-100 shadow-lg space-y-5">
       <div class="text-center space-y-2">
         <div class="text-4xl">🏆🎉🐢</div>
@@ -386,7 +405,6 @@
       </div>
     </section>
   </main>
-
   <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-sky-200 space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-sky-700 flex items-center justify-center text-2xl">
@@ -406,9 +424,7 @@
       </div>
     </div>
   </div>
-
   <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl"></div>
-
   <script>
     const LISTEN_BASE = [
       ['Where are you from? I am from Da Nang.', ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], 'Da Nang'],
@@ -462,7 +478,6 @@
       ['The wind turbine produces clean power.', ['wind turbine', 'diesel generator', 'coal stove', 'gas lamp'], 'wind turbine'],
       ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']
     ];
-
     const FILL_BASE = [
       ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address', ['address', 'airport', 'animal', 'autumn']],
       ['I ___ breakfast at 6:30 every day.', 'ăn', 'eat', ['eat', 'earn', 'echo', 'edge']],
@@ -525,7 +540,6 @@
       ['The ___ flies airplanes.', 'phi công', 'pilot', ['pilot', 'piano', 'pirate', 'pizza']],
       ['Let’s ___ the beach after swimming.', 'dọn dẹp', 'clean', ['clean', 'clear', 'cliff', 'clock']]
     ];
-
     const ORDER_BASE = [
       [['often', 'She', 'to', 'goes', 'school', 'by', 'bike.'], 'She often goes to school by bike.'],
       [['is', 'What', 'your', 'address', 'home?'], 'What is your home address?'],
@@ -578,7 +592,6 @@
       [['bring', 'Remember', 'to', 'a', 'reusable', 'bag.'], 'Remember to bring a reusable bag.'],
       [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']
     ];
-
     const PRON_RAW = [
       [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
       [['ship', 'i'], ['fish', 'i'], ['milk', 'i'], ['bike', 'i'], 'bike'],
@@ -621,7 +634,6 @@
       [['sure', 's'], ['sugar', 's'], ['sun', 's'], ['ocean', 'c'], 'sun'],
       [['music', 's'], ['busy', 's'], ['easy', 's'], ['bus', 's'], 'bus']
     ];
-
     const PRONUNCIATION_BANK = PRON_RAW.map((entry, idx) => {
       const items = entry.slice(0, 4);
       const odd = entry[4];
@@ -643,7 +655,6 @@
         answer: odd
       };
     });
-
     const MATCH_PAIRS = [
       { id: 'umbrellas', word: 'umbrellas', art: '☂️🌂☂️', label: 'Umbrellas' },
       { id: 'santa', word: 'Santa Claus', art: '🎅🎄🎁', label: 'Santa Claus' },
@@ -658,7 +669,6 @@
       { id: 'postcard', word: 'send a postcard', art: '📮✉️🌍', label: 'Postcard' },
       { id: 'recycle', word: 'recycle bottles', art: '♻️🧴🌱', label: 'Recycle' }
     ];
-
     const PASSAGE_TEXT = 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.';
     const PASSAGE_BLANKS = [
       { num: 1, hint: 'làng / thị trấn', answer: 'village', choices: ['village', 'city', 'forest', 'school'] },
@@ -667,12 +677,10 @@
       { num: 4, hint: 'thuyền đánh cá', answer: 'fishing', choices: ['fishing', 'flying', 'sleeping', 'running'] },
       { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle', choices: ['gentle', 'noisy', 'angry', 'heavy'] }
     ];
-
     const HIDDEN_PACK_POOL = ['pack3', 'pack4', 'pack5', 'pack6'];
     let lastDrawnPack = null;
     const lastDailyDeckByRound = {};
     const savedBestScore = Number(localStorage.getItem('ipe_best_score') || '100');
-
     const state = {
       pack: 'pack1',
       drawnPack: 'pack3',
@@ -685,9 +693,7 @@
       timerId: null,
       bestScore: Number.isFinite(savedBestScore) && savedBestScore > 0 ? savedBestScore : 100
     };
-
     let matchState = { cards: [], selectedId: null, matchedPairs: new Set(), wrongIds: new Set(), pairCount: 6 };
-
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       if (!box) return;
@@ -696,7 +702,6 @@
       clearTimeout(box._t);
       box._t = setTimeout(() => box.classList.add('hidden'), 2400);
     }
-
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -705,13 +710,11 @@
       }
       return a;
     }
-
     function rotateArray(arr, offset) {
       if (!arr.length) return [];
       const k = ((offset % arr.length) + arr.length) % arr.length;
       return arr.map((_, i) => arr[(i + k) % arr.length]);
     }
-
     function drawDailyDeck(roundNum) {
       const prev = lastDailyDeckByRound[roundNum];
       let chosen = Math.floor(Math.random() * 10);
@@ -721,7 +724,6 @@
       lastDailyDeckByRound[roundNum] = chosen;
       return chosen;
     }
-
     function speakText(text) {
       const clean = String(text || '').trim();
       if (!clean || !('speechSynthesis' in window)) return;
@@ -733,12 +735,10 @@
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
-
     function speakCurrentQuestion() {
       const q = state.questions[state.currentIndex];
       if (q?.speak) speakText(q.speak);
     }
-
     let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null, bgmReverbBus = null;
     function ensureBgmBus() {
       if (!audioCtx) {
@@ -748,12 +748,10 @@
       if (!bgmMasterGain) {
         bgmMasterGain = audioCtx.createGain();
         bgmMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
-
         const masterLp = audioCtx.createBiquadFilter();
         masterLp.type = 'lowpass';
         masterLp.frequency.setValueAtTime(1600, audioCtx.currentTime);
         masterLp.Q.setValueAtTime(0.7, audioCtx.currentTime);
-
         const delay = audioCtx.createDelay(1.0);
         delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
         const fbGain = audioCtx.createGain();
@@ -763,7 +761,6 @@
         wetLp.frequency.setValueAtTime(950, audioCtx.currentTime);
         const wetGain = audioCtx.createGain();
         wetGain.gain.setValueAtTime(0.36, audioCtx.currentTime);
-
         bgmReverbBus = audioCtx.createGain();
         bgmReverbBus.gain.setValueAtTime(1, audioCtx.currentTime);
         bgmReverbBus.connect(masterLp);
@@ -773,17 +770,14 @@
         fbGain.connect(delay);
         wetLp.connect(wetGain);
         wetGain.connect(masterLp);
-
         masterLp.connect(bgmMasterGain);
         bgmMasterGain.connect(audioCtx.destination);
       }
       return bgmReverbBus;
     }
-
     function playPianoNote(freq, duration = 2.4, peakGain = 0.04, delay = 0) {
       if (!audioCtx || !bgmEnabled || !bgmReverbBus) return;
       const now = audioCtx.currentTime + delay;
-
       const osc1 = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
       osc1.type = 'sine';
@@ -791,33 +785,27 @@
       osc1.frequency.setValueAtTime(freq, now);
       osc2.frequency.setValueAtTime(freq * 2, now);
       osc2.detune.setValueAtTime(3.5, now);
-
       const g1 = audioCtx.createGain();
       const g2 = audioCtx.createGain();
       g1.gain.setValueAtTime(1.0, now);
       g2.gain.setValueAtTime(0.11, now);
-
       const noteLp = audioCtx.createBiquadFilter();
       noteLp.type = 'lowpass';
       noteLp.frequency.setValueAtTime(Math.min(2200, freq * 4.5), now);
       noteLp.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + Math.min(duration, 1.8));
-
       const env = audioCtx.createGain();
       env.gain.setValueAtTime(0.0001, now);
       env.gain.linearRampToValueAtTime(peakGain, now + 0.025);
       env.gain.exponentialRampToValueAtTime(peakGain * 0.38, now + 0.35);
       env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
       osc1.connect(g1).connect(noteLp);
       osc2.connect(g2).connect(noteLp);
       noteLp.connect(env).connect(bgmReverbBus);
-
       osc1.start(now);
       osc2.start(now);
       osc1.stop(now + duration + 0.08);
       osc2.stop(now + duration + 0.08);
     }
-
     function startBgm() {
       if (!bgmEnabled || bgmTimer) return;
       try {
@@ -845,23 +833,19 @@
         bgmTimer = setInterval(trigger, 3200);
       } catch (_) {}
     }
-
     function stopBgm() {
       if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     }
-
     function toggleBgm() {
       bgmEnabled = !bgmEnabled;
       document.getElementById('bgmToggleBtn').textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
       if (bgmEnabled) startBgm(); else stopBgm();
     }
-
     function getStudentLabel() {
       const name = (document.getElementById('studentNameInput')?.value || '').trim();
       const cls = (document.getElementById('studentClassInput')?.value || '').trim();
       return name ? (cls ? `${name} • ${cls}` : name) : 'Học sinh IPE';
     }
-
     function makeFillQuestion(entry, idx, tag) {
       const [q, hint, answer, choices] = entry;
       const firstLetter = String(answer || '').charAt(0).toUpperCase();
@@ -876,7 +860,6 @@
         answer
       };
     }
-
     function selectPack(slot) {
       const candidates = slot === 'pack1' ? ['pack3', 'pack4', 'pack5'] : ['pack4', 'pack5', 'pack6'];
       const filtered = candidates.filter(p => p !== lastDrawnPack);
@@ -884,13 +867,10 @@
       lastDrawnPack = chosen;
       state.pack = slot;
       state.drawnPack = chosen;
-
       document.getElementById('pack1Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack1' ? 'border-sky-500 shadow-sm' : 'border-sky-200 hover:border-sky-400'} transition`;
       document.getElementById('pack2Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack2' ? 'border-sky-500 shadow-sm' : 'border-sky-200 hover:border-sky-400'} transition`;
-
       startPackExam(slot, chosen);
     }
-
     const PACK_SLICES = {
       pack3: { tag: 'Gói A • Khởi động', lStart: 0, fStart: 0, oStart: 0, pStart: 0 },
       pack4: { tag: 'Gói B • Tăng tốc', lStart: 12, fStart: 15, oStart: 12, pStart: 4 },
@@ -903,22 +883,18 @@
       for (let i = 0; i < count; i++) out.push(arr[(start + i) % arr.length]);
       return out;
     }
-
     function startPackExam(slot, drawnPack) {
       startBgm();
       state.mode = 'exam';
       state.answers = {};
       state.currentIndex = 0;
       state.secondsLeft = 1800;
-
       const cfg = PACK_SLICES[drawnPack] || PACK_SLICES.pack3;
       const isMidterm = slot === 'pack1';
-
       const listenSrc = sliceByPack(LISTEN_BASE, cfg.lStart, 14);
       const fillSrc = sliceByPack(FILL_BASE, cfg.fStart, 16);
       const orderSrc = sliceByPack(ORDER_BASE, cfg.oStart, 14);
       const pronSrc = sliceByPack(PRONUNCIATION_BANK, cfg.pStart, 8);
-
       const pool = [];
       for (let i = 0; i < 50; i++) {
         const [speak, options, answer] = listenSrc[i % listenSrc.length];
@@ -936,23 +912,19 @@
         const opts = shuffle(p.options);
         pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
       }
-
       state.questions = isMidterm ? pool : shuffle(pool);
       beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (${state.questions.length} câu)`);
     }
-
     function startExam(kind) {
       startBgm();
       state.mode = 'exam';
       state.answers = {};
       state.currentIndex = 0;
       state.secondsLeft = kind === 'full' ? 1800 : 600;
-
       if (kind === 'full') {
         startPackExam(state.pack, state.drawnPack);
         return;
       }
-
       const pool = [];
       shuffle(LISTEN_BASE).slice(0, 5).forEach(([speak, options, answer], i) => pool.push({ id: i + 1, type: 'mcq', points: 10, prompt: '🎧 Nghe và chọn đáp án đúng:', speak, options: shuffle(options), answer }));
       shuffle(FILL_BASE).slice(0, 5).forEach((entry, i) => pool.push(makeFillQuestion(entry, i + 6, '')));
@@ -964,7 +936,6 @@
       state.questions = pool;
       beginQuizScreen('🔥 Luyện nhanh (20 câu)');
     }
-
     function startPronunciationSet() {
       startBgm();
       state.mode = 'pronunciation';
@@ -977,7 +948,6 @@
       });
       beginQuizScreen('🗣️ Bộ đề Phát âm (40 câu)');
     }
-
     function startDailyRound(num) {
       startBgm();
       state.mode = 'round';
@@ -987,7 +957,6 @@
       state.secondsLeft = 900;
       const deckIdx = drawDailyDeck(num);
       const deckTag = `Đề ${deckIdx + 1}/10`;
-
       if (num === 1) {
         state.questions = PASSAGE_BLANKS.map(b => ({
           id: b.num, type: 'passage2col', points: 20,
@@ -1007,7 +976,6 @@
       }
       beginQuizScreen(`🐢 Bài ${num} • ${deckTag}`);
     }
-
     function startMatchRound() {
       startBgm();
       state.mode = 'match';
@@ -1025,7 +993,6 @@
       state.questions = [{ id: 1, type: 'match', points: 100, prompt: `Match an English word/phrase with a relevant picture. (Đề ${deckIdx + 1}/10)`, answer: '6/6' }];
       beginQuizScreen(`🖼️ Bài 5 • Đề ${deckIdx + 1}/10`);
     }
-
     function selectMatchCard(uid) {
       const card = matchState.cards.find(c => c.uid === uid);
       if (!card || matchState.matchedPairs.has(card.pairId)) return;
@@ -1045,7 +1012,6 @@
       }
       renderQuestion();
     }
-
     function beginQuizScreen(badgeText) {
       document.getElementById('homeScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.add('hidden');
@@ -1061,7 +1027,6 @@
       }, 1000);
       renderQuestion();
     }
-
     function updateHud() {
       const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
       const s = String(state.secondsLeft % 60).padStart(2, '0');
@@ -1071,7 +1036,6 @@
       document.getElementById('hudScore').textContent = `🔒 Đã làm: ${done}/${total}`;
       document.getElementById('turtleRunner').style.left = `${Math.min(86, total ? ((state.currentIndex + 1) / total) * 80 + 8 : 10)}%`;
     }
-
     function renderPassageHtml(passageText, activeIndex) {
       let html = passageText;
       for (let i = 0; i < 5; i++) {
@@ -1082,14 +1046,12 @@
       }
       return html;
     }
-
     function renderQuestion() {
       const area = document.getElementById('questionArea');
       const speakBtn = document.getElementById('speakBtn');
       const q = state.questions[state.currentIndex];
       if (!q) return;
       updateHud();
-
       if (state.mode === 'match' || q.type === 'match') {
         speakBtn.classList.add('hidden');
         document.getElementById('quizProgressText').textContent = `Ghép cặp: ${matchState.matchedPairs.size}/${matchState.pairCount}`;
@@ -1104,12 +1066,10 @@
         });
         return;
       }
-
       document.getElementById('quizProgressText').textContent = `Câu ${state.currentIndex + 1}/${state.questions.length} • ${q.points || 10}đ`;
       speakBtn.classList.toggle('hidden', !q.speak);
       const saved = state.answers[state.currentIndex];
       let html = `<div class="text-base sm:text-lg font-extrabold text-slate-900">${q.prompt}</div>`;
-
       if (q.type === 'passage2col') {
         const filledCount = [0,1,2,3,4].filter(idx => String(state.answers[idx] || '').trim() !== '').length;
         html += `<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-sky-900">
@@ -1140,9 +1100,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${String(saved || '').toLowerCase() === String(opt).toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${opt}</span></button>`).join('') + `</div>
         <input id="fillAnswerInput" type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" placeholder="Hoặc gõ từ bắt đầu bằng ${startLetter}..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
       }
-
       area.innerHTML = html;
-
       area.querySelectorAll('[data-passage-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.currentIndex = Number(btn.getAttribute('data-passage-idx'));
@@ -1177,7 +1135,6 @@
         });
       }
     }
-
     function setAnswer(val) { state.answers[state.currentIndex] = val; updateHud(); renderQuestion(); }
     function addOrderWord(w) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.push(w); state.answers[state.currentIndex] = cur; renderQuestion(); }
     function removeOrderWord(i) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.splice(i, 1); state.answers[state.currentIndex] = cur; renderQuestion(); }
@@ -1190,7 +1147,6 @@
       document.getElementById('submitModal').classList.remove('hidden');
     }
     function closeSubmitModal() { document.getElementById('submitModal').classList.add('hidden'); }
-
     function submitExam() {
       closeSubmitModal();
       clearInterval(state.timerId);
@@ -1198,7 +1154,6 @@
       document.getElementById('quizScreen').classList.add('hidden');
       document.getElementById('resultScreen').classList.remove('hidden');
       const reviewList = document.getElementById('reviewList');
-
       if (state.mode === 'match') {
         const pts = Math.round((matchState.matchedPairs.size / matchState.pairCount) * 100);
         document.getElementById('resultSummary').textContent = `${getStudentLabel()} • Ghép đúng ${matchState.matchedPairs.size}/${matchState.pairCount} cặp • ${pts} điểm`;
@@ -1206,7 +1161,6 @@
         if (pts > state.bestScore) { state.bestScore = pts; localStorage.setItem('ipe_best_score', String(pts)); }
         return;
       }
-
       let score = 0, maxScore = 0, correct = 0;
       reviewList.innerHTML = state.questions.map((q, i) => {
         const pts = q.points || 10;
@@ -1226,7 +1180,6 @@
       const norm = Math.min(100, Math.round((score / Math.max(1, maxScore)) * 100));
       if (norm > state.bestScore) { state.bestScore = norm; localStorage.setItem('ipe_best_score', String(norm)); }
     }
-
     function goHome() {
       clearInterval(state.timerId);
       stopBgm();
@@ -1236,7 +1189,6 @@
       document.getElementById('homeScreen').classList.remove('hidden');
       document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
     }
-
     document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
   </script>
   <div class="pointer-events-none fixed bottom-0 left-0 right-0 z-10 overflow-hidden select-none">
@@ -1250,5 +1202,29 @@
       <path fill="rgba(20, 184, 166, 0.24)" d="M0,48 C300,15 600,75 900,42 C1150,18 1300,58 1440,46 L1440,80 L0,80 Z"/>
     </svg>
   </div>
+
+  <script>
+    (() => {
+      const c = document.getElementById('tetPetalCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const petals = Array.from({ length: 36 }, () => ({
+        x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 3.5,
+        vy: 0.0008 + Math.random() * 0.0014, vx: (Math.random() - 0.5) * 0.0012,
+        col: Math.random() > 0.45 ? '#fbbf24' : '#fda4af'
+      }));
+      function resize() { c.width = innerWidth; c.height = innerHeight; }
+      function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (const p of petals) {
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 18) * 0.0006;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+          ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x * c.width, p.y * c.height, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      addEventListener('resize', resize); resize(); draw();
+    })();
+  </script>
 </body>
 </html>
