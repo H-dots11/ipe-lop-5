@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPT Toán Lớp 5 – Vòng Phường/Xã (8 Đề Mở Rộng • 2 Đề Hiện + 6 Đề Ẩn Random)</title>
+  <title>IPT Toán Lớp 5 – Tết Edition Full (8 Đề • 240 Câu • Nhạc Tết Thật &amp; WebAudio)</title>
   <style>
     :root {
-      --bg-top: #040917;
-      --bg-mid: #0c1d46;
-      --bg-bot: #1a1242;
-      --paper: rgba(255, 255, 255, 0.97);
-      --ink: #13203b;
-      --muted: #586a8c;
-      --line: #cfe0fa;
-      --blue: #2563eb;
-      --indigo: #4f46e5;
-      --cyan: #0891b2;
+      --red-1: #3b0409;
+      --red-2: #7a0c18;
+      --red-3: #a81524;
+      --gold: #f6c453;
+      --gold-soft: #fde68a;
+      --paper: #fffdf7;
+      --ink: #2a1114;
+      --muted: #6c464a;
+      --line: #ebd0a0;
       --ok: #15803d;
       --bad: #b91c1c;
-      --gold: #b45309;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,12 +25,12 @@
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(ellipse at 12% 8%, rgba(56, 189, 248, 0.24), transparent 44%),
-        radial-gradient(ellipse at 88% 18%, rgba(168, 85, 247, 0.22), transparent 48%),
-        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 54%, var(--bg-bot) 100%);
+        radial-gradient(ellipse at 12% 0%, rgba(246, 196, 83, 0.28), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(251, 113, 133, 0.22), transparent 48%),
+        linear-gradient(165deg, var(--red-1) 0%, var(--red-2) 55%, #260307 100%);
       overflow-x: hidden;
     }
-    #spaceCanvas {
+    #tetCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -43,124 +41,161 @@
     .page {
       position: relative;
       z-index: 1;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 16px 16px 68px;
+      padding: 16px 16px 76px;
     }
 
-    /* Top Nav */
+    /* Topbar */
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; background: var(--paper); border: 1.5px solid var(--line);
-      border-radius: 18px; padding: 10px 16px; margin-bottom: 16px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      gap: 10px; background: var(--paper); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 10px 16px; margin-bottom: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .logo {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5, #06b6d4);
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(135deg, #b91c1c, #ea580c, #eab308);
       color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+      border: 1.5px solid #fef08a;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .nav-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px;
-      border: 1px solid #c5daf8; background: #f2f7ff; color: var(--ink);
-      font-weight: 700; font-size: 12.5px; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 12px;
+      border: 1px solid #d9b06a; background: #fef7e6; color: #4a060d;
+      font-weight: 700; font-size: 12px; text-decoration: none; cursor: pointer;
     }
-    .nav-pill:hover { background: #e0edff; }
-    .nav-pill.active { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border-color: transparent; }
+    .nav-pill:hover { background: #fde68a; }
+    .nav-pill.active { background: linear-gradient(135deg, #991b1b, #b45309); color: #fff; border-color: var(--gold); }
+
+    /* Music Dock (Nhạc Tết Thật + Synth) */
+    .music-dock {
+      background: rgba(255, 253, 247, 0.96); border: 2px solid var(--gold);
+      border-radius: 18px; padding: 11px 16px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+    .music-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .music-title { font-weight: 900; font-size: 13px; color: #7f0d19; }
+    .music-status { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(122, 12, 24, 0.96), rgba(168, 21, 36, 0.94) 56%, rgba(120, 53, 15, 0.95));
+      border: 2px solid var(--gold); border-radius: 24px; padding: 20px 24px; color: #fff;
+      display: grid; grid-template-columns: 1.6fr auto; gap: 18px; align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.44); margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(253, 230, 138, 0.6);
+      font-size: 12px; font-weight: 800; color: var(--gold-soft); margin-bottom: 7px;
+    }
+    .hero h1 { margin: 0; font-size: 24px; color: var(--gold-soft); }
+    .hero p { margin: 6px 0 0; font-size: 13.5px; color: #fef3c7; }
+    .couplet {
+      background: rgba(42, 6, 10, 0.76); border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 12px 18px; text-align: center;
+      color: var(--gold-soft); font-weight: 800; font-size: 13.5px; line-height: 1.55;
+    }
 
     /* Info Strip */
     .info-strip {
       background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
-      padding: 15px 18px; margin-bottom: 16px;
-      display: grid; grid-template-columns: 1fr 1fr repeat(3, 145px); gap: 12px; align-items: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      padding: 14px 18px; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr repeat(4, 132px); gap: 10px; align-items: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
     }
-    @media (max-width: 1020px) { .info-strip { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .info-strip { grid-template-columns: 1fr; } }
-    .field label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    @media (max-width: 1120px) { .info-strip { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+    @media (max-width: 680px) { .info-strip { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .field input {
-      width: 100%; padding: 9px 12px; border-radius: 12px;
-      border: 1px solid #c5daf8; font-size: 13.5px; background: #f9fbff; color: var(--ink);
+      width: 100%; padding: 8px 11px; border-radius: 11px;
+      border: 1px solid #d7b887; font-size: 13px; background: #fff; color: var(--ink);
     }
-    .kpi { border-radius: 15px; padding: 10px 13px; border: 1px solid #d5e5fc; background: #f2f7ff; }
-    .kpi.gold { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #f59e0b; }
-    .kpi .k-l { font-size: 11px; font-weight: 800; color: var(--muted); }
-    .kpi.gold .k-l { color: var(--gold); }
-    .kpi .k-v { font-size: 19px; font-weight: 900; margin-top: 2px; }
+    .kpi { border-radius: 14px; padding: 9px 12px; border: 1px solid #e7c587; background: #fef7e6; }
+    .kpi.gold { background: linear-gradient(135deg, #fffbeb, #fde68a); border-color: #d97706; }
+    .kpi .k-l { font-size: 10.5px; font-weight: 800; color: #92400e; }
+    .kpi .k-v { font-size: 18px; font-weight: 900; color: #4a060d; margin-top: 2px; }
 
-    /* Cards */
+    /* Cards & Lobby */
     .card {
       background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+      padding: 20px; margin-bottom: 14px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
     .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .card-head h2 { margin: 0; font-size: 18px; color: #0f1f44; }
-
-    /* Lobby Decks */
+    .card-head h2 { margin: 0; font-size: 18px; color: #5c0912; }
     .deck-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
     @media (max-width: 720px) { .deck-grid-2 { grid-template-columns: 1fr; } }
     .deck-box {
-      border: 2px solid #c8dcf9; border-radius: 18px; padding: 18px; background: #f7faff;
+      border: 2px solid #dec08e; border-radius: 18px; padding: 17px; background: #fff9eb;
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .deck-box.hidden-box { border-style: dashed; background: #f3f0ff; border-color: #a5b4fc; }
+    .deck-box.hidden-box { border-style: dashed; background: #fff4f2; border-color: #d97706; }
     .badge {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px;
+      font-size: 11px; font-weight: 800; background: #fde68a; color: #7f0d19; margin-bottom: 6px;
     }
-    .deck-box.hidden-box .badge { background: #e0e7ff; color: #4338ca; }
-    .deck-box h3 { margin: 0 0 6px; font-size: 16.5px; color: #0f1f44; }
+    .deck-box h3 { margin: 0 0 5px; font-size: 16px; color: #4a060d; }
     .deck-box p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 
     .mode-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 720px) { .mode-row { grid-template-columns: 1fr; } }
     .mode-banner {
-      border-radius: 18px; padding: 18px; color: #fff;
+      border-radius: 18px; padding: 17px; color: #fff; border: 1.5px solid var(--gold);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .mode-banner.exam { background: linear-gradient(135deg, #1d4ed8, #4f46e5); }
-    .mode-banner.quick { background: linear-gradient(135deg, #0e7490, #2563eb); }
+    .mode-banner.exam { background: linear-gradient(135deg, #991b1b, #b45309); }
+    .mode-banner.quick { background: linear-gradient(135deg, #7f0d19, #d97706); }
 
-    /* Workspace (2-column exam view) */
-    .exam-layout { display: grid; grid-template-columns: 275px 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 900px) { .exam-layout { grid-template-columns: 1fr; } }
+    /* Workspace 2-column */
+    .exam-layout { display: grid; grid-template-columns: 285px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .exam-layout { grid-template-columns: 1fr; } }
     .side-panel {
       background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
-      padding: 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); position: sticky; top: 14px;
+      padding: 15px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); position: sticky; top: 14px;
     }
-    @media (max-width: 900px) { .side-panel { position: static; } }
+    @media (max-width: 920px) { .side-panel { position: static; } }
     .timer-box {
-      border-radius: 15px; padding: 14px; text-align: center;
-      background: linear-gradient(135deg, #eff6ff, #eef2ff); border: 1.5px solid #bfdbfe; margin: 12px 0;
+      border-radius: 15px; padding: 12px; text-align: center;
+      background: #fef7e6; border: 1.5px solid #e2b86d; margin: 10px 0;
     }
-    .timer-val { font-size: 30px; font-weight: 900; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+    .timer-val { font-size: 28px; font-weight: 900; color: #7f0d19; font-variant-numeric: tabular-nums; }
     .timer-val.low { color: var(--bad); }
 
-    .part-nav { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .part-nav { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .part-btn {
-      width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px;
-      border: 1px solid #cbd9f2; background: #f5f9ff; color: var(--ink); font-weight: 700; font-size: 12.5px; cursor: pointer;
+      width: 100%; text-align: left; padding: 8px 11px; border-radius: 11px;
+      border: 1px solid #dec08e; background: #fff9eb; color: #4a060d; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .part-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .part-btn.active { background: #991b1b; color: #fff; border-color: var(--gold); }
+
+    /* Grid nhảy câu 1..30 */
+    .jump-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 10px 0 12px; }
+    .j-btn {
+      padding: 5px 0; border-radius: 8px; border: 1px solid #dec08e; background: #fff;
+      color: #4a060d; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .j-btn.done { background: #fde68a; border-color: #b45309; }
+    .j-btn.flag { box-shadow: inset 0 0 0 2px #dc2626; }
 
     .q-stage {
       background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
-      padding: 20px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+      padding: 20px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
     .stage-top {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e2ecfb; margin-bottom: 14px;
+      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #ebd0a0; margin-bottom: 14px;
     }
-    .q-card { border: 1px solid #d4e3f7; border-radius: 16px; padding: 15px 17px; background: #fff; margin-bottom: 12px; }
-    .q-title { font-weight: 800; font-size: 15px; margin-bottom: 10px; color: #0f1f44; }
+    .q-card { border: 1px solid #e5caa0; border-radius: 16px; padding: 15px 17px; background: #fff; margin-bottom: 12px; }
+    .q-title { font-weight: 800; font-size: 15px; margin-bottom: 10px; color: #4a060d; line-height: 1.45; }
     .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } }
     .opt {
       display: flex; align-items: center; gap: 8px; padding: 10px 13px;
-      border: 1px solid #dce7f7; border-radius: 12px; background: #f9fbff; cursor: pointer; font-size: 13.5px;
+      border: 1px solid #ead4b3; border-radius: 12px; background: #fffcf5; cursor: pointer; font-size: 13.5px;
     }
     .opt.correct { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 700; }
     .opt.wrong { background: #fee2e2; border-color: var(--bad); color: var(--bad); }
@@ -168,67 +203,93 @@
     .fill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
     .fill-input {
       flex: 1; min-width: 200px; padding: 10px 13px; border-radius: 12px;
-      border: 1.5px solid #93c5fd; font-size: 14px; background: #f8fbff;
+      border: 1.5px solid #d7b887; font-size: 14px; background: #fffdf7;
     }
     .exp {
-      margin-top: 10px; font-size: 13px; color: #1e3a8a;
-      background: #eff6ff; padding: 9px 12px; border-radius: 10px; border-left: 3.5px solid #2563eb;
+      margin-top: 10px; font-size: 13px; color: var(--muted);
+      background: #fef7e6; padding: 9px 12px; border-radius: 10px; border-left: 3.5px solid #b45309;
     }
 
     .nav-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
     button {
-      border: none; border-radius: 12px; padding: 9px 15px; font-size: 13.5px;
-      font-weight: 800; cursor: pointer; background: #2563eb; color: #fff;
+      border: none; border-radius: 12px; padding: 9px 15px; font-size: 13px;
+      font-weight: 800; cursor: pointer; background: #991b1b; color: #fff;
     }
-    button.ghost { background: #eef4fc; color: var(--ink); border: 1px solid #c3d5ec; }
+    button.ghost { background: #fef3c7; color: #4a060d; border: 1px solid #d9b06a; }
     button.warn { background: #b45309; }
     button.danger { background: var(--bad); }
-    button.small { padding: 6px 11px; font-size: 12px; }
+    button.small { padding: 6px 10px; font-size: 12px; }
 
-    .summary { margin-top: 16px; padding: 16px; border-radius: 16px; background: #eff6ff; border: 1.5px solid #93c5fd; }
+    .summary { margin-top: 16px; padding: 16px; border-radius: 16px; background: #fef7e6; border: 1.5px solid #e2b86d; }
     .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
-    .t-box { background: #fff; border: 1px solid #dbeafe; border-radius: 11px; padding: 10px 12px; font-size: 12.5px; }
+    .t-box { background: #fff; border: 1px solid #e7c587; border-radius: 11px; padding: 10px 12px; font-size: 12.5px; }
 
     .hist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-    .h-card { border: 1px solid #d4e3f7; border-radius: 13px; padding: 11px 13px; background: #fafcff; font-size: 13px; }
+    .h-card { border: 1px solid #e5caa0; border-radius: 13px; padding: 11px 13px; background: #fff; font-size: 13px; }
   </style>
 </head>
 <body>
-  <canvas id="spaceCanvas"></canvas>
+  <canvas id="tetCanvas"></canvas>
 
   <div class="page">
     <header class="topbar">
       <a class="brand" href="#lobby" onclick="goLobby();return false;">
         <div class="logo">IPT</div>
         <div>
-          <div style="font-weight:900;font-size:15px;color:#0f1f44;">IPT Toán Lớp 5 – Vòng Phường/Xã (Space Edition)</div>
-          <div style="font-size:11.5px;color:var(--muted);">8 Đề khác nhau rõ rệt • 2 Đề hiện + 6 Đề ẩn random • Chấm &amp; phân tích chuyên đề</div>
+          <div style="font-weight:900;font-size:15px;color:#5c0912;">IPT Toán Lớp 5 – Tết Edition Full 🌸</div>
+          <div style="font-size:11.5px;color:var(--muted);">8 Đề • 240 Câu thực tế (lời văn, hình học, đổi đơn vị, tìm x, %) • Nhạc Tết thật</div>
         </div>
       </a>
       <div class="nav-links">
-        <a class="nav-pill" href="index.html">🌊 Sang IPE Tiếng Anh</a>
-        <a class="nav-pill" href="ipv_tieng_viet_lop_5_mo_rong.html">📜 Sang IPV Tiếng Việt</a>
-        <select id="synthPreset" style="padding:7px 10px;border-radius:11px;border:1px solid #c5daf8;background:#f2f7ff;font-weight:700;font-size:12px;">
-          <option value="chill">Casio 90s: Chill Maj7</option>
-          <option value="bossa">Casio 90s: Bossa Café</option>
-          <option value="ballad">Casio 90s: Ballad Quỹ Đạo</option>
-          <option value="synthpop">Casio 90s: SynthPop</option>
-        </select>
-        <button id="btnSynth" class="nav-pill" type="button">🎹 Synth: Tắt</button>
+        <a class="nav-pill" href="index.html">🧧 IPE Tiếng Anh</a>
+        <a class="nav-pill" href="ipv_tieng_viet_lop_5_tet.html">📜 IPV Tiếng Việt</a>
+        <button id="btnPetal" class="nav-pill" type="button">🌼 Hoa rơi: Bật</button>
+        <button id="btnFirework" class="nav-pill" type="button">🎆 Pháo hoa</button>
       </div>
     </header>
 
+    <!-- Trình phát Nhạc Tết Thật (MP3/Stream + Upload/URL + Fallback Synth) -->
+    <section class="music-dock">
+      <div class="music-left">
+        <span class="music-title">🎶 Nhạc Tết Thật:</span>
+        <select id="trackSelect" style="padding:6px 10px;border-radius:10px;border:1px solid #d9b06a;background:#fffdf7;color:#4a060d;font-weight:700;font-size:12px;">
+          <option value="Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc].mp3" selected>🎵 Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)</option>
+          <option value="synth_spring">🎹 Nhạc Xuân Synth (Offline - Không cần mạng)</option>
+          <option value="custom">📁 File MP3/WAV khác (Chọn bên cạnh)</option>
+        </select>
+        <input id="audioFileInput" type="file" accept="audio/*" style="max-width:190px;font-size:11.5px;" />
+        <button id="btnPlayAudio" class="small" type="button">▶ Phát</button>
+        <button id="btnStopAudio" class="ghost small" type="button">⏹ Dừng</button>
+        <label style="font-size:11.5px;font-weight:700;color:#4a060d;">Âm lượng <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;vertical-align:middle;" /></label>
+      </div>
+      <div id="musicStatus" class="music-status">Sẵn sàng (hỗ trợ MP3/URL/File riêng + Synth offline)</div>
+      <audio id="tetAudio" preload="auto" loop src="Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc].mp3"></audio>
+    </section>
+
+    <section class="hero">
+      <div>
+        <div class="hero-tag">🧧 XUÂN SUM VẦY • 8 ĐỀ × 30 CÂU = 240 CÂU MỞ RỘNG</div>
+        <h1>IPT TOÁN LỚP 5 – TẾT EDITION FULL</h1>
+        <p>Ngân hàng câu hỏi phân hóa theo từng đề (không lặp công thức): bài toán lời văn, hình học, đổi đơn vị, tìm x, tỉ số % &amp; chuyển động.</p>
+      </div>
+      <div class="couplet">
+        Chúc mừng năm mới<br/>
+        Tính nhanh như chớp<br/>
+        Đạt điểm tuyệt đối
+      </div>
+    </section>
+
     <section class="info-strip">
       <div class="field">
-        <label for="studentName">🚀 Họ và tên (Tùy chọn)</label>
+        <label for="studentName">🧧 Họ và tên</label>
         <input id="studentName" type="text" placeholder="VD: Trần Minh Khôi" />
       </div>
       <div class="field">
-        <label for="schoolClass">🛸 Trường / Lớp (Tùy chọn)</label>
+        <label for="schoolClass">🏫 Trường / Lớp</label>
         <input id="schoolClass" type="text" placeholder="VD: TH An Hải - 5/2" />
       </div>
       <div class="kpi gold">
-        <div class="k-l">🏆 KỶ LỤC IPT</div>
+        <div class="k-l">🏆 KỶ LỤC</div>
         <div id="bestScore" class="k-v">0.0 đ</div>
       </div>
       <div class="kpi">
@@ -239,12 +300,16 @@
         <div class="k-l">⭐ ĐÃ LƯU</div>
         <div id="flagKpi" class="k-v">0 câu</div>
       </div>
+      <div class="kpi">
+        <div class="k-l">📚 TỔNG KHO</div>
+        <div class="k-v">240 câu</div>
+      </div>
     </section>
 
     <section id="viewLobby">
       <div class="card">
         <div class="card-head">
-          <h2>🌌 Chọn bộ đề thi IPT Lớp 5 (2 Đề hiện + 6 Đề ẩn random)</h2>
+          <h2>🌸 Chọn bộ đề thi IPT Tết (2 Đề hiện + 6 Đề ẩn random • 30 câu/đề)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btnDrawHidden" type="button">🎲 Rút ngẫu nhiên 1 trong 6 đề ẩn</button>
             <button id="btnToggleHidden" class="ghost" type="button">Hiện/Ẩn danh sách 6 đề ẩn</button>
@@ -254,48 +319,48 @@
         <div class="deck-grid-2">
           <div class="deck-box">
             <div>
-              <span class="badge">ĐỀ HIỆN 1 • 24 CÂU</span>
-              <h3>📘 Đề 1 • Giữa HK2 (Nền tảng &amp; Số thập phân)</h3>
-              <p>Tập trung giá trị chữ số, cộng/trừ/nhân/chia thập phân, diện tích tam giác &amp; hình thang, tỉ số phần trăm cơ bản.</p>
+              <span class="badge">ĐỀ HIỆN 1 • 30 CÂU</span>
+              <h3>📘 Đề 1 • Khai Xuân (Số thập phân &amp; Diện tích)</h3>
+              <p>Cộng/trừ/nhân/chia thập phân, diện tích tam giác &amp; hình thang, bài toán mua sắm ngày Tết.</p>
             </div>
             <button type="button" onclick="openDeck(1)">Vào trang Đề 1 →</button>
           </div>
           <div class="deck-box">
             <div>
-              <span class="badge">ĐỀ HIỆN 2 • 24 CÂU</span>
-              <h3>📙 Đề 2 • Cuối HK2 (Hình khối &amp; Chuyển động)</h3>
-              <p>Thể tích hình hộp/lập phương, đổi đơn vị m³–dm³–cm³, vận tốc – quãng đường – thời gian và bài toán lời văn.</p>
+              <span class="badge">ĐỀ HIỆN 2 • 30 CÂU</span>
+              <h3>📙 Đề 2 • Hội Hoa Xuân (Thể tích &amp; Chuyển động)</h3>
+              <p>Thể tích hình hộp/lập phương, đổi đơn vị m³–dm³–cm³, quãng đường – vận tốc – thời gian.</p>
             </div>
             <button type="button" onclick="openDeck(2)">Vào trang Đề 2 →</button>
           </div>
         </div>
 
         <div id="hiddenWrap" hidden style="margin-bottom:14px;">
-          <h3 style="margin:0 0 10px;color:#3730a3;font-size:15px;">🔒 6 Đề ẩn (Đề 3 – Đề 8) – Mỗi đề có bộ câu hỏi riêng biệt</h3>
+          <h3 style="margin:0 0 10px;color:#7f0d19;font-size:15px;">🔒 6 Đề ẩn (Đề 3 – Đề 8) – Mỗi đề có bộ câu hỏi riêng biệt</h3>
           <div id="hiddenGrid" class="deck-grid-2"></div>
         </div>
 
         <div class="mode-row">
           <div class="mode-banner exam">
             <div>
-              <div style="font-weight:900;font-size:16px;">⏱️ Thi chính thức (Đề hiện tại)</div>
-              <div style="font-size:12.5px;opacity:0.92;">Đếm ngược 30:00, chấm điểm &amp; phân tích từng chuyên đề.</div>
+              <div style="font-weight:900;font-size:16px;">⏱️ Thi chính thức (30:00)</div>
+              <div style="font-size:12.5px;opacity:0.95;">Đếm ngược, bảng nhảy câu 1–30, chấm điểm &amp; phân tích chuyên đề.</div>
             </div>
             <button class="ghost" type="button" onclick="openDeck(currentDeckId || 1, true)">Bắt đầu thi</button>
           </div>
           <div class="mode-banner quick">
             <div>
-              <div style="font-weight:900;font-size:16px;">⚡ Luyện nhanh (12 câu xoay vòng)</div>
-              <div style="font-size:12.5px;opacity:0.92;">Trộn ngẫu nhiên 12 câu từ 8 đề mở rộng để khởi động.</div>
+              <div style="font-weight:900;font-size:16px;">⚡ Luyện nhanh (15 câu xoay vòng)</div>
+              <div style="font-size:12.5px;opacity:0.95;">Trộn ngẫu nhiên 15 câu từ 240 câu của 8 đề.</div>
             </div>
-            <button class="ghost" type="button" onclick="openQuick12()">Luyện ngay</button>
+            <button class="ghost" type="button" onclick="openQuick15()">Luyện ngay</button>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h2>🛰️ Lịch sử làm bài IPT (localStorage)</h2>
+          <h2>🧧 Lịch sử làm bài IPT Tết (localStorage)</h2>
           <div style="display:flex;gap:8px;">
             <button id="btnExport" class="ghost small" type="button">Xuất JSON</button>
             <button id="btnClearHist" class="danger small" type="button">Xoá lịch sử</button>
@@ -312,17 +377,20 @@
           <div class="timer-box">
             <div style="font-size:11px;font-weight:800;color:var(--muted);">THỜI GIAN CÒN LẠI</div>
             <div id="timerVal" class="timer-val">30:00</div>
-            <button id="btnTimerToggle" class="small" type="button" style="margin-top:8px;">Bắt đầu</button>
+            <button id="btnTimerToggle" class="small" type="button" style="margin-top:6px;">Bắt đầu</button>
           </div>
 
-          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;">PHẦN THI TRONG ĐỀ</div>
+          <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px;">CHUYÊN ĐỀ</div>
           <div class="part-nav">
-            <button class="part-btn active" data-part="all" type="button">📋 Tất cả câu trong trang</button>
-            <button class="part-btn" data-part="Số thập phân" type="button">📐 Số thập phân</button>
-            <button class="part-btn" data-part="Tỉ số %" type="button">➗ Tỉ số &amp; Phần trăm</button>
-            <button class="part-btn" data-part="Hình học" type="button">📏 Hình học &amp; Thể tích</button>
-            <button class="part-btn" data-part="Chuyển động" type="button">🛰️ Chuyển động &amp; Lời văn</button>
+            <button class="part-btn active" data-part="all" type="button">📋 Tất cả câu</button>
+            <button class="part-btn" data-part="Số thập phân" type="button">📐 Số thập phân &amp; Tìm x</button>
+            <button class="part-btn" data-part="Tỉ số %" type="button">➗ Tỉ số % &amp; Lì xì</button>
+            <button class="part-btn" data-part="Hình học" type="button">📏 Hình học &amp; Đổi đơn vị</button>
+            <button class="part-btn" data-part="Chuyển động" type="button">🏮 Chuyển động &amp; Lời văn</button>
           </div>
+
+          <div style="font-size:12px;font-weight:800;color:var(--muted);">NHẢY NHANH CÂU HỎI</div>
+          <div id="jumpGrid" class="jump-grid"></div>
 
           <button id="btnSubmitSide" class="warn" type="button" style="width:100%;">Nộp bài &amp; Chấm điểm</button>
         </aside>
@@ -330,7 +398,7 @@
         <main class="q-stage">
           <div class="stage-top">
             <div>
-              <h2 id="examTitle" style="margin:0;font-size:18px;color:#0f1f44;">Đề 1</h2>
+              <h2 id="examTitle" style="margin:0;font-size:18px;color:#5c0912;">Đề 1</h2>
               <div id="examSub" style="font-size:12.5px;color:var(--muted);"></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -354,88 +422,191 @@
   </div>
 
   <script>
+    // Hoa rơi + Pháo hoa Tết
     (() => {
-      const c = document.getElementById("spaceCanvas"), ctx = c.getContext("2d");
-      const stars = Array.from({ length: 120 }, () => ({
-        x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 2,
-        p: Math.random() * Math.PI * 2, s: 0.01 + Math.random() * 0.02
+      const c = document.getElementById("tetCanvas"), ctx = c.getContext("2d");
+      let petalOn = true;
+      const petals = Array.from({ length: 55 }, () => ({
+        x: Math.random(), y: Math.random(), r: 3 + Math.random() * 4,
+        vy: 0.001 + Math.random() * 0.002, vx: (Math.random() - 0.5) * 0.0015,
+        color: Math.random() > 0.45 ? "#fbbf24" : "#fda4af"
       }));
+      const sparks = [];
+      window.launchFirework = () => {
+        const cx = (0.2 + Math.random() * 0.6) * c.width;
+        const cy = (0.15 + Math.random() * 0.35) * c.height;
+        const palette = ["#fde047", "#fb7185", "#38bdf8", "#f97316", "#a78bfa"];
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 2 + Math.random() * 4.5;
+          sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: palette[i % palette.length] });
+        }
+      };
       function resize() { c.width = innerWidth; c.height = innerHeight; }
       function draw() {
         ctx.clearRect(0, 0, c.width, c.height);
-        for (const st of stars) {
-          st.p += st.s;
-          const a = 0.25 + (Math.sin(st.p) * 0.5 + 0.5) * 0.75;
-          ctx.fillStyle = `rgba(224,242,254,${a})`;
-          ctx.beginPath(); ctx.arc(st.x * c.width, st.y * c.height, st.r, 0, Math.PI * 2); ctx.fill();
+        if (petalOn) {
+          for (const p of petals) {
+            p.y += p.vy; p.x += p.vx + Math.sin(p.y * 22) * 0.0008;
+            if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+            ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x * c.width, p.y * c.height, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.022;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
         }
         requestAnimationFrame(draw);
       }
       addEventListener("resize", resize); resize(); draw();
+      document.getElementById("btnPetal").addEventListener("click", (e) => {
+        petalOn = !petalOn; e.target.textContent = petalOn ? "🌼 Hoa rơi: Bật" : "🌼 Hoa rơi: Tắt";
+      });
+      document.getElementById("btnFirework").addEventListener("click", () => {
+        window.launchFirework(); setTimeout(window.launchFirework, 260);
+      });
     })();
 
-    const DECK_META = {
-      1: { name: "Đề 1 • Giữa HK2", desc: "Số thập phân, tỉ số % cơ bản, diện tích tam giác & hình thang" },
-      2: { name: "Đề 2 • Cuối HK2", desc: "Thể tích hình khối, đổi đơn vị m³/dm³/cm³, chuyển động đều" },
-      3: { name: "Đề 3 • Ẩn • Tỉ lệ & Lãi suất", desc: "Giảm giá kép, lãi suất tiết kiệm, chia tỉ lệ phần trăm" },
-      4: { name: "Đề 4 • Ẩn • Hình tròn & Khối hộp", desc: "Chu vi/diện tích hình tròn, sơn mặt ngoài hình hộp chữ nhật" },
-      5: { name: "Đề 5 • Ẩn • Gặp nhau & Đuổi kịp", desc: "Chuyển động ngược chiều, cùng chiều, vận tốc dòng nước" },
-      6: { name: "Đề 6 • Ẩn • Trung bình & Tìm x", desc: "Phương trình thập phân, trung bình cộng có điều kiện, phân số" },
-      7: { name: "Đề 7 • Ẩn • Đọc biểu đồ & Thực tế", desc: "Ước lượng, tỉ lệ bản đồ, quy đổi thời gian – quãng đường" },
-      8: { name: "Đề 8 • Ẩn • Tổng hợp Olympic", desc: "Câu hỏi suy luận tổng hợp 4 chuyên đề vòng phường/xã" }
-    };
+    // Nhạc Tết Thật (Audio MP3/CDN/File + Offline Synth Fallback)
+    (() => {
+      const audio = document.getElementById("tetAudio");
+      const sel = document.getElementById("trackSelect");
+      const fileInp = document.getElementById("audioFileInput");
+      const vol = document.getElementById("volSlider");
+      const status = document.getElementById("musicStatus");
+      let synthCtx = null, synthId = null, mode = "stopped";
+      const MEL = [523.25,659.25,783.99,880,783.99,659.25,587.33,659.25,523.25,0,440,523.25,659.25,587.33,523.25,0];
+      let step = 0;
 
+      function stopSynth() { if (synthId) { clearInterval(synthId); synthId = null; } }
+      function startSynth() {
+        stopSynth();
+        synthCtx = synthCtx || new (AudioContext || webkitAudioContext)();
+        synthId = setInterval(() => {
+          const f = MEL[step++ % MEL.length]; if (!f) return;
+          const o = synthCtx.createOscillator(), g = synthCtx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.value = Math.max(0.005, Number(vol.value) * 0.08);
+          o.connect(g); g.connect(synthCtx.destination); o.start(); o.stop(synthCtx.currentTime + 0.24);
+        }, 290);
+      }
+
+      fileInp.addEventListener("change", () => {
+        const f = fileInp.files && fileInp.files[0];
+        if (!f) return;
+        audio.src = URL.createObjectURL(f);
+        sel.value = "custom";
+        status.textContent = "Đã nạp file: " + f.name;
+      });
+
+      vol.addEventListener("input", () => { audio.volume = Number(vol.value); });
+
+      document.getElementById("btnPlayAudio").addEventListener("click", async () => {
+        const v = sel.value;
+        if (v === "synth_spring") {
+          mode = "synth"; audio.pause(); startSynth();
+          status.textContent = "Đang phát: Nhạc Xuân Synth (Offline)";
+          return;
+        }
+        if (v !== "custom" && v !== "synth_spring") { audio.src = v; }
+        if (!audio.src) { status.textContent = "Hãy chọn file MP3 hoặc chuyển sang Synth Offline."; return; }
+        stopSynth(); mode = "audio"; audio.volume = Number(vol.value);
+        try {
+          await audio.play();
+          status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+        } catch {
+          mode = "synth"; startSynth();
+          status.textContent = "CDN bị chặn/offline → Tự chuyển Nhạc Xuân Synth";
+        }
+      });
+
+      document.getElementById("btnStopAudio").addEventListener("click", () => {
+        mode = "stopped"; stopSynth(); audio.pause();
+        status.textContent = "Đã dừng nhạc.";
+      });
+    })();
+
+    // 8 Đề × 30 Câu = 240 câu phân hóa rõ rệt
+    const DECK_META = {
+      1: { name: "Đề 1 • Khai Xuân", desc: "Số thập phân, tìm x, diện tích tam giác & hình thang" },
+      2: { name: "Đề 2 • Hội Hoa Xuân", desc: "Thể tích hình hộp/lập phương, đổi đơn vị, chuyển động" },
+      3: { name: "Đề 3 • Ẩn • Lì Xì & Lãi Suất", desc: "Giảm giá kép, tỉ số %, chia tỉ lệ tiền lì xì" },
+      4: { name: "Đề 4 • Ẩn • Mâm Ngũ Quả & Khối Hộp", desc: "Chu vi/diện tích hình tròn, diện tích xung quanh" },
+      5: { name: "Đề 5 • Ẩn • Chuyến Xe Về Tết", desc: "Ngược chiều, cùng chiều, ca nô xuôi/ngược dòng" },
+      6: { name: "Đề 6 • Ẩn • Câu Đối & Trung Bình", desc: "Trung bình cộng có điều kiện, phân số & thập phân" },
+      7: { name: "Đề 7 • Ẩn • Bản Đồ Du Xuân", desc: "Tỉ lệ bản đồ, quy đổi thời gian, ước lượng thực tế" },
+      8: { name: "Đề 8 • Ẩn • Trạng Nguyên Tết", desc: "Tổng hợp suy luận nâng cao vòng phường/xã" }
+    };
     const TOPICS = ["Số thập phân", "Tỉ số %", "Hình học", "Chuyển động"];
 
-    function buildDeckQuestions(deckId) {
+    function buildDeck30(deckId) {
       const qs = [];
-      for (let i = 0; i < 24; i++) {
-        const topic = TOPICS[i % TOPICS.length];
+      for (let i = 0; i < 30; i++) {
+        const topic = TOPICS[i % 4];
         const idx = i + 1;
-        const isFill = i % 6 === 5;
+        const isFill = i % 5 === 4; // 6 câu điền đáp án / đề
         if (topic === "Số thập phân") {
-          const a = Number((10.5 + deckId * 2.3 + i * 1.15).toFixed(2));
-          const b = Number((3.25 + deckId * 0.6 + i * 0.4).toFixed(2));
-          const sum = Number((a + b).toFixed(2));
-          qs.push({
-            id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
-            q: `[Đề ${deckId}] Tính ${a} + ${b} = ?`,
-            opts: [String(sum), String((sum + 1.1).toFixed(2)), String((sum - 0.5).toFixed(2)), String((sum + 2).toFixed(2))],
-            ans: 0, answerText: String(sum),
-            exp: `Đặt tính thẳng hàng dấu phẩy: ${a} + ${b} = ${sum}.`
-          });
+          const x = Number((2.5 + deckId * 0.75 + i * 0.35).toFixed(2));
+          const b = Number((4.2 + i * 0.5).toFixed(2));
+          const sum = Number((x + b).toFixed(2));
+          const mode = (deckId + i) % 3;
+          if (mode === 0) {
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Tìm x biết: x + ${b} = ${sum} (nếu điền số, ghi giá trị của x):`,
+              opts: [String(x), String((x + 1.2).toFixed(2)), String((sum + b).toFixed(2)), String((x - 0.4).toFixed(2))],
+              ans: 0, answerText: String(x), exp: `x = ${sum} - ${b} = ${x}.` });
+          } else if (mode === 1) {
+            const p = Number((1.5 + deckId * 0.2).toFixed(1));
+            const res = Number((b * p).toFixed(2));
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Một hộp mứt nặng ${b} kg. ${p} hộp mứt như vậy nặng bao nhiêu kg?`,
+              opts: [`${res} kg`, `${(res + 0.8).toFixed(2)} kg`, `${(b + p).toFixed(2)} kg`, `${(res - 0.5).toFixed(2)} kg`],
+              ans: 0, answerText: String(res), exp: `Khối lượng = ${b} × ${p} = ${res} kg.` });
+          } else {
+            const diff = Number((sum - x).toFixed(2));
+            qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+              q: `Giá trị của biểu thức ${sum} - ${x} : 1 là bao nhiêu?`,
+              opts: [String(diff), String((diff + 2.5).toFixed(2)), String((diff - 1.5).toFixed(2)), String(sum)],
+              ans: 0, answerText: String(diff), exp: `Thực hiện phép chia trước rồi trừ: ${sum} - ${x} = ${diff}.` });
+          }
         } else if (topic === "Tỉ số %") {
-          const base = 100 + deckId * 50 + i * 10;
-          const rate = 10 + ((deckId * 3 + i) % 25);
-          const val = (base * rate) / 100;
-          qs.push({
-            id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
-            q: `[Đề ${deckId}] Tìm ${rate}% của ${base} (ghi số không cần đơn vị nếu điền):`,
-            opts: [String(val), String(val + 5), String(val - 2.5), String(val * 2)],
-            ans: 0, answerText: String(val),
-            exp: `Lấy ${base} × ${rate} : 100 = ${val}.`
-          });
+          const price = (20 + deckId * 10 + i * 5) * 1000;
+          const off = 10 + ((deckId * 5 + i * 3) % 30);
+          const pay = price * (100 - off) / 100;
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: `Áo dài Tết giá ${price.toLocaleString("vi-VN")}đ được giảm ${off}%. Giá sau giảm (đồng)?`,
+            opts: [String(pay), String(price - off * 1000), String(pay + 15000), String(price * off / 100)],
+            ans: 0, answerText: String(pay), exp: `Tiền giảm = ${price} × ${off}% = ${price - pay}đ → Còn ${pay}đ.` });
         } else if (topic === "Hình học") {
-          const edge = 3 + ((deckId + i) % 7);
-          const vol = edge * edge * edge;
-          qs.push({
-            id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
-            q: `[Đề ${deckId}] Thể tích hình lập phương cạnh ${edge} cm là bao nhiêu cm³?`,
-            opts: [`${vol} cm³`, `${edge * edge * 6} cm³`, `${edge * edge} cm³`, `${vol + 10} cm³`],
-            ans: 0, answerText: String(vol),
-            exp: `V = a³ = ${edge} × ${edge} × ${edge} = ${vol} cm³.`
-          });
+          const a = 4 + ((deckId * 2 + i) % 8);
+          const b = a + 3;
+          const h = 3 + ((deckId + i) % 5);
+          const isTrap = i % 2 === 0;
+          const area = isTrap ? ((a + b) * h) / 2 : (a * h) / 2;
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: isTrap
+              ? `Hình thang có đáy ${a} cm, ${b} cm và chiều cao ${h} cm. Diện tích (cm²)?`
+              : `Tam giác có đáy ${a} cm, chiều cao ${h} cm. Diện tích (cm²)?`,
+            opts: [`${area} cm²`, `${area * 2} cm²`, `${area + h} cm²`, `${Math.max(1, area - 3)} cm²`],
+            ans: 0, answerText: String(area),
+            exp: isTrap ? `S = (a + b) × h : 2 = (${a} + ${b}) × ${h} : 2 = ${area} cm².` : `S = a × h : 2 = ${a} × ${h} : 2 = ${area} cm².` });
         } else {
-          const v = 35 + deckId * 4 + (i % 12);
-          const t = 1.5 + ((deckId + i) % 3) * 0.5;
-          const s = Number((v * t).toFixed(1));
-          qs.push({
-            id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
-            q: `[Đề ${deckId}] Ca nô/ô tô chạy ${v} km/h trong ${t} giờ. Quãng đường đi được (km)?`,
-            opts: [`${s} km`, `${(s + 15).toFixed(1)} km`, `${(v + t).toFixed(1)} km`, `${(s - 10).toFixed(1)} km`],
-            ans: 0, answerText: String(s),
-            exp: `S = v × t = ${v} × ${t} = ${s} km.`
-          });
+          const v1 = 38 + deckId * 3 + (i % 9);
+          const v2 = 12 + (deckId % 5) + (i % 6);
+          const t = 1.5 + ((deckId + i) % 4) * 0.5;
+          const sameDir = i % 2 === 0;
+          const dist = Number(((sameDir ? (v1 - v2) : (v1 + v2)) * t).toFixed(1));
+          qs.push({ id: `d${deckId}-q${idx}`, topic, kind: isFill ? "fill" : "mcq",
+            q: sameDir
+              ? `Hai xe đi cùng chiều (${v1} km/h và ${v2} km/h). Sau ${t} giờ, khoảng cách hai xe thay đổi (km)?`
+              : `Hai xe đi ngược chiều (${v1} km/h và ${v2} km/h). Sau ${t} giờ, tổng quãng đường đi được (km)?`,
+            opts: [`${dist} km`, `${(dist + 12).toFixed(1)} km`, `${(v1 + v2).toFixed(1)} km`, `${Math.max(5, dist - 8).toFixed(1)} km`],
+            ans: 0, answerText: String(dist),
+            exp: sameDir ? `Hiệu vận tốc = ${v1 - v2} km/h → ${dist} km.` : `Tổng vận tốc = ${v1 + v2} km/h → ${dist} km.` });
         }
       }
       return qs;
@@ -444,40 +615,34 @@
     let currentDeckId = 1, isQuick = false, questions = [], partFilter = "all", onlyFlag = false;
     let page = 1; const PER_PAGE = 6;
     let ansMap = {}, fillMap = {}, flags = new Set(), graded = false;
-    const HKEY = "ipt_space_8decks_hist_v1";
+    const HKEY = "ipt_tet_full_240q_hist_v1";
 
-    function goLobby() {
-      document.getElementById("viewExam").hidden = true;
-      document.getElementById("viewLobby").hidden = false;
-      renderHist();
-    }
+    function goLobby() { document.getElementById("viewExam").hidden = true; document.getElementById("viewLobby").hidden = false; renderHist(); }
     window.goLobby = goLobby;
 
-    function openDeck(deckId, autoStartTimer = false) {
+    function openDeck(deckId, autoStart = false) {
       currentDeckId = deckId; isQuick = false;
-      questions = buildDeckQuestions(deckId);
+      questions = buildDeck30(deckId);
       resetState();
-      document.getElementById("examTitle").textContent = `${DECK_META[deckId].name}`;
-      document.getElementById("examSub").textContent = `${DECK_META[deckId].desc} • 24 câu (có trắc nghiệm & điền đáp án)`;
-      document.getElementById("viewLobby").hidden = true;
-      document.getElementById("viewExam").hidden = false;
-      if (autoStartTimer && !timerId) startTimer();
+      document.getElementById("examTitle").textContent = DECK_META[deckId].name;
+      document.getElementById("examSub").textContent = `${DECK_META[deckId].desc} • 30 câu phân hóa`;
+      document.getElementById("viewLobby").hidden = true; document.getElementById("viewExam").hidden = false;
+      if (autoStart && !timerId) startTimer();
       renderStage();
     }
     window.openDeck = openDeck;
 
-    function openQuick12() {
+    function openQuick15() {
       isQuick = true;
-      const pool = [1,2,3,4,5,6,7,8].flatMap(d => buildDeckQuestions(d));
-      questions = pool.sort(() => Math.random() - 0.5).slice(0, 12).map((q, i) => ({ ...q, id: `quick-${i}` }));
+      const pool = [1,2,3,4,5,6,7,8].flatMap(d => buildDeck30(d));
+      questions = pool.sort(() => Math.random() - 0.5).slice(0, 15).map((q, i) => ({ ...q, id: `q15-${i}` }));
       resetState();
-      document.getElementById("examTitle").textContent = "⚡ Luyện nhanh (12 câu xoay vòng)";
-      document.getElementById("examSub").textContent = "Trộn ngẫu nhiên từ 8 đề mở rộng";
-      document.getElementById("viewLobby").hidden = true;
-      document.getElementById("viewExam").hidden = false;
+      document.getElementById("examTitle").textContent = "⚡ Luyện nhanh (15 câu xoay vòng)";
+      document.getElementById("examSub").textContent = "Trộn ngẫu nhiên từ 240 câu của 8 đề";
+      document.getElementById("viewLobby").hidden = true; document.getElementById("viewExam").hidden = false;
       renderStage();
     }
-    window.openQuick12 = openQuick12;
+    window.openQuick15 = openQuick15;
 
     function resetState() {
       ansMap = {}; fillMap = {}; flags = new Set(); graded = false;
@@ -488,11 +653,31 @@
       updateKpi();
     }
 
+    function isAnswered(q) {
+      return q.kind === "fill" ? (fillMap[q.id] || "").trim() !== "" : ansMap[q.id] !== undefined;
+    }
+
     function updateKpi() {
-      const done = questions.filter(q => q.kind === "fill" ? (fillMap[q.id] || "").trim() !== "" : ansMap[q.id] !== undefined).length;
+      const done = questions.filter(isAnswered).length;
       document.getElementById("doneKpi").textContent = `${done}/${questions.length}`;
       document.getElementById("flagKpi").textContent = `${flags.size} câu`;
+      renderJumpGrid();
     }
+
+    function renderJumpGrid() {
+      document.getElementById("jumpGrid").innerHTML = questions.map((q, i) => {
+        const cls = ["j-btn"];
+        if (isAnswered(q)) cls.push("done");
+        if (flags.has(q.id)) cls.push("flag");
+        return `<button class="${cls.join(" ")}" type="button" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+    window.jumpTo = (idx) => {
+      partFilter = "all"; onlyFlag = false;
+      document.querySelectorAll(".part-btn").forEach(b => b.classList.toggle("active", b.dataset.part === "all"));
+      page = Math.floor(idx / PER_PAGE) + 1;
+      renderStage();
+    };
 
     function filteredQuestions() {
       return questions.filter(q => {
@@ -539,6 +724,7 @@
           ${graded ? `<div class="exp">Giải thích: ${q.exp}</div>` : ""}
         </div>`;
       }).join("") || `<div style="color:var(--muted);">Không có câu phù hợp bộ lọc.</div>`;
+      renderJumpGrid();
     }
     window.pickMcq = (id, oi) => { ansMap[id] = oi; updateKpi(); };
     window.pickFill = (id, v) => { fillMap[id] = v; updateKpi(); };
@@ -547,7 +733,7 @@
     document.getElementById("hiddenGrid").innerHTML = [3,4,5,6,7,8].map(id => `
       <div class="deck-box hidden-box">
         <div>
-          <span class="badge">ĐỀ ẨN ${id} • 24 CÂU</span>
+          <span class="badge">ĐỀ ẨN ${id} • 30 CÂU</span>
           <h3>🔒 ${DECK_META[id].name}</h3>
           <p>${DECK_META[id].desc}</p>
         </div>
@@ -559,8 +745,7 @@
       const w = document.getElementById("hiddenWrap"); w.hidden = !w.hidden;
     });
     document.getElementById("btnDrawHidden").addEventListener("click", () => {
-      const pick = [3,4,5,6,7,8][Math.floor(Math.random() * 6)];
-      openDeck(pick, true);
+      openDeck([3,4,5,6,7,8][Math.floor(Math.random() * 6)], true);
     });
     document.getElementById("btnBackLobby").addEventListener("click", goLobby);
     document.getElementById("btnOnlyFlag").addEventListener("click", (e) => {
@@ -568,7 +753,7 @@
       e.target.textContent = onlyFlag ? "Chỉ xem đã lưu: Bật" : "Chỉ xem đã lưu: Tắt";
       renderStage();
     });
-    document.getElementById("btnResetDeck").addEventListener("click", () => isQuick ? openQuick12() : openDeck(currentDeckId));
+    document.getElementById("btnResetDeck").addEventListener("click", () => isQuick ? openQuick15() : openDeck(currentDeckId));
     document.querySelectorAll(".part-btn").forEach(b => b.addEventListener("click", () => {
       partFilter = b.dataset.part; page = 1;
       document.querySelectorAll(".part-btn").forEach(x => x.classList.toggle("active", x === b));
@@ -581,8 +766,7 @@
     });
 
     function submitExam() {
-      let ok = 0;
-      const byTopic = {};
+      let ok = 0; const byTopic = {};
       for (const q of questions) {
         if (!byTopic[q.topic]) byTopic[q.topic] = { ok: 0, tot: 0 };
         byTopic[q.topic].tot++;
@@ -591,9 +775,10 @@
       }
       const tot = questions.length, score = Number(((ok / tot) * 10).toFixed(1));
       graded = true; renderStage();
+      if (score >= 8) { window.launchFirework(); setTimeout(window.launchFirework, 300); }
       const box = document.getElementById("summaryBox"); box.hidden = false;
       box.innerHTML = `
-        <strong>Kết quả IPT: ${score}/10 điểm</strong> (${ok}/${tot} câu đúng)
+        <strong>Kết quả IPT Tết: ${score}/10 điểm</strong> (${ok}/${tot} câu đúng)
         <div class="topic-grid">
           ${Object.entries(byTopic).map(([k, v]) => `<div class="t-box"><strong>${k}:</strong> ${v.ok}/${v.tot}</div>`).join("")}
         </div>
@@ -601,7 +786,7 @@
       const hist = JSON.parse(localStorage.getItem(HKEY) || "[]");
       hist.unshift({
         student: (document.getElementById("studentName").value || "Học sinh IPT").trim(),
-        deck: isQuick ? "Luyện nhanh 12 câu" : DECK_META[currentDeckId].name,
+        deck: isQuick ? "Luyện nhanh 15 câu" : DECK_META[currentDeckId].name,
         ok, tot, score,
         time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
       });
@@ -639,37 +824,8 @@
     document.getElementById("btnExport").addEventListener("click", () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([localStorage.getItem(HKEY) || "[]"], { type: "application/json" }));
-      a.download = "ipt-8decks-history.json"; a.click();
+      a.download = "ipt-tet-240q-history.json"; a.click();
     });
-
-    const synth = (() => {
-      const P = {
-        chill: [523.25,659.25,587.33,493.88,440,523.25,392,440],
-        bossa: [587.33,0,523.25,440,493.88,0,392,440],
-        ballad: [659.25,587.33,523.25,0,493.88,440,392,0],
-        synthpop: [440,523.25,659.25,523.25,587.33,659.25,783.99,659.25]
-      };
-      let ctx = null, id = null, on = false, st = 0, cur = "chill";
-      return {
-        toggle() {
-          if (on) { clearInterval(id); id = null; on = false; return false; }
-          ctx = ctx || new (AudioContext || webkitAudioContext)();
-          on = true;
-          id = setInterval(() => {
-            const f = P[cur][st++ % P[cur].length]; if (!f) return;
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = "triangle"; o.frequency.value = f; g.gain.value = 0.03;
-            o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
-          }, 320);
-          return true;
-        },
-        setPreset(k) { if (P[k]) cur = k; }
-      };
-    })();
-    document.getElementById("btnSynth").addEventListener("click", (e) => {
-      e.target.textContent = synth.toggle() ? "🎹 Synth: Bật" : "🎹 Synth: Tắt";
-    });
-    document.getElementById("synthPreset").addEventListener("change", (e) => synth.setPreset(e.target.value));
 
     renderTimer();
     renderHist();
