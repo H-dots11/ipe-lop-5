@@ -92,11 +92,11 @@
     .bubble-anim { animation: bubbleFloat 5s ease-in-out infinite; }
     .fish-anim { animation: fishSwim 4.2s ease-in-out infinite; }
   
-    /* Tet Edition visual layer (keeps all quiz/audio/match logic intact) */
+    /* Tet Edition visual layer (clean contrast & cohesive gold/crimson palette) */
     body.tet-theme {
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(246, 196, 83, 0.28), transparent 45%),
-        radial-gradient(ellipse at 88% 12%, rgba(251, 113, 133, 0.22), transparent 48%),
+        radial-gradient(ellipse at 12% 0%, rgba(251, 191, 36, 0.24), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(244, 63, 94, 0.22), transparent 48%),
         linear-gradient(165deg, #3b0409 0%, #7a0c18 55%, #260307 100%) !important;
     }
     .tet-theme .sea-hud {
@@ -110,22 +110,44 @@
       border-bottom: 2px solid #fde68a !important;
     }
     .tet-theme .ipe-hero-card {
-      background: linear-gradient(135deg, rgba(122,12,24,0.96) 0%, rgba(168,21,36,0.94) 55%, rgba(120,53,15,0.95) 100%) !important;
-      border-color: #f6c453 !important;
+      background: linear-gradient(135deg, #6e0b14 0%, #991b1b 52%, #78350f 100%) !important;
+      border: 2px solid #fbbf24 !important;
       color: #fef3c7 !important;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42) !important;
     }
     .tet-theme .ipe-hero-card .text-sky-800,
-    .tet-theme .ipe-hero-card .text-sky-900 { color: #fde68a !important; }
+    .tet-theme .ipe-hero-card .text-sky-900 {
+      color: #fde68a !important;
+    }
+    .tet-theme .ipe-hero-title {
+      background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fed7aa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+    }
+    .tet-theme .tet-badge-main {
+      background: linear-gradient(90deg, #d97706 0%, #ea580c 100%) !important;
+      color: #fffbeb !important;
+      border: 1px solid #fde68a !important;
+    }
+    .tet-theme .tet-logo-ring {
+      background: linear-gradient(135deg, #991b1b 0%, #b45309 100%) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(251, 191, 36, 0.55) !important;
+    }
+    .tet-theme .update2-ribbon {
+      background: #fffbeb !important;
+      color: #7c2d12 !important;
+      border: 1px solid #fcd34d !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2) !important;
+    }
     .tet-theme header.sticky {
-      background: rgba(255, 253, 247, 0.96) !important;
-      border-bottom-color: #f6c453 !important;
+      background: rgba(255, 251, 235, 0.96) !important;
+      border-bottom-color: #f59e0b !important;
     }
     #tetPetalCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 5;
     }
-
   </style>
 </head>
 <body class="text-slate-800 tet-theme">
@@ -164,23 +186,23 @@
   <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
     <div class="mb-6 flex flex-col items-center justify-center text-center relative">
       <div class="ipe-hero-card relative inline-flex flex-wrap items-center justify-center gap-4 px-7 py-4 rounded-3xl border-2 border-sky-300/90 overflow-hidden">
-        <span class="bubble-anim absolute -top-2 right-6 text-xl select-none opacity-75">🫧</span>
-        <span class="fish-anim absolute bottom-1 right-4 text-lg select-none opacity-80">🐠</span>
-        <div class="float-slow w-14 h-14 rounded-full bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-600 text-amber-200 flex items-center justify-center shadow-lg ring-4 ring-sky-200">
-          <svg viewBox="0 0 120 120" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE Biển Xanh">
-            <circle cx="60" cy="60" r="52" stroke="#67e8f9" stroke-width="5" stroke-dasharray="10 6" />
-            <circle cx="60" cy="60" r="41" fill="#0369a1" stroke="#e0f2fe" stroke-width="3" />
-            <text x="60" y="71" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Inter, sans-serif">IPE</text>
+        <span class="bubble-anim absolute -top-1 right-6 text-lg select-none opacity-80">✨</span>
+        <span class="fish-anim absolute bottom-1 right-4 text-lg select-none opacity-85">🏮</span>
+        <div class="float-slow tet-logo-ring w-14 h-14 rounded-full text-amber-200 flex items-center justify-center">
+          <svg viewBox="0 0 120 120" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE Tết">
+            <circle cx="60" cy="60" r="52" stroke="#fde047" stroke-width="5" stroke-dasharray="10 6" />
+            <circle cx="60" cy="60" r="41" fill="#7f1d1d" stroke="#fef08a" stroke-width="3" />
+            <text x="60" y="71" text-anchor="middle" fill="#fef08a" font-size="30" font-weight="900" font-family="Inter, sans-serif">IPE</text>
           </svg>
         </div>
         <div class="text-left space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-600 to-teal-500 text-white text-[10px] font-black tracking-wider uppercase shadow-sm">
+            <span class="tet-badge-main px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-wider uppercase shadow-sm">
               🧧 TẾT EDITION
             </span>
             <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-200">Huy hiệu Xuân Sum Vầy • Grade 5</span>
           </div>
-          <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-sky-900 via-cyan-700 to-teal-700 bg-clip-text text-transparent">
+          <div class="ipe-hero-title text-xl md:text-2xl font-black tracking-wide">
             IPE LỚP 5 – VÒNG PHƯỜNG/XÃ 🌸🧧
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -1193,9 +1215,9 @@
   </script>
   <div class="pointer-events-none fixed bottom-0 left-0 right-0 z-10 overflow-hidden select-none">
     <div class="max-w-6xl mx-auto px-6 flex justify-between items-end text-2xl sm:text-3xl pb-2 opacity-85">
-      <span class="fish-anim">🐠🪸🐡</span>
-      <span class="bubble-anim text-xl">🫧🐬🫧</span>
-      <span class="fish-anim">🐢🐚🦀</span>
+      <span class="fish-anim">🏮🌸🧧</span>
+      <span class="bubble-anim text-xl">✨🎊✨</span>
+      <span class="fish-anim">🍊🌼🏮</span>
     </div>
     <svg class="w-full h-10 sm:h-12 block wave-anim" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path fill="rgba(14, 165, 233, 0.28)" d="M0,32 C240,72 480,0 720,36 C960,72 1200,10 1440,40 L1440,80 L0,80 Z"/>
