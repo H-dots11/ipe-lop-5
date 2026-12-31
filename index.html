@@ -3,570 +3,1252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPE Tiếng Anh Lớp 5 – Vòng Phường/Xã (Tết Edition)</title>
+  <title>IPE Lớp 5 - Vòng Phường/Xã (Update 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --red-1: #4a060d;
-      --red-2: #7f0d19;
-      --red-3: #a61624;
-      --gold: #f6c453;
-      --gold-soft: #fde68a;
-      --paper: #fffdf7;
-      --ink: #2a1114;
-      --muted: #6c464a;
-      --line: #ebd0a0;
-      --ok: #15803d;
-      --bad: #b91c1c;
-    }
-    * { box-sizing: border-box; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
     body {
-      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 10%, #cffafe 0%, transparent 38%),
+                  radial-gradient(circle at 85% 15%, #bae6fd 0%, transparent 40%),
+                  linear-gradient(180deg, #e0f2fe 0%, #cffafe 42%, #bae6fd 78%, #99f6e4 100%);
       min-height: 100vh;
-      color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(246, 196, 83, 0.24), transparent 45%),
-        radial-gradient(ellipse at 85% 15%, rgba(251, 113, 133, 0.18), transparent 48%),
-        linear-gradient(165deg, var(--red-1) 0%, var(--red-2) 55%, #2d0409 100%);
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-    #tetCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
+    @media (max-width: 640px) {
+      input[type="text"], button { font-size: 16px; }
+      .match-tile { min-height: 92px; padding: 0.65rem; }
+      .sea-hud { padding: 0.85rem; }
     }
-    .page {
-      position: relative;
-      z-index: 1;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 16px 16px 64px;
+    .sea-hud {
+      background: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
     }
-
-    /* Nav */
-    .topnav {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; background: var(--paper); border: 2px solid var(--gold);
-      border-radius: 18px; padding: 10px 16px; margin-bottom: 16px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    .timer-frame {
+      background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.42), rgba(255,255,255,0.18));
+      clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+      border-top: 2px solid #e0f2fe;
+      border-bottom: 2px solid #e0f2fe;
     }
-    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .nav-logo {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, #b91c1c, #ea580c, #eab308);
-      color: #fff; font-weight: 900; font-size: 13px; display: grid; place-items: center;
-      border: 1px solid #fef08a;
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-18px); }
     }
-    .nav-title { font-weight: 900; font-size: 15px; color: #5c0912; }
-    .nav-sub { font-size: 11.5px; color: var(--muted); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .nav-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 12px;
-      border: 1px solid #d9b06a; background: #fef7e6; color: #4a060d;
-      font-weight: 700; font-size: 12.5px; text-decoration: none; cursor: pointer;
+    .wave-anim {
+      animation: waveMove 4.5s ease-in-out infinite;
     }
-    .nav-pill:hover { background: #fde68a; }
-    .nav-pill.active { background: linear-gradient(135deg, #991b1b, #b45309); color: #fff; border-color: var(--gold); }
-
-    /* Hero */
-    .hero {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(127, 13, 25, 0.96), rgba(166, 22, 36, 0.94) 58%, rgba(120, 53, 15, 0.94));
-      border: 2px solid var(--gold); border-radius: 24px;
-      padding: 26px 24px; color: #fff;
-      display: grid; grid-template-columns: 1.5fr auto; gap: 18px; align-items: center;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45); margin-bottom: 16px;
+    .pron-u {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      text-decoration-color: #0284c7;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; text-align: center; } }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(253, 230, 138, 0.5);
-      font-size: 12px; font-weight: 700; color: var(--gold-soft); margin-bottom: 10px;
+    .match-tile {
+      background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 48%, #cbd5e1 100%);
+      border: 2px solid #f8fafc;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.9);
     }
-    .hero h1 { margin: 0; font-size: 28px; color: var(--gold-soft); }
-    .hero p { margin: 8px 0 0; color: rgba(255, 251, 235, 0.92); font-size: 14px; max-width: 640px; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    @media (max-width: 820px) { .hero-pills { justify-content: center; } }
-    .hero-pill {
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(42, 6, 10, 0.45); border: 1px solid rgba(246, 196, 83, 0.45);
-      font-size: 12.5px; font-weight: 600; color: #fef3c7;
+    .match-tile.selected {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.35), 0 10px 18px rgba(2, 132, 199, 0.25);
+      transform: translateY(-2px);
     }
-    .couplet-box {
-      background: rgba(42, 6, 10, 0.7); border: 1.5px solid var(--gold);
-      border-radius: 16px; padding: 14px 20px; text-align: center;
-      color: var(--gold-soft); font-weight: 800; font-size: 14.5px; line-height: 1.6;
-      box-shadow: inset 0 0 18px rgba(246, 196, 83, 0.12);
+    .match-tile.matched {
+      background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #16a34a;
+      opacity: 0.72;
     }
-
-    /* Info + KPI */
-    .info-card {
-      background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
-      padding: 16px 18px; margin-bottom: 16px;
-      display: grid; grid-template-columns: 1fr 1fr repeat(3, 145px); gap: 12px; align-items: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    .match-tile.wrong {
+      background: linear-gradient(145deg, #fee2e2 0%, #fecaca 100%);
+      border-color: #dc2626;
     }
-    @media (max-width: 1020px) { .info-card { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .info-card { grid-template-columns: 1fr; } }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .field input {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid #d7b887; font-size: 14px; background: #fff; color: var(--ink);
+    .update2-ribbon {
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.28);
+      white-space: nowrap;
     }
-    .kpi { border-radius: 15px; padding: 11px 13px; border: 1px solid #e7c587; background: #fef7e6; }
-    .kpi.gold { background: linear-gradient(135deg, #fffbeb, #fde68a); border-color: #d97706; }
-    .kpi .k-lbl { font-size: 11px; font-weight: 800; color: #92400e; }
-    .kpi .k-val { font-size: 19px; font-weight: 900; color: #4a060d; margin-top: 2px; }
-
-    /* Cards */
-    .section-card {
-      background: var(--paper); border: 1.5px solid var(--line); border-radius: 22px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
-    .section-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 14px;
+    .float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
     }
-    .section-head h2 { margin: 0; font-size: 18px; color: #5c0912; }
-
-    .deck-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-    @media (max-width: 980px) { .deck-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .deck-grid { grid-template-columns: 1fr; } }
-    .deck-tile {
-      text-align: left; padding: 15px; border-radius: 16px;
-      border: 2px solid #dec08e; background: #fff9eb; color: var(--ink); cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+    .ipe-hero-card {
+      background: linear-gradient(135deg, rgba(240,249,255,0.97) 0%, rgba(207,250,254,0.96) 52%, rgba(204,251,241,0.97) 100%);
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
-    .deck-tile:hover { transform: translateY(-3px); border-color: #b91c1c; }
-    .deck-tile.active { border-color: #991b1b; background: #fef3c7; box-shadow: 0 8px 20px rgba(153, 27, 27, 0.16); }
-    .deck-tile.quick { background: linear-gradient(135deg, #991b1b, #b45309); color: #ffffff; border-color: var(--gold); }
-    .deck-tile .tag {
-      display: inline-block; padding: 3px 8px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; background: #fde68a; color: #7f0d19; margin-bottom: 8px;
+    @keyframes bubbleFloat {
+      0% { transform: translateY(0) scale(0.95); opacity: 0.35; }
+      50% { transform: translateY(-16px) scale(1.05); opacity: 0.7; }
+      100% { transform: translateY(0) scale(0.95); opacity: 0.35; }
     }
-    .deck-tile.quick .tag { background: rgba(255,255,255,0.22); color: #ffffff; }
-    .deck-tile h3 { margin: 0 0 5px; font-size: 15.5px; color: #4a060d; }
-    .deck-tile p { margin: 0; font-size: 12.5px; color: #6c464a; line-height: 1.45; }
-    .deck-tile.quick h3,
-    .deck-tile.quick p { color: #ffffff; }
-
-    .cross-links {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding-top: 12px; border-top: 1px dashed #dec08e; font-size: 13px;
+    @keyframes fishSwim {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(14px) rotate(-3deg); }
     }
-    .cross-links a { color: #991b1b; font-weight: 700; text-decoration: none; }
-    .cross-links a:hover { text-decoration: underline; }
-
-    /* Workspace */
-    .progress-wrap { height: 8px; border-radius: 999px; background: #f3e2c3; overflow: hidden; margin-bottom: 12px; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #b91c1c, #ea580c, #eab308); transition: width 0.2s ease; }
-
-    .topic-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .t-pill {
-      padding: 5px 11px; border-radius: 999px; border: 1px solid #dec08e;
-      background: #fff9eb; color: #4a060d; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .t-pill.active { background: #991b1b; color: #fff; border-color: #991b1b; }
-
-    .q-list { display: flex; flex-direction: column; gap: 12px; }
-    .q-card { border: 1px solid #e5caa0; border-radius: 16px; padding: 14px 16px; background: #fff; }
-    .q-card.flagged { border-color: #d97706; background: #fffdf2; }
-    .q-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 9px; font-weight: 700; }
-    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (max-width: 640px) { .opts { grid-template-columns: 1fr; } }
-    .opt {
-      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
-      border: 1px solid #ead4b3; border-radius: 11px; background: #fffcf5; cursor: pointer; font-size: 13.5px;
-    }
-    .opt.correct { background: #dcfce7; border-color: var(--ok); color: var(--ok); font-weight: 700; }
-    .opt.wrong { background: #fee2e2; border-color: var(--bad); color: var(--bad); }
-    .exp { margin-top: 9px; font-size: 12.5px; color: var(--muted); background: #fef7e6; padding: 8px 11px; border-radius: 9px; border-left: 3px solid #b45309; }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
-    button {
-      border: none; border-radius: 11px; padding: 9px 14px; font-size: 13.5px;
-      font-weight: 700; cursor: pointer; background: #991b1b; color: #fff;
-    }
-    button.ghost { background: #fef3c7; color: #4a060d; border: 1px solid #d9b06a; }
-    button.danger { background: #7f1d1d; }
-    button.small { padding: 6px 10px; font-size: 12px; }
-
-    .timer-pill {
-      padding: 7px 12px; border-radius: 10px; background: #fef3c7;
-      border: 1px solid #d9b06a; color: #7f0d19; font-weight: 800; font-variant-numeric: tabular-nums;
-    }
-    .timer-pill.low { background: #fee2e2; color: var(--bad); border-color: #fca5a5; }
-
-    .summary { margin-top: 14px; padding: 15px; border-radius: 16px; background: #fef7e6; border: 1.5px solid #e2b86d; font-size: 14px; }
-    .topic-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
-    .tb { background: #fff; border: 1px solid #e7c587; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
-
-    .history-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-top: 10px; }
-    .h-card { border: 1px solid #e5caa0; border-radius: 13px; padding: 11px 13px; background: #fff; font-size: 13px; }
-    .h-top { display: flex; justify-content: space-between; font-weight: 800; }
-    .h-sub { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .bubble-anim { animation: bubbleFloat 5s ease-in-out infinite; }
+    .fish-anim { animation: fishSwim 4.2s ease-in-out infinite; }
   </style>
 </head>
-<body>
-  <canvas id="tetCanvas"></canvas>
-
-  <div class="page">
-    <nav class="topnav" aria-label="Điều hướng bộ đề">
-      <a class="nav-brand" href="#top">
-        <div class="nav-logo">IPE</div>
+<body class="text-slate-800">
+  <header class="sticky top-0 z-30 bg-sky-50/90 backdrop-blur border-b border-sky-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 via-sky-600 to-teal-500 text-white font-black flex items-center justify-center shadow">
+          IPE
+        </div>
         <div>
-          <div class="nav-title">IPE Tiếng Anh Lớp 5 – Tết Edition 🌸</div>
-          <div class="nav-sub">Ngân hàng 28 câu • 4 bộ đề • Phân tích chuyên đề • Nhạc Xuân</div>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a class="nav-pill" href="ipt_toan_lop_5_tet.html">🚀 Sang IPT Toán</a>
-        <a class="nav-pill" href="ipv_tieng_viet_lop_5_tet.html">📜 Sang IPV Tiếng Việt</a>
-        <button id="btnSynth" class="nav-pill" type="button">🏮 Nhạc Xuân: Tắt</button>
-        <a class="nav-pill active" href="#top">🏠 Trang chủ</a>
-      </div>
-    </nav>
-
-    <section class="hero" id="top">
-      <div>
-        <div class="hero-tag">🧧 XUÂN SUM VẦY • HUY HIỆU IPE • GRADE 5</div>
-        <h1>IPE TIẾNG ANH LỚP 5 – TẾT EDITION</h1>
-        <p>Luyện tập Vocabulary, Grammar, Communication &amp; Reading theo 4 bộ đề Tết riêng biệt, thống kê điểm từng chuyên đề, ôn lại câu sai/đã lưu kèm nhạc Xuân thư giãn.</p>
-        <div class="hero-pills">
-          <span class="hero-pill">📚 Vocabulary</span>
-          <span class="hero-pill">✍️ Grammar</span>
-          <span class="hero-pill">💬 Communication</span>
-          <span class="hero-pill">📖 Reading</span>
-        </div>
-      </div>
-      <div class="couplet-box">
-        Chúc mừng năm mới<br/>
-        Học giỏi tiếng Anh<br/>
-        Vạn sự như ý
-      </div>
-    </section>
-
-    <section class="info-card">
-      <div class="field">
-        <label for="studentName">🧧 Họ và tên (Tùy chọn)</label>
-        <input id="studentName" type="text" placeholder="VD: Nguyễn Minh Anh" />
-      </div>
-      <div class="field">
-        <label for="schoolClass">🏫 Trường / Lớp (Tùy chọn)</label>
-        <input id="schoolClass" type="text" placeholder="VD: TH An Hải - 5/1" />
-      </div>
-      <div class="kpi gold">
-        <div class="k-lbl">🏆 KỶ LỤC IPE</div>
-        <div id="bestScore" class="k-val">0.0 đ</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">📊 ĐÃ CHỌN</div>
-        <div id="answeredKpi" class="k-val">0/10</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">⭐ ĐÃ LƯU</div>
-        <div id="flaggedKpi" class="k-val">0 câu</div>
-      </div>
-    </section>
-
-    <section class="section-card">
-      <div class="section-head">
-        <h2>🌸 Chọn bộ đề thi IPE Tết Edition</h2>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="synthPreset" aria-label="Preset nhạc Xuân" style="padding:6px 10px; border-radius:9px; border:1px solid #d7b887;">
-            <option value="spring">Nhạc Xuân: Rộn Ràng</option>
-            <option value="ly">Nhạc Xuân: Lý Cây Bông</option>
-            <option value="lofi">Nhạc Xuân: Lofi Đón Tết</option>
-          </select>
-          <button id="btnPetalToggle" class="ghost small" type="button">🌼 Hoa rơi: Bật</button>
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">IPE Lớp 5 – Vòng Phường/Xã 🌊</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500">Luyện thi chuẩn cấu trúc • 🐢 Rùa biển &amp; 🎶 Âm nhạc</p>
         </div>
       </div>
 
-      <div class="deck-grid">
-        <button class="deck-tile active" data-deck="de1" type="button">
-          <span class="tag">10 câu</span>
-          <h3>🧧 Đề 1 • Khởi động Xuân</h3>
-          <p>Từ vựng Tết, thì cơ bản, giới từ &amp; giao tiếp hàng ngày.</p>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
+        <a href="./ipt_toan_lop_5.html"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+          📐 Sang IPT Toán
+        </a>
+        <a href="./ipv_tieng_viet_lop_5.html"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">
+          📖 Sang IPV Tiếng Việt
+        </a>
+        <button id="bgmToggleBtn" type="button" onclick="toggleBgm()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+          🎹 Piano Pomodoro: Bật
         </button>
-        <button class="deck-tile" data-deck="de2" type="button">
-          <span class="tag">10 câu</span>
-          <h3>🏮 Đề 2 • Hội hoa Xuân</h3>
-          <p>So sánh hơn/nhất, quá khứ đơn, danh động từ &amp; cấu trúc.</p>
-        </button>
-        <button class="deck-tile" data-deck="de3" type="button">
-          <span class="tag">8 câu</span>
-          <h3>🎆 Đề 3 • Nâng cao</h3>
-          <p>Đọc hiểu đoạn ngắn, từ loại, trọng âm &amp; tình huống giao tiếp.</p>
-        </button>
-        <button class="deck-tile quick" data-deck="quick10" type="button">
-          <span class="tag">Xoay vòng</span>
-          <h3>⚡ Luyện nhanh (10 câu)</h3>
-          <p>Trộn ngẫu nhiên 10 câu từ ngân hàng 28 câu Tiếng Anh lớp 5.</p>
+        <button type="button" onclick="goHome()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          🏠 Trang chủ
         </button>
       </div>
+    </div>
+  </header>
 
-      <div class="cross-links">
-        <span>Chuyển sang môn khác (file riêng):</span>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a href="ipt_toan_lop_5_tet.html">Mở IPT Toán Lớp 5 Tết →</a>
-          <a href="ipv_tieng_viet_lop_5_tet.html">Mở IPV Tiếng Việt Lớp 5 Tết →</a>
+  <main class="max-w-6xl mx-auto px-4 py-6 pb-32">
+    <div class="mb-6 flex flex-col items-center justify-center text-center relative">
+      <div class="ipe-hero-card relative inline-flex flex-wrap items-center justify-center gap-4 px-7 py-4 rounded-3xl border-2 border-sky-300/90 overflow-hidden">
+        <span class="bubble-anim absolute -top-2 right-6 text-xl select-none opacity-75">🫧</span>
+        <span class="fish-anim absolute bottom-1 right-4 text-lg select-none opacity-80">🐠</span>
+        <div class="float-slow w-14 h-14 rounded-full bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-600 text-amber-200 flex items-center justify-center shadow-lg ring-4 ring-sky-200">
+          <svg viewBox="0 0 120 120" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo IPE Biển Xanh">
+            <circle cx="60" cy="60" r="52" stroke="#67e8f9" stroke-width="5" stroke-dasharray="10 6" />
+            <circle cx="60" cy="60" r="41" fill="#0369a1" stroke="#e0f2fe" stroke-width="3" />
+            <text x="60" y="71" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Inter, sans-serif">IPE</text>
+          </svg>
+        </div>
+        <div class="text-left space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-600 to-teal-500 text-white text-[10px] font-black tracking-wider uppercase shadow-sm">
+              🌊 OCEAN EDITION
+            </span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-800">Huy hiệu IPE Biển Xanh • Grade 5</span>
+          </div>
+          <div class="text-xl md:text-2xl font-black bg-gradient-to-r from-sky-900 via-cyan-700 to-teal-700 bg-clip-text text-transparent">
+            IPE LỚP 5 – VÒNG PHƯỜNG/XÃ 🐬🌊
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
+              🎧 50 Nghe
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 text-[10px] font-extrabold tracking-wide uppercase border border-indigo-200">
+              🌉 50 Sắp xếp
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-purple-100 text-sky-900 text-[10px] font-extrabold tracking-wide uppercase border border-sky-200">
+              ✍️ 60 Điền từ
+            </span>
+            <span class="update2-ribbon px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold tracking-wide uppercase border border-emerald-200">
+              🗣️ 40 Phát âm
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="homeScreen" class="space-y-6">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-sky-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div>
+          <label class="block text-xs font-bold text-sky-700 mb-1">🎒 Họ và tên (Tùy chọn)</label>
+          <input id="studentNameInput" type="text" placeholder="VD: Nguyễn Minh Anh"
+            class="w-full px-4 py-2.5 rounded-2xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-teal-700 mb-1">🏫 Trường / Lớp (Tùy chọn)</label>
+          <input id="studentClassInput" type="text" placeholder="VD: TH Trần Hưng Đạo - 5/1"
+            class="w-full px-4 py-2.5 rounded-2xl border border-orange-200 focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-400 text-white flex items-center justify-center text-xl font-black">♛</div>
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">🏆 Kỷ lục IPE</div>
+            <div id="bestScoreDisplay" class="text-xl font-black text-amber-900">100 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-sky-100/90 via-cyan-50/90 to-teal-50/90 rounded-3xl p-5 border border-sky-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-sky-950">📚 Chọn bộ đề thi IPE Lớp 5</h2>
+          <span class="text-xs font-semibold text-sky-700">50 Nghe • 50 Sắp xếp • 60 Điền từ (4 đáp án + chữ đầu) • 40 Phát âm</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button id="pack1Btn" type="button" onclick="selectPack('pack1')"
+            class="text-left bg-white p-4 rounded-2xl border-2 border-sky-500 shadow-sm transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-slate-900">📘 Đề 1 • Giữa HK2</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-sky-700">Xoay vòng</span>
+            </div>
+            <p class="text-xs text-slate-600">50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm</p>
+          </button>
+
+          <button id="pack2Btn" type="button" onclick="selectPack('pack2')"
+            class="text-left bg-white p-4 rounded-2xl border-2 border-sky-200 hover:border-sky-400 transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-slate-900">📕 Đề 2 • Cuối HK2</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Xoay vòng</span>
+            </div>
+            <p class="text-xs text-slate-600">Đảo cấu trúc lựa chọn &amp; luyện phản xạ xoay vòng</p>
+          </button>
+
+          <button id="pronBtn" type="button" onclick="startPronunciationSet()"
+            class="text-left bg-gradient-to-br from-sky-500 to-cyan-600 text-white p-4 rounded-2xl border-2 border-sky-300 shadow hover:brightness-105 transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold">🗣️ Bộ đề Phát âm (40 câu)</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20">10đ/câu</span>
+            </div>
+            <p class="text-xs text-sky-50">40 câu phân biệt phát âm khác nhau • Có loa nghe thử</p>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-semibold text-sky-900">
+          <span>🔗 Chuyển sang môn khác (Giữa HK2 &amp; Cuối HK2):</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="./ipt_toan_lop_5.html"
+              class="underline font-extrabold text-indigo-700 hover:text-indigo-900">
+              Mở IPT Toán Lớp 5 →
+            </a>
+            <a href="./ipv_tieng_viet_lop_5.html"
+              class="underline font-extrabold text-teal-700 hover:text-teal-900">
+              Mở IPV Tiếng Việt Lớp 5 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button type="button" onclick="startExam('full')"
+          class="text-left bg-gradient-to-br from-sky-100 to-cyan-100 hover:from-sky-200/80 hover:to-cyan-200/80 border-2 border-sky-600 rounded-3xl p-5 transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-cyan-600 text-white flex items-center justify-center text-2xl shrink-0">⏱</div>
+          <div>
+            <div class="text-lg font-extrabold text-sky-950">🎯 Thi chính thức (200 câu)</div>
+            <div class="text-sm font-bold text-sky-700">30 phút đếm ngược • 50 Nghe • 50 Sắp xếp • 60 Điền từ • 40 Phát âm</div>
+            <p class="text-xs text-slate-600 mt-1">Làm toàn bộ đề được xáo trộn, chấm điểm &amp; phân tích chi tiết.</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="startExam('quick')"
+          class="text-left bg-gradient-to-br from-teal-50 to-emerald-100/80 hover:from-teal-100 hover:to-emerald-200/70 border-2 border-teal-500 rounded-3xl p-5 transition flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-600 text-white flex items-center justify-center text-2xl shrink-0">⚡</div>
+          <div>
+            <div class="text-lg font-extrabold text-teal-950">🔥 Luyện nhanh (20 câu)</div>
+            <div class="text-sm font-bold text-teal-700">5 câu mỗi dạng • Chọn ngẫu nhiên</div>
+            <p class="text-xs text-slate-600 mt-1">5 Nghe, 5 Điền từ (4 đáp án), 5 Sắp xếp, 5 Phát âm.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">🐢 5 Bài tự luyện (50 đề • Mỗi bài 1 đề hiện, 9 đề ẩn) ✨</h2>
+          <span class="text-xs font-semibold text-sky-700">Tổng 50 đề xoay vòng • Bấm vào để bốc đề ngẫu nhiên</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="startDailyRound(1)"
+            class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-amber-900">🧩 Bài 1: Đảo từ vựng</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">1/10</span>
+            </div>
+            <div class="text-xs text-amber-700 mt-0.5">📖🌴 1 đề hiện • 9 đề ẩn • 100đ</div>
+          </button>
+          <button type="button" onclick="startDailyRound(2)"
+            class="p-4 rounded-2xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-left transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-cyan-900">🌉 Bài 2: Cầu gỗ sắp xếp</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-cyan-200 text-cyan-900">1/10</span>
+            </div>
+            <div class="text-xs text-cyan-700 mt-0.5">🪵🦀 1 đề hiện • 9 đề ẩn • 100đ</div>
+          </button>
+          <button type="button" onclick="startDailyRound(3)"
+            class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-left transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-sky-900">🐢 Bài 3: Rùa con về biển</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-200 text-sky-900">1/10</span>
+            </div>
+            <div class="text-xs text-sky-700 mt-0.5">🎧🌊 1 đề hiện • 9 đề ẩn • 100đ</div>
+          </button>
+          <button type="button" onclick="startDailyRound(4)"
+            class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-left transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-indigo-900">🏰 Bài 4: Pháo đài điền từ</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-900">1/10</span>
+            </div>
+            <div class="text-xs text-indigo-700 mt-0.5">✍️⭐ 4 đáp án + chữ đầu • 100đ</div>
+          </button>
+          <button type="button" onclick="startMatchRound()"
+            class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-left transition sm:col-span-2 lg:col-span-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-emerald-900">🖼️ Bài 5: Nối từ tiếng Anh với hình ảnh (Match word/phrase with picture)</span>
+              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900">1 đề hiện • 9 đề ẩn</span>
+            </div>
+            <div class="text-xs text-emerald-700 mt-0.5">☂️🎅🎂🏊🪁💬 Ghép 6 cặp thẻ nâng cao kiểu IOE • Có âm thanh đọc từ • 100đ</div>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="section-card">
-      <div class="section-head">
-        <h2 id="activeDeckTitle">Đề 1 • Khởi động Xuân</h2>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <div id="timerPill" class="timer-pill">25:00</div>
-          <button id="btnTimer" class="ghost small" type="button">Bắt đầu</button>
-          <button id="btnReview" class="ghost small" type="button">Chỉ xem sai/lưu: Tắt</button>
+    <section id="quizScreen" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-3 sea-hud rounded-3xl p-4 text-white flex flex-col items-center justify-center text-center gap-1.5">
+          <div id="hudScore" class="text-lg font-black tracking-wide drop-shadow">🔒 Đã làm: 0/0</div>
+          <div class="w-full max-w-[190px] timer-frame py-1.5 px-4">
+            <div id="hudTimer" class="text-2xl font-black tracking-wider">30:00</div>
+          </div>
+          <div id="hudStudent" class="text-sm font-bold text-sky-50 truncate max-w-full">🐢 Học sinh IPE</div>
+        </div>
+
+        <div class="lg:col-span-9 bg-white/95 rounded-3xl p-5 md:p-6 border-2 border-sky-200 shadow-lg space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="quizBadge" class="inline-block text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+                Bài thi
+              </span>
+              <span id="quizProgressText" class="ml-2 text-sm font-bold text-slate-600">Câu 1/10</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="speakBtn" type="button" onclick="speakCurrentQuestion()"
+                class="hidden px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold transition">
+                🔊 Nghe đọc
+              </button>
+              <button type="button" onclick="openSubmitModal()"
+                class="px-4 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-extrabold shadow transition">
+                ✈️ Nộp bài
+              </button>
+            </div>
+          </div>
+
+          <div id="questionArea" class="space-y-4"></div>
+
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <button type="button" onclick="prevQuestion()"
+              class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              ← 🐚 Câu trước
+            </button>
+            <button type="button" onclick="nextQuestion()"
+              class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">
+              Câu tiếp 🐠 →
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
-      <div id="topicPills" class="topic-pills"></div>
-      <div id="questionList" class="q-list"></div>
-
-      <div class="actions">
-        <button id="btnSubmit" type="button">Nộp bài &amp; Chấm điểm</button>
-        <button id="btnReset" class="ghost" type="button">Làm lại đề</button>
-      </div>
-      <div id="summary" class="summary" hidden></div>
-    </section>
-
-    <section class="section-card">
-      <div class="section-head">
-        <h2>🧧 Lịch sử làm bài IPE Tết (localStorage)</h2>
-        <div style="display:flex; gap:8px;">
-          <button id="btnExport" class="ghost small" type="button">Xuất JSON</button>
-          <button id="btnClearHist" class="danger small" type="button">Xoá lịch sử</button>
+      <div class="relative overflow-hidden rounded-3xl border-2 border-sky-300 bg-gradient-to-b from-sky-200 via-amber-100 to-amber-200 h-28 shadow-inner">
+        <div class="absolute left-3 top-2 text-3xl select-none">🌴☀️🌺</div>
+        <div class="absolute right-4 top-2 text-3xl select-none">🦀⭐🐚🐬</div>
+        <div class="absolute left-6 bottom-2 text-xs font-extrabold text-amber-900 bg-white/75 px-2.5 py-0.5 rounded-full">
+          🥚 Tổ trứng
         </div>
+        <div id="turtleRunner" class="absolute bottom-2 text-3xl transition-all duration-500 select-none" style="left: 10%;">
+          🐢
+        </div>
+        <div class="absolute right-6 bottom-2 text-xs font-extrabold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full">
+          🌊🐠 Biển xanh
+        </div>
+        <div class="wave-anim absolute -bottom-3 left-0 right-0 h-5 bg-cyan-400/45 rounded-t-full"></div>
       </div>
-      <div id="historyGrid" class="history-grid"></div>
     </section>
+
+    <section id="resultScreen" class="hidden bg-white rounded-3xl p-6 md:p-8 border border-indigo-100 shadow-lg space-y-5">
+      <div class="text-center space-y-2">
+        <div class="text-4xl">🏆🎉🐢</div>
+        <h2 class="text-2xl font-black text-slate-900">Hoàn thành bài làm!</h2>
+        <p id="resultSummary" class="text-slate-600 font-semibold"></p>
+      </div>
+      <div id="reviewList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+      <div class="flex justify-center gap-3 pt-2">
+        <button type="button" onclick="goHome()"
+          class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition">
+          🏠 Về trang chọn đề
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-sky-200 space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 text-sky-700 flex items-center justify-center text-2xl">
+        ✈️
+      </div>
+      <h3 class="text-xl font-black text-slate-900">Nộp bài thi IPE?</h3>
+      <p id="submitModalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeSubmitModal()"
+          class="w-1/2 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+          Làm tiếp
+        </button>
+        <button type="button" onclick="submitExam()"
+          class="w-1/2 py-3 rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-white font-black text-sm shadow-lg hover:brightness-105 transition">
+          🚀 Nộp ngay
+        </button>
+      </div>
+    </div>
   </div>
 
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl"></div>
+
   <script>
-    // Hoa mai & hoa đào rơi
-    (() => {
-      const c = document.getElementById("tetCanvas"), ctx = c.getContext("2d");
-      let on = true;
-      const petals = Array.from({ length: 52 }, () => ({
-        x: Math.random(), y: Math.random(), r: 3 + Math.random() * 4.5,
-        vy: 0.001 + Math.random() * 0.0022, vx: (Math.random() - 0.5) * 0.0015,
-        color: Math.random() > 0.45 ? "#fbbf24" : "#fda4af"
-      }));
-      function resize() { c.width = innerWidth; c.height = innerHeight; }
-      function draw() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        if (on) {
-          for (const p of petals) {
-            p.y += p.vy; p.x += p.vx + Math.sin(p.y * 25) * 0.0008;
-            if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
-            ctx.fillStyle = p.color;
-            ctx.beginPath(); ctx.arc(p.x * c.width, p.y * c.height, p.r, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      addEventListener("resize", resize); resize(); draw();
-      document.getElementById("btnPetalToggle").addEventListener("click", (e) => {
-        on = !on; e.target.textContent = on ? "🌼 Hoa rơi: Bật" : "🌼 Hoa rơi: Tắt";
-      });
-    })();
-
-    const BANK = [
-      { id: "e1", topic: "Vocabulary", q: "People often ____ peach blossoms to decorate their houses for Tet.", opts: ["decorate", "buy", "clean", "sweep"], ans: 1, exp: "Buy peach blossoms (mua hoa đào) để trang trí nhà dịp Tết." },
-      { id: "e2", topic: "Vocabulary", q: "What is the opposite of 'noisy'?", opts: ["loud", "quiet", "busy", "crowded"], ans: 1, exp: "Noisy (ồn ào) trái nghĩa với quiet (yên tĩnh)." },
-      { id: "e3", topic: "Grammar", q: "She ____ to Da Nang with her family last Tet holiday.", opts: ["go", "goes", "went", "going"], ans: 2, exp: "Last Tet holiday → quá khứ đơn: went." },
-      { id: "e4", topic: "Communication", q: "____ do you visit your grandparents? – Once a week.", opts: ["How many", "How often", "How long", "How much"], ans: 1, exp: "Trả lời 'Once a week' → hỏi tần suất dùng How often." },
-      { id: "e5", topic: "Vocabulary", q: "Children receive ____ money in red envelopes during Tet.", opts: ["lucky", "luck", "luckily", "unlucky"], ans: 0, exp: "Lucky money = tiền lì xì." },
-      { id: "e6", topic: "Grammar", q: "We have English ____ Monday and Friday.", opts: ["in", "at", "on", "to"], ans: 2, exp: "Thứ trong tuần dùng giới từ on." },
-      { id: "e7", topic: "Grammar", q: "My brother ____ his bike to school every day.", opts: ["ride", "rides", "rode", "riding"], ans: 1, exp: "Chủ ngữ số ít + every day → thêm 's': rides." },
-      { id: "e8", topic: "Vocabulary", q: "We shouldn't ____ litter on the street.", opts: ["throw", "drop", "make", "take"], ans: 1, exp: "Cụm từ đúng: drop litter (xả rác)." },
-      { id: "e9", topic: "Communication", q: "Could you pass me the salt, ____?", opts: ["please", "thanks", "sorry", "ok"], ans: 0, exp: "Lời đề nghị lịch sự dùng please." },
-      { id: "e10", topic: "Grammar", q: "There ____ a big firework display in the city center tonight.", opts: ["is", "are", "was", "were"], ans: 0, exp: "A big firework display (số ít) + tonight → is." },
-
-      { id: "e11", topic: "Grammar", q: "This river is ____ than that one.", opts: ["wide", "wider", "widest", "more wide"], ans: 1, exp: "So sánh hơn tính từ ngắn: wider." },
-      { id: "e12", topic: "Grammar", q: "I'm looking forward to ____ my cousins this spring.", opts: ["meet", "met", "meeting", "meets"], ans: 2, exp: "Look forward to + V-ing." },
-      { id: "e13", topic: "Grammar", q: "He can speak English ____ than I do.", opts: ["good", "well", "better", "best"], ans: 2, exp: "So sánh hơn của trạng từ well là better." },
-      { id: "e14", topic: "Grammar", q: "Don't forget ____ your homework before visiting relatives.", opts: ["do", "doing", "to do", "did"], ans: 2, exp: "Forget to do sth: quên phải làm việc gì." },
-      { id: "e15", topic: "Vocabulary", q: "The movie was so ____ that we almost fell asleep.", opts: ["boring", "bored", "exciting", "excited"], ans: 0, exp: "Tính chất của bộ phim → boring." },
-      { id: "e16", topic: "Communication", q: "A: 'Happy New Year!' – B: '____'", opts: ["You're welcome.", "The same to you!", "No, thanks.", "I'm fine."], ans: 1, exp: "Đáp lại lời chúc: The same to you!" },
-      { id: "e17", topic: "Grammar", q: "How ____ banh chung did your grandmother make?", opts: ["much", "many", "long", "often"], ans: 1, exp: "Đếm số lượng cái bánh → How many." },
-      { id: "e18", topic: "Vocabulary", q: "On New Year's Eve, families gather to ____ the new year.", opts: ["welcome", "forget", "sleep", "leave"], ans: 0, exp: "Welcome the new year = đón chào năm mới." },
-      { id: "e19", topic: "Grammar", q: "They ____ making Chung cake in the kitchen right now.", opts: ["is", "are", "was", "be"], ans: 1, exp: "Right now + They → hiện tại tiếp diễn: are." },
-      { id: "e20", topic: "Communication", q: "Would you like some candied fruit? – ____", opts: ["Yes, please.", "Yes, I am.", "No, I don't.", "Here you are."], ans: 0, exp: "Đáp lại lời mời lịch sự: Yes, please." },
-
-      { id: "e21", topic: "Reading", q: "Passage: 'Tet is in late January or early February.' When does Tet usually happen?", opts: ["In summer", "In late Jan or early Feb", "In December", "In autumn"], ans: 1, exp: "Theo đoạn văn: late January or early February." },
-      { id: "e22", topic: "Reading", q: "Passage: 'People clean their homes to sweep away bad luck.' Why do people clean their homes?", opts: ["To buy food", "To sweep away bad luck", "To go to school", "To play games"], ans: 1, exp: "Thông tin trực tiếp: to sweep away bad luck." },
-      { id: "e23", topic: "Vocabulary", q: "Which word is related to Tet in Vietnam?", opts: ["Pumpkin", "Apricot blossom", "Snowman", "Turkey"], ans: 1, exp: "Apricot blossom (hoa mai) gắn với Tết Việt Nam." },
-      { id: "e24", topic: "Grammar", q: "If it ____ sunny tomorrow, we will go to the flower market.", opts: ["is", "was", "will be", "are"], ans: 0, exp: "Câu điều kiện loại 1: If + hiện tại đơn (is)." },
-      { id: "e25", topic: "Communication", q: "Excuse me, ____ is the nearest post office?", opts: ["where", "what", "when", "who"], ans: 0, exp: "Hỏi đường/địa điểm dùng where." },
-      { id: "e26", topic: "Vocabulary", q: "My aunt always cooks ____ food for the family reunion.", opts: ["delicious", "noisy", "heavy", "cheaply"], ans: 0, exp: "Bổ nghĩa cho danh từ food → tính từ delicious." },
-      { id: "e27", topic: "Reading", q: "Passage: 'Nam loves watching lion dances.' What does Nam enjoy?", opts: ["Cooking", "Lion dances", "Swimming", "Drawing"], ans: 1, exp: "Thông tin trực tiếp: watching lion dances." },
-      { id: "e28", topic: "Grammar", q: "Neither Lan ____ Minh went to the park yesterday.", opts: ["or", "nor", "and", "but"], ans: 1, exp: "Cấu trúc cố định: Neither... nor..." }
+    const LISTEN_BASE = [
+      ['Where are you from? I am from Da Nang.', ['Da Nang', 'Ha Noi', 'Hue', 'Can Tho'], 'Da Nang'],
+      ['My favorite subject is English.', ['Maths', 'English', 'Art', 'Music'], 'English'],
+      ['She goes to school at seven o clock.', ['6:00', '6:30', '7:00', '7:30'], '7:00'],
+      ['There is a lighthouse near the port.', ['bridge', 'lighthouse', 'market', 'museum'], 'lighthouse'],
+      ['We planted trees along the coast.', ['forest', 'desert', 'coast', 'valley'], 'coast'],
+      ['He has a sore throat today.', ['headache', 'toothache', 'sore throat', 'fever'], 'sore throat'],
+      ['They went camping in the mountains.', ['beach', 'mountains', 'zoo', 'library'], 'mountains'],
+      ['The turtle laid eggs on the sand.', ['rocks', 'grass', 'sand', 'water'], 'sand'],
+      ['I would like a glass of orange juice.', ['apple milk', 'orange juice', 'hot tea', 'lemonade'], 'orange juice'],
+      ['Please turn off the lights when leaving.', ['fans', 'doors', 'lights', 'windows'], 'lights'],
+      ['They visited the science museum on Sunday morning.', ['museum', 'library', 'stadium', 'aquarium'], 'museum'],
+      ['We should bring a reusable bottle to school.', ['reusable bottle', 'plastic bag', 'paper cup', 'metal box'], 'reusable bottle'],
+      ['The train arrives at platform four at eight.', ['8:00', '8:15', '8:30', '9:00'], '8:00'],
+      ['My sister practices piano for forty minutes.', ['piano', 'violin', 'guitar', 'drums'], 'piano'],
+      ['Farmers harvest rice in the golden fields.', ['rice', 'corn', 'wheat', 'tea'], 'rice'],
+      ['The post office is opposite the supermarket.', ['supermarket', 'cinema', 'hospital', 'bakery'], 'supermarket'],
+      ['Our class planted fifty mangrove trees by the river.', ['mangrove trees', 'pine trees', 'bamboo poles', 'banana leaves'], 'mangrove trees'],
+      ['The librarian told us to whisper in the reading room.', ['reading room', 'playground', 'cafeteria', 'parking lot'], 'reading room'],
+      ['Grandfather repairs old clocks in his workshop.', ['clocks', 'bicycles', 'umbrellas', 'shoes'], 'clocks'],
+      ['We saw a flock of seagulls flying over the harbor.', ['seagulls', 'eagles', 'owls', 'penguins'], 'seagulls'],
+      ['Please pack a raincoat because clouds are gathering.', ['raincoat', 'sunglasses', 'swimsuit', 'scarf'], 'raincoat'],
+      ['The art exhibition opens at half past nine.', ['9:30', '9:00', '10:00', '8:30'], '9:30'],
+      ['Students collected bottles to recycle for the green club.', ['recycle bottles', 'burn trash', 'buy toys', 'cut branches'], 'recycle bottles'],
+      ['The ferry departs from the pier every twenty minutes.', ['ferry', 'subway', 'helicopter', 'tram'], 'ferry'],
+      ['Nam prefers cycling along the river path in autumn.', ['cycling', 'skating', 'skiing', 'surfing'], 'cycling'],
+      ['The baker took fresh loaves out of the oven.', ['loaves', 'pizzas', 'pancakes', 'cookies'], 'loaves'],
+      ['We need a compass to find north in the forest.', ['compass', 'thermometer', 'ruler', 'calculator'], 'compass'],
+      ['The festival lanterns glowed brightly along the old street.', ['lanterns', 'candles', 'torches', 'flashlights'], 'lanterns'],
+      ['The aquarium has a glass tunnel under the water.', ['glass tunnel', 'wooden bridge', 'stone wall', 'iron gate'], 'glass tunnel'],
+      ['Mai wrote a postcard to her pen friend in London.', ['postcard', 'invoice', 'ticket', 'receipt'], 'postcard'],
+      ['Solar panels on the roof generate clean electricity.', ['solar panels', 'water pumps', 'windmills', 'batteries'], 'solar panels'],
+      ['The choir sang folk songs at the community hall.', ['folk songs', 'rock music', 'jazz solos', 'rap battles'], 'folk songs'],
+      ['We carried binoculars to watch birds on the hill.', ['binoculars', 'microscopes', 'telescopes', 'cameras'], 'binoculars'],
+      ['The bus ticket costs twelve thousand dong.', ['12,000 VND', '20,000 VND', '10,000 VND', '15,000 VND'], '12,000 VND'],
+      ['The library opens at a quarter past eight on weekdays.', ['8:15', '8:30', '8:45', '7:45'], '8:15'],
+      ['My uncle travels to Ho Chi Minh City by express train twice a month.', ['by express train', 'by ferry', 'by bicycle', 'on foot'], 'by express train'],
+      ['They collected plastic bottles along the coast to protect sea turtles.', ['protect sea turtles', 'sell souvenirs', 'build castles', 'catch birds'], 'protect sea turtles'],
+      ['A weather forecast says it will be foggy tomorrow morning.', ['foggy', 'snowy', 'stormy', 'icy'], 'foggy'],
+      ['We bought fresh strawberries at the weekend market.', ['strawberries', 'pineapples', 'coconuts', 'watermelons'], 'strawberries'],
+      ['The doctor advised him to drink more warm water.', ['warm water', 'cold soda', 'black coffee', 'iced tea'], 'warm water'],
+      ['The ferry leaves the harbor at six thirty.', ['6:30', '6:00', '7:00', '7:30'], '6:30'],
+      ['Our school team won the swimming contest.', ['swimming', 'chess', 'running', 'volleyball'], 'swimming'],
+      ['Please put the empty bottles in the blue bin.', ['blue bin', 'red bag', 'wooden box', 'desk drawer'], 'blue bin'],
+      ['The guide showed us the ancient temple.', ['temple', 'castle', 'harbor', 'station'], 'temple'],
+      ['She takes a bus to the art club on Fridays.', ['art club', 'music room', 'gym', 'canteen'], 'art club'],
+      ['We saw colorful coral reefs while snorkeling.', ['coral reefs', 'snow peaks', 'sand dunes', 'rice terraces'], 'coral reefs'],
+      ['The bakery is famous for coconut cakes.', ['coconut cakes', 'apple pies', 'cheese rolls', 'egg tarts'], 'coconut cakes'],
+      ['He forgot his umbrella at the library.', ['umbrella', 'jacket', 'notebook', 'calculator'], 'umbrella'],
+      ['The wind turbine produces clean power.', ['wind turbine', 'diesel generator', 'coal stove', 'gas lamp'], 'wind turbine'],
+      ['They had a picnic beside the waterfall.', ['waterfall', 'highway', 'airport', 'factory'], 'waterfall']
     ];
 
-    const DECKS = {
-      de1: { title: "Đề 1 • Khởi động Xuân", list: BANK.slice(0, 10) },
-      de2: { title: "Đề 2 • Hội hoa Xuân", list: BANK.slice(10, 20) },
-      de3: { title: "🎆 Đề 3 • Nâng cao", list: BANK.slice(20, 28) },
-      quick10: { title: "⚡ Luyện nhanh (10 câu)", list: null }
-    };
-    const TOPICS = ["Tất cả", "Vocabulary", "Grammar", "Communication", "Reading"];
-    let deckKey = "de1", topic = "Tất cả", onlyReview = false, questions = [], ansMap = {}, flags = new Set(), graded = false;
+    const FILL_BASE = [
+      ['What’s your ___? – It’s 25 Le Loi Street.', 'địa chỉ', 'address', ['address', 'airport', 'animal', 'autumn']],
+      ['I ___ breakfast at 6:30 every day.', 'ăn', 'eat', ['eat', 'earn', 'echo', 'edge']],
+      ['A ___ is a reptile that lives in the sea.', 'rùa biển', 'turtle', ['turtle', 'tiger', 'tower', 'train']],
+      ['We should ___ plastic waste.', 'giảm / hạn chế', 'reduce', ['reduce', 'refuse', 'repair', 'repeat']],
+      ['The sun rises in the ___.', 'hướng Đông', 'east', ['east', 'earth', 'eagle', 'early']],
+      ['Can you ___ me with this exercise?', 'giúp đỡ', 'help', ['help', 'held', 'hill', 'hope']],
+      ['They ___ football every Sunday.', 'chơi', 'play', ['play', 'plan', 'plant', 'plate']],
+      ['My father is a ___.', 'bác sĩ', 'doctor', ['doctor', 'driver', 'dancer', 'drawer']],
+      ['Don’t forget to bring your ___.', 'ô / dù', 'umbrella', ['umbrella', 'uncle', 'uniform', 'union']],
+      ['We are ___ for the English test.', 'chuẩn bị / học', 'studying', ['studying', 'standing', 'starting', 'stopping']],
+      ['Solar panels turn sunlight into clean ___.', 'điện năng', 'electricity', ['electricity', 'elevator', 'engine', 'envelope']],
+      ['A ___ guides ships safely at night.', 'ngọn hải đăng', 'lighthouse', ['lighthouse', 'library', 'lantern', 'ladder']],
+      ['We should ___ old paper and bottles.', 'tái chế', 'recycle', ['recycle', 'record', 'recover', 'reflect']],
+      ['My sister plays the ___ every evening.', 'đàn piano', 'piano', ['piano', 'pilot', 'picnic', 'pillow']],
+      ['Farmers grow ___ in the paddy fields.', 'lúa / gạo', 'rice', ['rice', 'river', 'rider', 'ring']],
+      ['There are twelve ___ in a year.', 'tháng', 'months', ['months', 'morning', 'mountain', 'museum']],
+      ['Please ___ the door when you leave.', 'đóng / khóa', 'close', ['close', 'clean', 'climb', 'cloud']],
+      ['Dolphins can ___ very fast.', 'bơi', 'swim', ['swim', 'swing', 'sweep', 'swift']],
+      ['The library is ___ of books.', 'đầy', 'full', ['full', 'fuel', 'funny', 'future']],
+      ['I have a ___ because of the cold rain.', 'cảm lạnh', 'cold', ['cold', 'coat', 'coin', 'comb']],
+      ['We use a ___ to find directions.', 'la bàn', 'compass', ['compass', 'computer', 'concert', 'cookie']],
+      ['Birds build their ___ in the trees.', 'tổ', 'nests', ['nests', 'nets', 'news', 'necks']],
+      ['She writes a ___ to her pen friend.', 'bưu thiếp', 'postcard', ['postcard', 'postman', 'poster', 'pottery']],
+      ['Water ___ at 100 degrees Celsius.', 'sôi', 'boils', ['boils', 'boats', 'books', 'boots']],
+      ['The ___ sells fresh bread every morning.', 'tiệm bánh', 'bakery', ['bakery', 'balcony', 'balloon', 'banana']],
+      ['We took a ___ across the river.', 'phà / thuyền', 'ferry', ['ferry', 'fence', 'fern', 'fever']],
+      ['Clean ___ is important for our health.', 'nước sạch', 'water', ['water', 'waves', 'weather', 'winter']],
+      ['My mother is a ___ at the school.', 'giáo viên', 'teacher', ['teacher', 'teapot', 'ticket', 'tiger']],
+      ['They ___ trees along the beach.', 'trồng', 'planted', ['planted', 'painted', 'parked', 'passed']],
+      ['A ___ has four equal sides.', 'hình vuông', 'square', ['square', 'stairs', 'stamps', 'stones']],
+      ['Please speak ___ in the hospital.', 'nhỏ / khẽ', 'quietly', ['quietly', 'quickly', 'quiet', 'queen']],
+      ['The ___ is very high in Da Lat.', 'núi / đồi', 'hill', ['hill', 'hall', 'hat', 'head']],
+      ['I need a ___ of milk for breakfast.', 'ly / cốc', 'glass', ['glass', 'glove', 'glue', 'goat']],
+      ['He forgot his ___ so he got wet.', 'áo mưa', 'raincoat', ['raincoat', 'rainbow', 'raisin', 'racket']],
+      ['We visit our ___ every Tet holiday.', 'ông bà', 'grandparents', ['grandparents', 'garden', 'gate', 'glasses']],
+      ['The ___ sets in the west.', 'mặt trời', 'sun', ['sun', 'sand', 'ship', 'song']],
+      ['Can you ___ the word on the board?', 'đánh vần', 'spell', ['spell', 'spend', 'spoon', 'sport']],
+      ['There is a big ___ in our town.', 'công viên', 'park', ['park', 'path', 'pear', 'pen']],
+      ['Monkeys like eating ___.', 'chuối', 'bananas', ['bananas', 'batteries', 'beaches', 'berries']],
+      ['We must ___ traffic rules.', 'tuân thủ', 'follow', ['follow', 'folder', 'forest', 'forget']],
+      ['The ___ is ringing; time for class!', 'chuông', 'bell', ['bell', 'belt', 'bench', 'berry']],
+      ['My brother rides his ___ to school.', 'xe đạp', 'bicycle', ['bicycle', 'biscuit', 'blanket', 'bottle']],
+      ['Fish breathe through their ___.', 'mang cá', 'gills', ['gills', 'gifts', 'girls', 'glasses']],
+      ['January is the ___ month of the year.', 'đầu tiên', 'first', ['first', 'fish', 'flag', 'floor']],
+      ['We saw many colorful ___ at the festival.', 'đèn lồng', 'lanterns', ['lanterns', 'ladders', 'lakes', 'leaves']],
+      ['A ___ repairs cars and motorbikes.', 'thợ máy', 'mechanic', ['mechanic', 'medicine', 'member', 'memory']],
+      ['Please wash your ___ before dinner.', 'tay', 'hands', ['hands', 'hats', 'hills', 'homes']],
+      ['The ___ has a long trunk.', 'voi', 'elephant', ['elephant', 'elbow', 'emperor', 'engine']],
+      ['I usually ___ up at six o’clock.', 'thức dậy', 'wake', ['wake', 'walk', 'wall', 'watch']],
+      ['We should save ___ by turning off fans.', 'năng lượng', 'energy', ['energy', 'enemy', 'enjoy', 'entry']],
+      ['The ___ is full of stars tonight.', 'bầu trời', 'sky', ['sky', 'snow', 'soil', 'soup']],
+      ['She borrowed three ___ from the library.', 'quyển sách', 'books', ['books', 'boxes', 'buses', 'birds']],
+      ['A ___ has six legs.', 'kiến / côn trùng', 'ant', ['ant', 'arm', 'art', 'axe']],
+      ['We will go on a ___ this Sunday.', 'chuyến dã ngoại', 'picnic', ['picnic', 'pigeon', 'pillow', 'pineapple']],
+      ['The ___ is very deep in the ocean.', 'nước biển', 'water', ['water', 'whale', 'wheel', 'window']],
+      ['Please write your ___ on the test paper.', 'tên', 'name', ['name', 'nail', 'nest', 'nose']],
+      ['Strawberries are red and ___.', 'ngọt', 'sweet', ['sweet', 'sweater', 'sweep', 'swim']],
+      ['We use a ___ to measure length.', 'thước kẻ', 'ruler', ['ruler', 'rubber', 'rocket', 'roof']],
+      ['The ___ flies airplanes.', 'phi công', 'pilot', ['pilot', 'piano', 'pirate', 'pizza']],
+      ['Let’s ___ the beach after swimming.', 'dọn dẹp', 'clean', ['clean', 'clear', 'cliff', 'clock']]
+    ];
 
-    function updateKpis() {
-      const answered = questions.filter(q => ansMap[q.id] !== undefined).length;
-      document.getElementById("answeredKpi").textContent = `${answered}/${questions.length}`;
-      document.getElementById("flaggedKpi").textContent = `${flags.size} câu`;
-      const pct = questions.length ? Math.round((answered / questions.length) * 100) : 0;
-      document.getElementById("progressBar").style.width = `${pct}%`;
-    }
+    const ORDER_BASE = [
+      [['often', 'She', 'to', 'goes', 'school', 'by', 'bike.'], 'She often goes to school by bike.'],
+      [['is', 'What', 'your', 'address', 'home?'], 'What is your home address?'],
+      [['like', 'I', 'sea', 'turtles', 'swimming.'], 'I like swimming sea turtles.'],
+      [['sunny', 'It', 'today', 'is', 'and', 'windy.'], 'It is sunny and windy today.'],
+      [['will', 'We', 'visit', 'the', 'island', 'tomorrow.'], 'We will visit the island tomorrow.'],
+      [['reads', 'He', 'books', 'every', 'evening.'], 'He reads books every evening.'],
+      [['are', 'There', 'shells', 'on', 'the', 'beach.'], 'There are shells on the beach.'],
+      [['can', 'Dolphins', 'very', 'swim', 'fast.'], 'Dolphins can swim very fast.'],
+      [['my', 'This', 'is', 'new', 'classmate.'], 'This is my new classmate.'],
+      [['clean', 'Keep', 'the', 'ocean', 'and', 'blue.'], 'Keep the ocean clean and blue.'],
+      [['If', 'it', 'rains', 'tomorrow', 'we', 'will', 'stay', 'inside.'], 'If it rains tomorrow, we will stay inside.'],
+      [['Although', 'he', 'was', 'tired', 'he', 'finished', 'his', 'homework.'], 'Although he was tired, he finished his homework.'],
+      [['We', 'should', 'turn', 'off', 'lights', 'to', 'save', 'energy.'], 'We should turn off lights to save energy.'],
+      [['planted', 'Our', 'class', 'mangrove', 'trees', 'by', 'the', 'river.'], 'Our class planted mangrove trees by the river.'],
+      [['always', 'Lan', 'wears', 'a', 'helmet', 'on', 'her', 'bike.'], 'Lan always wears a helmet on her bike.'],
+      [['visited', 'They', 'the', 'science', 'museum', 'last', 'Sunday.'], 'They visited the science museum last Sunday.'],
+      [['brings', 'Nam', 'a', 'reusable', 'bottle', 'to', 'school.'], 'Nam brings a reusable bottle to school.'],
+      [['opens', 'The', 'library', 'at', 'seven', 'thirty', 'am.'], 'The library opens at seven thirty am.'],
+      [['need', 'We', 'a', 'compass', 'in', 'the', 'forest.'], 'We need a compass in the forest.'],
+      [['glowed', 'The', 'lanterns', 'brightly', 'along', 'the', 'street.'], 'The lanterns glowed brightly along the street.'],
+      [['is', 'Where', 'the', 'lighthouse', 'located?'], 'Where is the lighthouse located?'],
+      [['like', 'Children', 'playing', 'on', 'the', 'beach.'], 'Children like playing on the beach.'],
+      [['should', 'We', 'recycle', 'plastic', 'bottles.'], 'We should recycle plastic bottles.'],
+      [['went', 'They', 'to', 'Ha', 'Long', 'Bay', 'yesterday.'], 'They went to Ha Long Bay yesterday.'],
+      [['has', 'My', 'brother', 'a', 'new', 'bicycle.'], 'My brother has a new bicycle.'],
+      [['are', 'There', 'many', 'trees', 'in', 'the', 'park.'], 'There are many trees in the park.'],
+      [['will', 'It', 'be', 'cloudy', 'tomorrow', 'morning.'], 'It will be cloudy tomorrow morning.'],
+      [['speaks', 'Lan', 'English', 'very', 'fluently.'], 'Lan speaks English very fluently.'],
+      [['bought', 'We', 'fresh', 'fruit', 'at', 'the', 'market.'], 'We bought fresh fruit at the market.'],
+      [['wear', 'Always', 'a', 'helmet', 'when', 'riding.'], 'Always wear a helmet when riding.'],
+      [['lives', 'Her', 'uncle', 'in', 'Ho', 'Chi', 'Minh', 'City.'], 'Her uncle lives in Ho Chi Minh City.'],
+      [['enjoy', 'Students', 'reading', 'stories', 'at', 'break.'], 'Students enjoy reading stories at break.'],
+      [['took', 'He', 'a', 'ferry', 'to', 'the', 'island.'], 'He took a ferry to the island.'],
+      [['must', 'We', 'protect', 'sea', 'turtles', 'together.'], 'We must protect sea turtles together.'],
+      [['is', 'The', 'museum', 'closed', 'on', 'Mondays.'], 'The museum is closed on Mondays.'],
+      [['drink', 'I', 'warm', 'water', 'every', 'morning.'], 'I drink warm water every morning.'],
+      [['flew', 'Seagulls', 'over', 'the', 'fishing', 'boat.'], 'Seagulls flew over the fishing boat.'],
+      [['cleaned', 'Volunteers', 'the', 'coast', 'last', 'weekend.'], 'Volunteers cleaned the coast last weekend.'],
+      [['can', 'You', 'spell', 'your', 'full', 'name?'], 'Can you spell your full name?'],
+      [['are', 'Solar', 'panels', 'good', 'for', 'nature.'], 'Solar panels are good for nature.'],
+      [['arrives', 'The', 'train', 'at', 'eight', 'o', 'clock.'], 'The train arrives at eight o clock.'],
+      [['wrote', 'Mai', 'a', 'postcard', 'to', 'her', 'friend.'], 'Mai wrote a postcard to her friend.'],
+      [['need', 'Farmers', 'rain', 'for', 'their', 'crops.'], 'Farmers need rain for their crops.'],
+      [['is', 'This', 'book', 'more', 'interesting', 'than', 'that.'], 'This book is more interesting than that.'],
+      [['visited', 'Our', 'class', 'the', 'aquarium', 'last', 'month.'], 'Our class visited the aquarium last month.'],
+      [['dont', 'Please', 'throw', 'trash', 'into', 'the', 'sea.'], 'Please dont throw trash into the sea.'],
+      [['practices', 'Nam', 'swimming', 'three', 'times', 'a', 'week.'], 'Nam practices swimming three times a week.'],
+      [['was', 'The', 'weather', 'foggy', 'early', 'this', 'morning.'], 'The weather was foggy early this morning.'],
+      [['bring', 'Remember', 'to', 'a', 'reusable', 'bag.'], 'Remember to bring a reusable bag.'],
+      [['sing', 'We', 'folk', 'songs', 'during', 'festivals.'], 'We sing folk songs during festivals.']
+    ];
 
-    function renderTopics() {
-      document.getElementById("topicPills").innerHTML = TOPICS.map(t =>
-        `<button class="t-pill ${t === topic ? "active" : ""}" type="button" onclick="setTopic('${t}')">${t}</button>`
-      ).join("");
-    }
-    window.setTopic = (t) => { topic = t; renderTopics(); renderQuestions(); };
+    const PRON_RAW = [
+      [['cat', 'a'], ['map', 'a'], ['hat', 'a'], ['table', 'a'], 'table'],
+      [['ship', 'i'], ['fish', 'i'], ['milk', 'i'], ['bike', 'i'], 'bike'],
+      [['book', 'oo'], ['look', 'oo'], ['cook', 'oo'], ['food', 'oo'], 'food'],
+      [['sun', 'u'], ['run', 'u'], ['cup', 'u'], ['put', 'u'], 'put'],
+      [['bed', 'e'], ['pen', 'e'], ['red', 'e'], ['he', 'e'], 'he'],
+      [['cake', 'a'], ['name', 'a'], ['make', 'a'], ['apple', 'a'], 'apple'],
+      [['tree', 'ee'], ['see', 'ee'], ['green', 'ee'], ['coffee', 'ee'], 'coffee'],
+      [['go', 'o'], ['no', 'o'], ['so', 'o'], ['do', 'o'], 'do'],
+      [['play', 'ay'], ['day', 'ay'], ['say', 'ay'], ['quay', 'ay'], 'quay'],
+      [['thin', 'th'], ['think', 'th'], ['thank', 'th'], ['this', 'th'], 'this'],
+      [['chair', 'ch'], ['teacher', 'ch'], ['watch', 'ch'], ['school', 'ch'], 'school'],
+      [['sing', 'ng'], ['ring', 'ng'], ['wing', 'ng'], ['orange', 'ng'], 'orange'],
+      [['stop', 's'], ['sport', 's'], ['shop', 's'], ['sugar', 's'], 'sugar'],
+      [['clean', 'ea'], ['read', 'ea'], ['eat', 'ea'], ['bread', 'ea'], 'bread'],
+      [['cold', 'o'], ['old', 'o'], ['hold', 'o'], ['hot', 'o'], 'hot'],
+      [['fly', 'y'], ['sky', 'y'], ['cry', 'y'], ['happy', 'y'], 'happy'],
+      [['near', 'ear'], ['hear', 'ear'], ['dear', 'ear'], ['bear', 'ear'], 'bear'],
+      [['snow', 'ow'], ['slow', 'ow'], ['show', 'ow'], ['cow', 'ow'], 'cow'],
+      [['walk', 'al'], ['talk', 'al'], ['ball', 'al'], ['shall', 'al'], 'shall'],
+      [['warm', 'ar'], ['farm', 'ar'], ['car', 'ar'], ['star', 'ar'], 'star'],
+      [['cloud', 'ou'], ['mouse', 'ou'], ['house', 'ou'], ['soup', 'ou'], 'soup'],
+      [['boy', 'oy'], ['toy', 'oy'], ['joy', 'oy'], ['lawyer', 'oy'], 'lawyer'],
+      [['moon', 'oo'], ['soon', 'oo'], ['noon', 'oo'], ['flood', 'oo'], 'flood'],
+      [['cap', 'a'], ['hat', 'a'], ['bat', 'a'], ['water', 'a'], 'water'],
+      [['kind', 'i'], ['find', 'i'], ['mind', 'i'], ['wind', 'i'], 'wind'],
+      [['live', 'i'], ['give', 'i'], ['sit', 'i'], ['five', 'i'], 'five'],
+      [['head', 'ea'], ['bread', 'ea'], ['weather', 'ea'], ['seat', 'ea'], 'seat'],
+      [['foot', 'oo'], ['wood', 'oo'], ['good', 'oo'], ['boot', 'oo'], 'boot'],
+      [['coat', 'oa'], ['boat', 'oa'], ['goat', 'oa'], ['broad', 'oa'], 'broad'],
+      [['hill', 'i'], ['pill', 'i'], ['fill', 'i'], ['smile', 'i'], 'smile'],
+      [['watched', 'ed'], ['worked', 'ed'], ['washed', 'ed'], ['wanted', 'ed'], 'wanted'],
+      [['played', 'ed'], ['cleaned', 'ed'], ['stayed', 'ed'], ['stopped', 'ed'], 'stopped'],
+      [['needed', 'ed'], ['decided', 'ed'], ['visited', 'ed'], ['laughed', 'ed'], 'laughed'],
+      [['books', 's'], ['cats', 's'], ['cups', 's'], ['dogs', 's'], 'dogs'],
+      [['boxes', 'es'], ['watches', 'es'], ['brushes', 'es'], ['apples', 'es'], 'apples'],
+      [['hour', 'h'], ['honest', 'h'], ['heir', 'h'], ['house', 'h'], 'house'],
+      [['ghost', 'gh'], ['cough', 'gh'], ['laugh', 'gh'], ['enough', 'gh'], 'ghost'],
+      [['knight', 'k'], ['knife', 'k'], ['know', 'k'], ['kite', 'k'], 'kite'],
+      [['sure', 's'], ['sugar', 's'], ['sun', 's'], ['ocean', 'c'], 'sun'],
+      [['music', 's'], ['busy', 's'], ['easy', 's'], ['bus', 's'], 'bus']
+    ];
 
-    function loadDeck(key) {
-      deckKey = key;
-      document.querySelectorAll(".deck-tile").forEach(b => b.classList.toggle("active", b.dataset.deck === key));
-      document.getElementById("activeDeckTitle").textContent = DECKS[key].title;
-      questions = key === "quick10" ? [...BANK].sort(() => Math.random() - 0.5).slice(0, 10) : DECKS[key].list;
-      ansMap = {}; flags = new Set(); graded = false; onlyReview = false;
-      document.getElementById("btnReview").textContent = "Chỉ xem sai/lưu: Tắt";
-      document.getElementById("summary").hidden = true;
-      renderTopics(); renderQuestions(); updateKpis();
-    }
-
-    function renderQuestions() {
-      const box = document.getElementById("questionList");
-      const items = questions.filter(q => {
-        if (topic !== "Tất cả" && q.topic !== topic) return false;
-        if (onlyReview) return flags.has(q.id) || (graded && ansMap[q.id] !== q.ans);
-        return true;
+    const PRONUNCIATION_BANK = PRON_RAW.map((entry, idx) => {
+      const items = entry.slice(0, 4);
+      const odd = entry[4];
+      const optionLabels = {};
+      const options = items.map(([word, part]) => {
+        const re = new RegExp(part, 'i');
+        const underlined = word.replace(re, match => `<span class="pron-u">${match}</span>`);
+        optionLabels[word] = underlined;
+        return word;
       });
-      box.innerHTML = items.map((q) => {
-        const idx = questions.findIndex(x => x.id === q.id) + 1;
-        const fl = flags.has(q.id);
-        return `<div class="q-card ${fl ? "flagged" : ""}">
-          <div class="q-head">
-            <span>Câu ${idx} [${q.topic}]: ${q.q}</span>
-            <button class="ghost small" type="button" onclick="toggleFlag('${q.id}')">${fl ? "★ Đã lưu" : "☆ Lưu"}</button>
-          </div>
-          <div class="opts">
-            ${q.opts.map((o, oi) => {
-              let cls = "opt";
-              if (graded) { if (oi === q.ans) cls += " correct"; else if (ansMap[q.id] === oi) cls += " wrong"; }
-              return `<label class="${cls}"><input type="radio" name="${q.id}" ${ansMap[q.id] === oi ? "checked" : ""} ${graded ? "disabled" : ""} onchange="pickAns('${q.id}',${oi})" /> ${String.fromCharCode(65+oi)}. ${o}</label>`;
-            }).join("")}
-          </div>
-          ${graded ? `<div class="exp">Giải thích: ${q.exp}</div>` : ""}
-        </div>`;
-      }).join("") || `<div style="color:var(--muted);font-size:13px;">Không có câu khớp bộ lọc.</div>`;
-    }
-    window.pickAns = (qid, oi) => { ansMap[qid] = oi; updateKpis(); };
-    window.toggleFlag = (qid) => { if (flags.has(qid)) flags.delete(qid); else flags.add(qid); renderQuestions(); updateKpis(); };
-
-    // Nhạc Xuân Synth
-    const synth = (() => {
-      const P = {
-        spring: { bpm: 116, notes: [523.25,659.25,783.99,659.25,587.33,659.25,523.25,0] },
-        ly: { bpm: 98, notes: [440,523.25,659.25,587.33,523.25,440,392,0] },
-        lofi: { bpm: 84, notes: [392,493.88,587.33,493.88,440,523.25,392,0] }
-      };
-      let ctx = null, tid = null, on = false, step = 0, cur = "spring";
-      function tick() {
-        const p = P[cur], f = p.notes[step % p.notes.length];
-        if (f && ctx) {
-          const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "triangle"; o.frequency.setValueAtTime(f, now);
-          g.gain.setValueAtTime(0.001, now); g.gain.exponentialRampToValueAtTime(0.04, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.3);
-        }
-        step++;
-      }
-      function start() { clearInterval(tid); tid = setInterval(tick, Math.round((60 / P[cur].bpm / 2) * 1000)); }
       return {
-        toggle() {
-          if (on) { clearInterval(tid); tid = null; on = false; return false; }
-          ctx = ctx || new (AudioContext || webkitAudioContext)();
-          if (ctx.state === "suspended") ctx.resume();
-          on = true; tick(); start(); return true;
-        },
-        setPreset(k) { if (P[k]) { cur = k; if (on) start(); } }
+        id: idx + 1,
+        type: 'mcq',
+        points: 10,
+        prompt: '🗣️ Chọn từ có phần gạch chân phát âm KHÁC với các từ còn lại:',
+        pronItems: options.map(w => optionLabels[w]),
+        optionLabels,
+        options,
+        answer: odd
       };
-    })();
-
-    const HKEY = "ipe_tet_history_v1";
-    let remain = 1500, tid = null;
-    function renderTimer() {
-      const m = String(Math.floor(remain / 60)).padStart(2, "0"), s = String(remain % 60).padStart(2, "0");
-      document.getElementById("timerPill").textContent = `${m}:${s}`;
-      document.getElementById("timerPill").classList.toggle("low", remain <= 60);
-    }
-    function loadHist() { try { return JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch { return []; } }
-    function saveHist(l) { localStorage.setItem(HKEY, JSON.stringify(l)); }
-    function renderHist() {
-      const l = loadHist();
-      const best = l.reduce((m, x) => x.score10 > m ? x.score10 : m, 0);
-      document.getElementById("bestScore").textContent = `${best.toFixed(1)} đ`;
-      document.getElementById("historyGrid").innerHTML = l.length ? l.map(x => `
-        <div class="h-card"><div class="h-top"><span>${x.student}</span><span>${x.score10}/10</span></div>
-        <div class="h-sub"><span>${x.deck} • ${x.ok}/${x.tot}</span><span>${x.time}</span></div></div>
-      `).join("") : `<div style="color:var(--muted);font-size:13px;">Chưa có lịch sử làm bài.</div>`;
-    }
-
-    document.querySelectorAll(".deck-tile").forEach(b => b.addEventListener("click", () => loadDeck(b.dataset.deck)));
-    document.getElementById("btnReview").addEventListener("click", (e) => {
-      onlyReview = !onlyReview; e.target.textContent = onlyReview ? "Chỉ xem sai/lưu: Bật" : "Chỉ xem sai/lưu: Tắt"; renderQuestions();
     });
-    document.getElementById("btnSubmit").addEventListener("click", () => {
-      let ok = 0;
-      const byTopic = {};
-      for (const q of questions) {
-        if (!byTopic[q.topic]) byTopic[q.topic] = { ok: 0, tot: 0 };
-        byTopic[q.topic].tot++;
-        if (ansMap[q.id] === q.ans) { ok++; byTopic[q.topic].ok++; }
+
+    const MATCH_PAIRS = [
+      { id: 'umbrellas', word: 'umbrellas', art: '☂️🌂☂️', label: 'Umbrellas' },
+      { id: 'santa', word: 'Santa Claus', art: '🎅🎄🎁', label: 'Santa Claus' },
+      { id: 'cake', word: 'make a wedding cake', art: '🎂💍🍰', label: 'Wedding cake' },
+      { id: 'pool', word: 'swimming-pool', art: '🏊‍♂️🌊🏖️', label: 'Swimming pool' },
+      { id: 'kites', word: 'kites', art: '🪁☁️🌈', label: 'Kites' },
+      { id: 'dialogue', word: 'dialogue', art: '💬🗣️💭', label: 'Dialogue' },
+      { id: 'lighthouse', word: 'lighthouse', art: '🗼🌊⛵', label: 'Lighthouse' },
+      { id: 'compass', word: 'compass', art: '🧭🗺️⛰️', label: 'Compass' },
+      { id: 'lantern', word: 'festival lantern', art: '🏮✨🌙', label: 'Lantern' },
+      { id: 'aquarium', word: 'aquarium tunnel', art: '🐠🦈🌊', label: 'Aquarium' },
+      { id: 'postcard', word: 'send a postcard', art: '📮✉️🌍', label: 'Postcard' },
+      { id: 'recycle', word: 'recycle bottles', art: '♻️🧴🌱', label: 'Recycle' }
+    ];
+
+    const PASSAGE_TEXT = 'Hello! My name is Lan. I live in a small (1) ______ near the beach. Every morning, I walk along the (2) ______ with my dog. In the afternoon, we (3) ______ volleyball with our friends. At sunset, we watch the (4) ______ boats return and listen to the (5) ______ waves.';
+    const PASSAGE_BLANKS = [
+      { num: 1, hint: 'làng / thị trấn', answer: 'village', choices: ['village', 'city', 'forest', 'school'] },
+      { num: 2, hint: 'bãi biển / đường phố', answer: 'beach', accepted: ['beach', 'mountain', 'mountains', 'street', 'streets'], choices: ['beach', 'mountain', 'street', 'bridge'] },
+      { num: 3, hint: 'chơi', answer: 'play', choices: ['play', 'cook', 'sleep', 'drive'] },
+      { num: 4, hint: 'thuyền đánh cá', answer: 'fishing', choices: ['fishing', 'flying', 'sleeping', 'running'] },
+      { num: 5, hint: 'nhẹ nhàng / êm ái', answer: 'gentle', choices: ['gentle', 'noisy', 'angry', 'heavy'] }
+    ];
+
+    const HIDDEN_PACK_POOL = ['pack3', 'pack4', 'pack5', 'pack6'];
+    let lastDrawnPack = null;
+    const lastDailyDeckByRound = {};
+    const savedBestScore = Number(localStorage.getItem('ipe_best_score') || '100');
+
+    const state = {
+      pack: 'pack1',
+      drawnPack: 'pack3',
+      mode: 'exam',
+      roundNum: 1,
+      questions: [],
+      answers: {},
+      currentIndex: 0,
+      secondsLeft: 1800,
+      timerId: null,
+      bestScore: Number.isFinite(savedBestScore) && savedBestScore > 0 ? savedBestScore : 100
+    };
+
+    let matchState = { cards: [], selectedId: null, matchedPairs: new Set(), wrongIds: new Set(), pairCount: 6 };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      const tot = questions.length, score10 = Number(((ok / tot) * 10).toFixed(1));
-      graded = true; renderQuestions();
-      const sum = document.getElementById("summary"); sum.hidden = false;
-      sum.innerHTML = `
-        <strong>Kết quả IPE Tết: ${score10}/10 điểm</strong> (${ok}/${tot} câu đúng • ${DECKS[deckKey].title})
-        <div class="topic-bars">
-          ${Object.entries(byTopic).map(([k, v]) => `<div class="tb"><strong>${k}:</strong> ${v.ok}/${v.tot}</div>`).join("")}
-        </div>
-      `;
-      const l = loadHist();
-      l.unshift({ student: (document.getElementById("studentName").value || "Học sinh IPE").trim(), deck: DECKS[deckKey].title, ok, tot, score10, time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) });
-      saveHist(l.slice(0, 60)); renderHist();
-    });
-    document.getElementById("btnReset").addEventListener("click", () => loadDeck(deckKey));
-    document.getElementById("btnTimer").addEventListener("click", (e) => {
-      if (tid) { clearInterval(tid); tid = null; e.target.textContent = "Tiếp tục"; }
-      else { tid = setInterval(() => { if (remain > 0) { remain--; renderTimer(); } else { clearInterval(tid); tid = null; document.getElementById("btnSubmit").click(); } }, 1000); e.target.textContent = "Tạm dừng"; }
-    });
-    document.getElementById("btnClearHist").addEventListener("click", () => { localStorage.removeItem(HKEY); renderHist(); });
-    document.getElementById("btnExport").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(loadHist(), null, 2)], { type: "application/json" }));
-      a.download = "ipe-tet-history.json"; a.click();
-    });
-    document.getElementById("btnSynth").addEventListener("click", (e) => {
-      e.target.textContent = synth.toggle() ? "🏮 Nhạc Xuân: Bật" : "🏮 Nhạc Xuân: Tắt";
-    });
-    document.getElementById("synthPreset").addEventListener("change", (e) => synth.setPreset(e.target.value));
+      return a;
+    }
 
-    renderTimer(); renderHist(); loadDeck("de1");
+    function rotateArray(arr, offset) {
+      if (!arr.length) return [];
+      const k = ((offset % arr.length) + arr.length) % arr.length;
+      return arr.map((_, i) => arr[(i + k) % arr.length]);
+    }
+
+    function drawDailyDeck(roundNum) {
+      const prev = lastDailyDeckByRound[roundNum];
+      let chosen = Math.floor(Math.random() * 10);
+      if (prev !== undefined && chosen === prev) {
+        chosen = (chosen + 1 + Math.floor(Math.random() * 9)) % 10;
+      }
+      lastDailyDeckByRound[roundNum] = chosen;
+      return chosen;
+    }
+
+    function speakText(text) {
+      const clean = String(text || '').trim();
+      if (!clean || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    function speakCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (q?.speak) speakText(q.speak);
+    }
+
+    let audioCtx = null, bgmTimer = null, bgmEnabled = true, bgmMasterGain = null, bgmReverbBus = null;
+    function ensureBgmBus() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (!bgmMasterGain) {
+        bgmMasterGain = audioCtx.createGain();
+        bgmMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        const masterLp = audioCtx.createBiquadFilter();
+        masterLp.type = 'lowpass';
+        masterLp.frequency.setValueAtTime(1600, audioCtx.currentTime);
+        masterLp.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+        const delay = audioCtx.createDelay(1.0);
+        delay.delayTime.setValueAtTime(0.28, audioCtx.currentTime);
+        const fbGain = audioCtx.createGain();
+        fbGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+        const wetLp = audioCtx.createBiquadFilter();
+        wetLp.type = 'lowpass';
+        wetLp.frequency.setValueAtTime(950, audioCtx.currentTime);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.36, audioCtx.currentTime);
+
+        bgmReverbBus = audioCtx.createGain();
+        bgmReverbBus.gain.setValueAtTime(1, audioCtx.currentTime);
+        bgmReverbBus.connect(masterLp);
+        bgmReverbBus.connect(delay);
+        delay.connect(wetLp);
+        wetLp.connect(fbGain);
+        fbGain.connect(delay);
+        wetLp.connect(wetGain);
+        wetGain.connect(masterLp);
+
+        masterLp.connect(bgmMasterGain);
+        bgmMasterGain.connect(audioCtx.destination);
+      }
+      return bgmReverbBus;
+    }
+
+    function playPianoNote(freq, duration = 2.4, peakGain = 0.04, delay = 0) {
+      if (!audioCtx || !bgmEnabled || !bgmReverbBus) return;
+      const now = audioCtx.currentTime + delay;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      osc2.detune.setValueAtTime(3.5, now);
+
+      const g1 = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
+      g1.gain.setValueAtTime(1.0, now);
+      g2.gain.setValueAtTime(0.11, now);
+
+      const noteLp = audioCtx.createBiquadFilter();
+      noteLp.type = 'lowpass';
+      noteLp.frequency.setValueAtTime(Math.min(2200, freq * 4.5), now);
+      noteLp.frequency.exponentialRampToValueAtTime(Math.max(320, freq * 1.4), now + Math.min(duration, 1.8));
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(peakGain, now + 0.025);
+      env.gain.exponentialRampToValueAtTime(peakGain * 0.38, now + 0.35);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc1.connect(g1).connect(noteLp);
+      osc2.connect(g2).connect(noteLp);
+      noteLp.connect(env).connect(bgmReverbBus);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.08);
+      osc2.stop(now + duration + 0.08);
+    }
+
+    function startBgm() {
+      if (!bgmEnabled || bgmTimer) return;
+      try {
+        ensureBgmBus();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const chords = [
+          { bass: 174.61, notes: [261.63, 329.63, 392.00, 440.00], melody: [523.25, 440.00] },
+          { bass: 164.81, notes: [246.94, 293.66, 392.00, 493.88], melody: [493.88, 392.00] },
+          { bass: 146.83, notes: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 349.23] },
+          { bass: 130.81, notes: [196.00, 246.94, 293.66, 329.63], melody: [392.00, 329.63] }
+        ];
+        let bar = 0;
+        const trigger = () => {
+          if (!bgmEnabled) return;
+          const c = chords[bar++ % chords.length];
+          playPianoNote(c.bass, 3.6, 0.048, 0);
+          c.notes.forEach((f, i) => {
+            const jitter = (Math.random() - 0.5) * 0.03;
+            playPianoNote(f, 2.8, 0.026, 0.12 + i * 0.36 + jitter);
+          });
+          const mNote = c.melody[bar % c.melody.length];
+          playPianoNote(mNote, 2.6, 0.022, 1.55);
+        };
+        trigger();
+        bgmTimer = setInterval(trigger, 3200);
+      } catch (_) {}
+    }
+
+    function stopBgm() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      document.getElementById('bgmToggleBtn').textContent = bgmEnabled ? '🎹 Piano Pomodoro: Bật' : '🔇 Piano Pomodoro: Tắt';
+      if (bgmEnabled) startBgm(); else stopBgm();
+    }
+
+    function getStudentLabel() {
+      const name = (document.getElementById('studentNameInput')?.value || '').trim();
+      const cls = (document.getElementById('studentClassInput')?.value || '').trim();
+      return name ? (cls ? `${name} • ${cls}` : name) : 'Học sinh IPE';
+    }
+
+    function makeFillQuestion(entry, idx, tag) {
+      const [q, hint, answer, choices] = entry;
+      const firstLetter = String(answer || '').charAt(0).toUpperCase();
+      return {
+        id: idx,
+        type: 'fill',
+        points: 10,
+        prompt: `✍️ Điền từ còn thiếu${tag ? ` ${tag}` : ''}: ${q}`,
+        hint,
+        firstLetter,
+        options: shuffle(choices || [answer]),
+        answer
+      };
+    }
+
+    function selectPack(slot) {
+      const candidates = slot === 'pack1' ? ['pack3', 'pack4', 'pack5'] : ['pack4', 'pack5', 'pack6'];
+      const filtered = candidates.filter(p => p !== lastDrawnPack);
+      const chosen = (filtered.length ? filtered : HIDDEN_PACK_POOL)[Math.floor(Math.random() * (filtered.length ? filtered.length : HIDDEN_PACK_POOL.length))];
+      lastDrawnPack = chosen;
+      state.pack = slot;
+      state.drawnPack = chosen;
+
+      document.getElementById('pack1Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack1' ? 'border-sky-500 shadow-sm' : 'border-sky-200 hover:border-sky-400'} transition`;
+      document.getElementById('pack2Btn').className = `text-left bg-white p-4 rounded-2xl border-2 ${slot === 'pack2' ? 'border-sky-500 shadow-sm' : 'border-sky-200 hover:border-sky-400'} transition`;
+
+      startPackExam(slot, chosen);
+    }
+
+    const PACK_SLICES = {
+      pack3: { tag: 'Gói A • Khởi động', lStart: 0, fStart: 0, oStart: 0, pStart: 0 },
+      pack4: { tag: 'Gói B • Tăng tốc', lStart: 12, fStart: 15, oStart: 12, pStart: 4 },
+      pack5: { tag: 'Gói C • Nâng cao', lStart: 24, fStart: 30, oStart: 25, pStart: 8 },
+      pack6: { tag: 'Gói D • Về đích', lStart: 36, fStart: 45, oStart: 37, pStart: 12 }
+    };
+    function sliceByPack(arr, start, count) {
+      if (!arr || !arr.length) return [];
+      const out = [];
+      for (let i = 0; i < count; i++) out.push(arr[(start + i) % arr.length]);
+      return out;
+    }
+
+    function startPackExam(slot, drawnPack) {
+      startBgm();
+      state.mode = 'exam';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 1800;
+
+      const cfg = PACK_SLICES[drawnPack] || PACK_SLICES.pack3;
+      const isMidterm = slot === 'pack1';
+
+      const listenSrc = sliceByPack(LISTEN_BASE, cfg.lStart, 14);
+      const fillSrc = sliceByPack(FILL_BASE, cfg.fStart, 16);
+      const orderSrc = sliceByPack(ORDER_BASE, cfg.oStart, 14);
+      const pronSrc = sliceByPack(PRONUNCIATION_BANK, cfg.pStart, 8);
+
+      const pool = [];
+      for (let i = 0; i < 50; i++) {
+        const [speak, options, answer] = listenSrc[i % listenSrc.length];
+        pool.push({ id: pool.length + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${cfg.tag} • Nguồn: LISTEN #${(cfg.lStart + (i % listenSrc.length)) % LISTEN_BASE.length + 1}]:`, speak, options: shuffle(options), answer });
+      }
+      for (let i = 0; i < 60; i++) {
+        pool.push(makeFillQuestion(fillSrc[i % fillSrc.length], pool.length + 1, `(${drawnPack.toUpperCase()} #${i + 1})`));
+      }
+      for (let i = 0; i < 50; i++) {
+        const [words, answer] = orderSrc[i % orderSrc.length];
+        pool.push({ id: pool.length + 1, type: 'order', points: 10, prompt: '🌉 Sắp xếp từ thành câu đúng:', words: shuffle(words), answer });
+      }
+      for (let i = 0; i < 40; i++) {
+        const p = pronSrc[i % pronSrc.length];
+        const opts = shuffle(p.options);
+        pool.push({ ...p, id: pool.length + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
+      }
+
+      state.questions = isMidterm ? pool : shuffle(pool);
+      beginQuizScreen(`${isMidterm ? '📘 Đề 1 • Giữa HK2' : '📕 Đề 2 • Cuối HK2'} • ${drawnPack.toUpperCase()} (${state.questions.length} câu)`);
+    }
+
+    function startExam(kind) {
+      startBgm();
+      state.mode = 'exam';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = kind === 'full' ? 1800 : 600;
+
+      if (kind === 'full') {
+        startPackExam(state.pack, state.drawnPack);
+        return;
+      }
+
+      const pool = [];
+      shuffle(LISTEN_BASE).slice(0, 5).forEach(([speak, options, answer], i) => pool.push({ id: i + 1, type: 'mcq', points: 10, prompt: '🎧 Nghe và chọn đáp án đúng:', speak, options: shuffle(options), answer }));
+      shuffle(FILL_BASE).slice(0, 5).forEach((entry, i) => pool.push(makeFillQuestion(entry, i + 6, '')));
+      shuffle(ORDER_BASE).slice(0, 5).forEach(([words, answer], i) => pool.push({ id: i + 11, type: 'order', points: 10, prompt: '🌉 Sắp xếp từ thành câu đúng:', words: shuffle(words), answer }));
+      shuffle(PRONUNCIATION_BANK).slice(0, 5).forEach((p, i) => {
+        const opts = shuffle(p.options);
+        pool.push({ ...p, id: i + 16, options: opts, pronItems: opts.map(w => p.optionLabels[w]) });
+      });
+      state.questions = pool;
+      beginQuizScreen('🔥 Luyện nhanh (20 câu)');
+    }
+
+    function startPronunciationSet() {
+      startBgm();
+      state.mode = 'pronunciation';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 1200;
+      state.questions = shuffle(PRONUNCIATION_BANK).map((p, i) => {
+        const opts = shuffle(p.options);
+        return { ...p, id: i + 1, options: opts, pronItems: opts.map(w => p.optionLabels[w]) };
+      });
+      beginQuizScreen('🗣️ Bộ đề Phát âm (40 câu)');
+    }
+
+    function startDailyRound(num) {
+      startBgm();
+      state.mode = 'round';
+      state.roundNum = num;
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 900;
+      const deckIdx = drawDailyDeck(num);
+      const deckTag = `Đề ${deckIdx + 1}/10`;
+
+      if (num === 1) {
+        state.questions = PASSAGE_BLANKS.map(b => ({
+          id: b.num, type: 'passage2col', points: 20,
+          prompt: `Hoàn thành chỗ trống (${b.num}) trong đoạn văn [${deckTag}]:`,
+          passage: PASSAGE_TEXT, hint: '', choices: shuffle(b.choices), answer: b.answer, accepted: b.accepted || [b.answer]
+        }));
+      } else if (num === 2) {
+        state.questions = rotateArray(ORDER_BASE, deckIdx).slice(0, 10).map(([words, answer], i) => ({
+          id: i + 1, type: 'order', points: 10, prompt: `🌉 Sắp xếp từ thành câu đúng [${deckTag}]:`, words: shuffle(words), answer
+        }));
+      } else if (num === 3) {
+        state.questions = rotateArray(LISTEN_BASE, deckIdx).slice(0, 10).map(([speak, options, answer], i) => ({
+          id: i + 1, type: 'mcq', points: 10, prompt: `🎧 Nghe và chọn đáp án đúng [${deckTag}]:`, speak, options: shuffle(options), answer
+        }));
+      } else {
+        state.questions = rotateArray(FILL_BASE, deckIdx).slice(0, 10).map((entry, i) => makeFillQuestion(entry, i + 1, `[${deckTag}]`));
+      }
+      beginQuizScreen(`🐢 Bài ${num} • ${deckTag}`);
+    }
+
+    function startMatchRound() {
+      startBgm();
+      state.mode = 'match';
+      state.answers = {};
+      state.currentIndex = 0;
+      state.secondsLeft = 900;
+      const deckIdx = drawDailyDeck(5);
+      const activePairs = rotateArray(MATCH_PAIRS, deckIdx % MATCH_PAIRS.length).slice(0, 6);
+      const cards = [];
+      activePairs.forEach(p => {
+        cards.push({ uid: `${p.id}-w`, pairId: p.id, kind: 'word', text: p.word });
+        cards.push({ uid: `${p.id}-p`, pairId: p.id, kind: 'pic', art: p.art, label: p.label });
+      });
+      matchState = { cards: shuffle(cards), selectedId: null, matchedPairs: new Set(), wrongIds: new Set(), pairCount: activePairs.length };
+      state.questions = [{ id: 1, type: 'match', points: 100, prompt: `Match an English word/phrase with a relevant picture. (Đề ${deckIdx + 1}/10)`, answer: '6/6' }];
+      beginQuizScreen(`🖼️ Bài 5 • Đề ${deckIdx + 1}/10`);
+    }
+
+    function selectMatchCard(uid) {
+      const card = matchState.cards.find(c => c.uid === uid);
+      if (!card || matchState.matchedPairs.has(card.pairId)) return;
+      if (card.kind === 'word') speakText(card.text);
+      if (!matchState.selectedId) { matchState.selectedId = uid; renderQuestion(); return; }
+      if (matchState.selectedId === uid) { matchState.selectedId = null; renderQuestion(); return; }
+      const first = matchState.cards.find(c => c.uid === matchState.selectedId);
+      matchState.selectedId = null;
+      if (first && first.pairId === card.pairId && first.kind !== card.kind) {
+        matchState.matchedPairs.add(card.pairId);
+        state.answers[0] = `${matchState.matchedPairs.size}/${matchState.pairCount}`;
+      } else if (first) {
+        matchState.wrongIds = new Set([first.uid, card.uid]);
+        renderQuestion();
+        setTimeout(() => { matchState.wrongIds.clear(); renderQuestion(); }, 500);
+        return;
+      }
+      renderQuestion();
+    }
+
+    function beginQuizScreen(badgeText) {
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('quizBadge').textContent = badgeText;
+      document.getElementById('hudStudent').textContent = `🐢 ${getStudentLabel()}`;
+      clearInterval(state.timerId);
+      updateHud();
+      state.timerId = setInterval(() => {
+        state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+        updateHud();
+        if (state.secondsLeft === 0) submitExam();
+      }, 1000);
+      renderQuestion();
+    }
+
+    function updateHud() {
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+      const s = String(state.secondsLeft % 60).padStart(2, '0');
+      const total = state.mode === 'match' ? matchState.pairCount : state.questions.length;
+      const done = state.mode === 'match' ? matchState.matchedPairs.size : Object.values(state.answers).filter(v => Array.isArray(v) ? v.length > 0 : String(v || '').trim() !== '').length;
+      document.getElementById('hudTimer').textContent = `${m}:${s}`;
+      document.getElementById('hudScore').textContent = `🔒 Đã làm: ${done}/${total}`;
+      document.getElementById('turtleRunner').style.left = `${Math.min(86, total ? ((state.currentIndex + 1) / total) * 80 + 8 : 10)}%`;
+    }
+
+    function renderPassageHtml(passageText, activeIndex) {
+      let html = passageText;
+      for (let i = 0; i < 5; i++) {
+        const num = i + 1;
+        const val = state.answers[i] || '';
+        const cls = i === activeIndex ? 'bg-amber-100 border-amber-400 text-amber-950' : val ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-900';
+        html = html.replace(`(${num}) ______`, `<button type="button" data-passage-idx="${i}" class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg border font-extrabold text-sm ${cls}">${val ? `${num}. ${val}` : `(${num}) ______`}</button>`);
+      }
+      return html;
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById('questionArea');
+      const speakBtn = document.getElementById('speakBtn');
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      updateHud();
+
+      if (state.mode === 'match' || q.type === 'match') {
+        speakBtn.classList.add('hidden');
+        document.getElementById('quizProgressText').textContent = `Ghép cặp: ${matchState.matchedPairs.size}/${matchState.pairCount}`;
+        area.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">` + matchState.cards.map(c => {
+          const cls = ['match-tile rounded-2xl p-3.5 text-center cursor-pointer transition flex flex-col items-center justify-center gap-1', matchState.matchedPairs.has(c.pairId) ? 'matched' : '', matchState.selectedId === c.uid ? 'selected' : '', matchState.wrongIds.has(c.uid) ? 'wrong' : ''].join(' ');
+          return c.kind === 'word'
+            ? `<button type="button" data-match-uid="${c.uid}" class="${cls}"><span class="text-xs font-bold text-sky-700">🔊 Word</span><span class="font-black text-slate-900">${c.text}</span></button>`
+            : `<button type="button" data-match-uid="${c.uid}" class="${cls}"><span class="text-2xl">${c.art}</span><span class="text-xs font-extrabold text-slate-700">${c.label}</span></button>`;
+        }).join('') + `</div>`;
+        area.querySelectorAll('[data-match-uid]').forEach(btn => {
+          btn.addEventListener('click', () => selectMatchCard(btn.getAttribute('data-match-uid')));
+        });
+        return;
+      }
+
+      document.getElementById('quizProgressText').textContent = `Câu ${state.currentIndex + 1}/${state.questions.length} • ${q.points || 10}đ`;
+      speakBtn.classList.toggle('hidden', !q.speak);
+      const saved = state.answers[state.currentIndex];
+      let html = `<div class="text-base sm:text-lg font-extrabold text-slate-900">${q.prompt}</div>`;
+
+      if (q.type === 'passage2col') {
+        const filledCount = [0,1,2,3,4].filter(idx => String(state.answers[idx] || '').trim() !== '').length;
+        html += `<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-sky-900">
+          <span>Đã điền: ${filledCount}/5 ô • Bấm vào ô số (1)–(5) để chuyển nhanh</span>
+          <div class="flex items-center gap-1.5">` + [0,1,2,3,4].map(idx => {
+            const active = idx === state.currentIndex;
+            const done = String(state.answers[idx] || '').trim() !== '';
+            return `<button type="button" data-passage-idx="${idx}" class="w-7 h-7 rounded-lg text-xs font-black border ${active ? 'bg-amber-400 border-amber-500 text-slate-950' : done ? 'bg-emerald-100 border-emerald-400 text-emerald-900' : 'bg-white border-slate-200 text-slate-600'}">${idx + 1}</button>`;
+          }).join('') + `</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 leading-8">${renderPassageHtml(q.passage, state.currentIndex)}</div>
+        <div class="grid grid-cols-2 gap-2">${(q.choices || []).map(ch => `<button type="button" data-choice="${encodeURIComponent(ch)}" class="px-3 py-2.5 rounded-xl border-2 font-bold text-sm ${String(saved || '').toLowerCase() === ch.toLowerCase() ? 'border-indigo-600 bg-indigo-50 text-indigo-950' : 'border-slate-200 bg-white hover:border-sky-300'}">${ch}</button>`).join('')}</div>`;
+      } else if (q.type === 'mcq') {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${saved === opt ? 'border-sky-600 bg-sky-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${q.pronItems?.[idx] || opt}</span></button>`).join('') + `</div>`;
+      } else if (q.type === 'order') {
+        const picked = Array.isArray(saved) ? saved : [];
+        html += `<div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
+          <span>Bấm từ bên dưới để ghép câu (bấm từ ở khung trên để bỏ):</span>
+          <button type="button" id="clearOrderBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">🗑️ Xóa hết</button>
+        </div>
+        <div class="min-h-[56px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2">${picked.length ? picked.map((w, i) => `<button type="button" data-rm="${i}" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-sm">${w}</button>`).join('') : '<span class="text-slate-400 text-sm font-semibold">Chưa chọn từ nào...</span>'}</div>
+        <div class="flex flex-wrap gap-2">${(q.words || []).map(w => `<button type="button" data-add="${encodeURIComponent(w)}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm">${w}</button>`).join('')}</div>`;
+      } else {
+        const startLetter = q.firstLetter || String(q.answer || '').charAt(0).toUpperCase();
+        html += `<div class="flex flex-wrap items-center gap-2 text-sm font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-2xl px-3.5 py-2">
+          <span>🔤 Chữ cái đầu: <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-black">${startLetter}___</span></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">` + (q.options || []).map((opt, idx) => `<button type="button" data-opt="${encodeURIComponent(opt)}" class="p-3.5 rounded-2xl border-2 text-left font-bold flex items-center gap-3 ${String(saved || '').toLowerCase() === String(opt).toLowerCase() ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-white'}"><span class="w-7 h-7 rounded-lg bg-slate-100 grid place-items-center text-xs font-black">${'ABCD'[idx]}</span><span>${opt}</span></button>`).join('') + `</div>
+        <input id="fillAnswerInput" type="text" value="${String(saved || '').replace(/"/g, '&quot;')}" placeholder="Hoặc gõ từ bắt đầu bằng ${startLetter}..." class="w-full px-4 py-3 rounded-2xl border-2 border-sky-300 font-semibold" />`;
+      }
+
+      area.innerHTML = html;
+
+      area.querySelectorAll('[data-passage-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.getAttribute('data-passage-idx'));
+          renderQuestion();
+        });
+      });
+      area.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => setAnswer(decodeURIComponent(btn.getAttribute('data-opt'))));
+      });
+      area.querySelectorAll('[data-choice]').forEach(btn => {
+        btn.addEventListener('click', () => setAnswer(decodeURIComponent(btn.getAttribute('data-choice'))));
+      });
+      area.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => addOrderWord(decodeURIComponent(btn.getAttribute('data-add'))));
+      });
+      area.querySelectorAll('[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => removeOrderWord(Number(btn.getAttribute('data-rm'))));
+      });
+      const clearOrderBtn = document.getElementById('clearOrderBtn');
+      if (clearOrderBtn) {
+        clearOrderBtn.addEventListener('click', () => {
+          state.answers[state.currentIndex] = [];
+          updateHud();
+          renderQuestion();
+        });
+      }
+      const inp = document.getElementById('fillAnswerInput');
+      if (inp) {
+        inp.addEventListener('input', (e) => {
+          state.answers[state.currentIndex] = e.target.value;
+          updateHud();
+        });
+      }
+    }
+
+    function setAnswer(val) { state.answers[state.currentIndex] = val; updateHud(); renderQuestion(); }
+    function addOrderWord(w) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.push(w); state.answers[state.currentIndex] = cur; renderQuestion(); }
+    function removeOrderWord(i) { const cur = Array.isArray(state.answers[state.currentIndex]) ? state.answers[state.currentIndex].slice() : []; cur.splice(i, 1); state.answers[state.currentIndex] = cur; renderQuestion(); }
+    function prevQuestion() { if (state.mode !== 'match' && state.currentIndex > 0) { state.currentIndex--; renderQuestion(); } }
+    function nextQuestion() { if (state.mode === 'match') return; if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderQuestion(); } else openSubmitModal(); }
+    function openSubmitModal() {
+      const total = state.mode === 'match' ? matchState.pairCount : state.questions.length;
+      const done = state.mode === 'match' ? matchState.matchedPairs.size : Object.values(state.answers).filter(v => Array.isArray(v) ? v.length > 0 : String(v || '').trim() !== '').length;
+      document.getElementById('submitModalDesc').innerHTML = `Bạn đã làm <b>${done}/${total}</b> câu. Còn <b>${Math.max(0, total - done)}</b> câu chưa trả lời.`;
+      document.getElementById('submitModal').classList.remove('hidden');
+    }
+    function closeSubmitModal() { document.getElementById('submitModal').classList.add('hidden'); }
+
+    function submitExam() {
+      closeSubmitModal();
+      clearInterval(state.timerId);
+      stopBgm();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      const reviewList = document.getElementById('reviewList');
+
+      if (state.mode === 'match') {
+        const pts = Math.round((matchState.matchedPairs.size / matchState.pairCount) * 100);
+        document.getElementById('resultSummary').textContent = `${getStudentLabel()} • Ghép đúng ${matchState.matchedPairs.size}/${matchState.pairCount} cặp • ${pts} điểm`;
+        reviewList.innerHTML = MATCH_PAIRS.slice(0, matchState.pairCount).map(p => `<div class="p-3 rounded-2xl border bg-emerald-50 border-emerald-200 text-sm font-bold">${p.word} ↔ ${p.art} ${p.label}</div>`).join('');
+        if (pts > state.bestScore) { state.bestScore = pts; localStorage.setItem('ipe_best_score', String(pts)); }
+        return;
+      }
+
+      let score = 0, maxScore = 0, correct = 0;
+      reviewList.innerHTML = state.questions.map((q, i) => {
+        const pts = q.points || 10;
+        maxScore += pts;
+        const raw = state.answers[i];
+        const userStr = Array.isArray(raw) ? raw.join(' ') : String(raw || '').trim();
+        const accepted = (q.accepted || [q.answer]).map(a => String(a).trim().toLowerCase().replace(/[.,!?]+$/g, ''));
+        const ok = accepted.includes(userStr.toLowerCase().replace(/[.,!?]+$/g, ''));
+        if (ok) { score += pts; correct++; }
+        const label = q.type === 'passage2col' ? `Chỗ trống (${q.id})` : `Câu ${i + 1}`;
+        return `<div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-sm">
+          <div class="font-extrabold">${label}: ${ok ? '✅ Đúng' : '❌ Sai'} (${ok ? pts : 0}/${pts}đ)</div>
+          <div class="text-slate-700 mt-1">Bạn chọn: <b>${userStr || '(chưa trả lời)'}</b> • Đáp án: <b>${q.answer}</b></div>
+        </div>`;
+      }).join('');
+      document.getElementById('resultSummary').textContent = `${getStudentLabel()} • Đúng ${correct}/${state.questions.length} câu • Tổng điểm: ${score}/${maxScore}`;
+      const norm = Math.min(100, Math.round((score / Math.max(1, maxScore)) * 100));
+      if (norm > state.bestScore) { state.bestScore = norm; localStorage.setItem('ipe_best_score', String(norm)); }
+    }
+
+    function goHome() {
+      clearInterval(state.timerId);
+      stopBgm();
+      closeSubmitModal();
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
+    }
+
+    document.getElementById('bestScoreDisplay').textContent = `${state.bestScore} điểm`;
   </script>
+  <div class="pointer-events-none fixed bottom-0 left-0 right-0 z-10 overflow-hidden select-none">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-end text-2xl sm:text-3xl pb-2 opacity-85">
+      <span class="fish-anim">🐠🪸🐡</span>
+      <span class="bubble-anim text-xl">🫧🐬🫧</span>
+      <span class="fish-anim">🐢🐚🦀</span>
+    </div>
+    <svg class="w-full h-10 sm:h-12 block wave-anim" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="rgba(14, 165, 233, 0.28)" d="M0,32 C240,72 480,0 720,36 C960,72 1200,10 1440,40 L1440,80 L0,80 Z"/>
+      <path fill="rgba(20, 184, 166, 0.24)" d="M0,48 C300,15 600,75 900,42 C1150,18 1300,58 1440,46 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
 </body>
 </html>
