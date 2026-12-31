@@ -528,6 +528,43 @@
         mode = "stopped"; stopSynth(); audio.pause();
         status.textContent = "Đã dừng nhạc.";
       });
+
+      // Tự mồi phát nhạc ở cú chạm/click đầu tiên nếu trình duyệt chặn autoplay
+      const autoUnlockAudio = () => {
+        if (mode === "stopped") {
+          const v = sel.value;
+          if (v === "synth_spring") {
+            mode = "synth"; audio.pause(); startSynth();
+            status.textContent = "Đang phát: Nhạc Xuân Synth (Offline)";
+          } else if (audio.src) {
+            mode = "audio"; audio.volume = Number(vol.value);
+            audio.play().then(() => {
+              status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+            }).catch(() => {
+              mode = "synth"; startSynth();
+              status.textContent = "Không tìm thấy MP3 → Đã bật Nhạc Xuân Synth";
+            });
+          }
+        }
+        document.removeEventListener("pointerdown", autoUnlockAudio);
+        document.removeEventListener("keydown", autoUnlockAudio);
+      };
+      document.addEventListener("pointerdown", autoUnlockAudio, { once: true });
+      document.addEventListener("keydown", autoUnlockAudio, { once: true });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const v = sel.value;
+        if (v !== "synth_spring" && audio.src) {
+          audio.volume = Number(vol.value);
+          audio.play().then(() => {
+            mode = "audio";
+            status.textContent = "Đang phát: Playlist Nhạc Tết (Tết Đong Đầy – Đi Về Nhà)";
+          }).catch(() => {
+            status.textContent = "Chạm bất kỳ đâu trên trang (hoặc bấm ▶ Phát) để mở nhạc Tết";
+          });
+        }
+      });
+
     })();
 
     // 8 Đề × 30 Câu = 240 câu phân hóa rõ rệt
