@@ -286,13 +286,12 @@
       <span>🧧 IPV TẾT EDITION • Chúc mừng năm mới 2027 — <span id="tetTrackName">Nhạc Tết sẵn sàng</span></span>
       <div class="tet-controls">
         <button type="button" id="tetPlayBtn">▶ Nhạc Tết</button>
+        <button type="button" id="tetPickBtn">📁 Chọn MP3</button>
         <button type="button" id="tetThemeBtn">🧧 Giao diện Tết: Bật</button>
         <input type="range" id="tetVol" min="0" max="1" step="0.05" value="0.65" title="Âm lượng" />
       </div>
-      <audio id="tetAudio" preload="none" loop>
-        <source src="./audio/tet-playlist.mp3" type="audio/mpeg" />
-        <source src="./Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc]_2.mp3" type="audio/mpeg" />
-      </audio>
+      <input type="file" id="tetLocalFile" accept="audio/*" style="display:none;" />
+      <audio id="tetAudio" preload="none" loop></audio>
     </div>
 
     <section class="lobby" id="lobby">
@@ -736,9 +735,18 @@
     (() => {
       const audio = document.getElementById("tetAudio");
       const playBtn = document.getElementById("tetPlayBtn");
+      const pickBtn = document.getElementById("tetPickBtn");
       const themeBtn = document.getElementById("tetThemeBtn");
       const vol = document.getElementById("tetVol");
       const trackName = document.getElementById("tetTrackName");
+      const localInput = document.getElementById("tetLocalFile");
+
+      const candidates = [
+        "./audio/tet-playlist.mp3",
+        "./tet-playlist.mp3",
+        "./Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc]_2.mp3"
+      ];
+
       let tetOn = true;
       let timer = null;
 
@@ -765,23 +773,57 @@
         }
       }
 
+      async function tryLoadCandidate() {
+        for (const src of candidates) {
+          const encoded = encodeURI(src);
+          try {
+            const res = await fetch(encoded, { method: "HEAD" });
+            if (res.ok) {
+              audio.src = encoded;
+              return true;
+            }
+          } catch (_) {}
+        }
+        return false;
+      }
+
       audio.volume = Number(vol.value);
       vol.addEventListener("input", () => { audio.volume = Number(vol.value); });
 
+      pickBtn.addEventListener("click", () => localInput?.click());
+
       playBtn.addEventListener("click", async () => {
         try {
-          if (audio.paused) {
-            await audio.play();
-            playBtn.textContent = "❚❚ Tắt nhạc";
-            trackName.textContent = "Đang phát Playlist Nhạc Tết";
-          } else {
+          if (!audio.paused) {
             audio.pause();
             playBtn.textContent = "▶ Nhạc Tết";
             trackName.textContent = "Đã tạm dừng nhạc Tết";
+            return;
           }
+          if (!audio.src || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+            const ok = await tryLoadCandidate();
+            if (!ok) {
+              trackName.textContent = "Chưa có file trên host — chọn MP3 từ máy";
+              localInput?.click();
+              return;
+            }
+          }
+          await audio.play();
+          playBtn.textContent = "❚❚ Tắt nhạc";
+          trackName.textContent = "Đang phát Playlist Nhạc Tết";
         } catch (e) {
-          trackName.textContent = "Không tải được MP3 — kiểm tra ./audio/tet-playlist.mp3";
+          trackName.textContent = "Lỗi phát MP3 — bấm 📁 Chọn MP3";
+          localInput?.click();
         }
+      });
+
+      localInput?.addEventListener("change", async () => {
+        const file = localInput.files?.[0];
+        if (!file) return;
+        audio.src = URL.createObjectURL(file);
+        await audio.play();
+        playBtn.textContent = "❚❚ Tắt nhạc";
+        trackName.textContent = `Đang phát: ${file.name}`;
       });
 
       themeBtn.addEventListener("click", () => setTheme(!tetOn));
