@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPV TIẾNG VIỆT LỚP 5 Theo (GDPT 2026)</title>
+  <title>IPV TIẾNG VIỆT LỚP 5 Theo (GDPT 2026) — Tết Edition</title>
   <style>
     :root {
       --bg: #eef5fc;
@@ -28,8 +28,6 @@
       padding: 28px 14px 86px;
     }
     .wrap { max-width: 1180px; margin: 0 auto; }
-
-    /* Top bar */
     .topbar {
       position: relative;
       background: var(--card);
@@ -79,8 +77,6 @@
     .btn-cyan { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn-orange { background: #ea580c; border-color: #ea580c; color: #fff; }
     .btn-soft { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
-
-    /* Lobby */
     .lobby { margin-top: 16px; display: grid; gap: 14px; }
     .profile-card, .exam-card {
       background: var(--card); border: 1.5px solid var(--line);
@@ -102,7 +98,6 @@
       border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-
     .exams-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin-top: 14px;
     }
@@ -119,8 +114,6 @@
     .exam-tile h3 { margin: 2px 0 4px; font-size: 16px; }
     .exam-sub { font-size: 13px; color: var(--muted); line-height: 1.4; }
     .tile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* Arena */
     .arena { margin-top: 16px; display: none; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
     .arena.active { display: grid; }
     .hud {
@@ -138,7 +131,6 @@
     .hud-sub { font-size: 13px; opacity: 0.95; margin-bottom: 10px; }
     .hud-score { font-size: 13px; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; font-weight: 700; }
     .hud .btn { width: 100%; justify-content: center; margin-top: 8px; }
-
     .quiz-card {
       background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
       padding: 20px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
@@ -198,12 +190,83 @@
       .arena.active { grid-template-columns: 1fr; }
       .opts { grid-template-columns: 1fr; }
     }
+
+    /* TET EDITION overrides */
+    body.tet-mode {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(220, 38, 38, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.22), transparent 34%),
+        linear-gradient(180deg, #fff1f2 0%, #fef2f2 45%, #fffbeb 100%) !important;
+    }
+    body.tet-mode .topbar,
+    body.tet-mode .profile-card,
+    body.tet-mode .exam-card,
+    body.tet-mode .quiz-card {
+      border-color: #f59e0b !important;
+      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.12) !important;
+    }
+    body.tet-mode .update-badge {
+      background: linear-gradient(90deg, #b91c1c, #d97706) !important;
+      color: #fef3c7 !important;
+    }
+    body.tet-mode .logo {
+      background: linear-gradient(135deg, #b91c1c, #dc2626) !important;
+      border-color: #fde047 !important;
+    }
+    body.tet-mode .hud {
+      background: linear-gradient(160deg, #991b1b 0%, #b91c1c 55%, #b45309 100%) !important;
+      box-shadow: 0 14px 30px rgba(153, 27, 27, 0.28) !important;
+    }
+    body.tet-mode .btn-primary,
+    body.tet-mode .chip.active {
+      background: #b91c1c !important;
+      border-color: #d97706 !important;
+      color: #fef3c7 !important;
+    }
+    body.tet-mode .exam-tile {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+    }
+    .tet-bar {
+      margin-top: 12px;
+      background: linear-gradient(90deg, #991b1b, #b91c1c 55%, #b45309);
+      color: #fef3c7;
+      border: 1.5px solid #fbbf24;
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tet-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .tet-bar button {
+      border: 1px solid #fbbf24;
+      background: #fef3c7;
+      color: #7f1d1d;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tet-bar input[type="range"] { width: 84px; accent-color: #fbbf24; cursor: pointer; }
+    .tet-petal {
+      position: fixed; top: -24px; pointer-events: none; z-index: 9998;
+      font-size: 18px; animation: tetFall linear forwards;
+    }
+    @keyframes tetFall {
+      to { transform: translate3d(var(--dx, 40px), 105vh, 0) rotate(360deg); opacity: 0.15; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="update-badge">UPDATE 1</div>
+      <div class="update-badge">TẾT EDITION • UPDATE 1</div>
       <div class="brand">
         <div class="logo">IPV</div>
         <div>
@@ -219,6 +282,19 @@
       </nav>
     </header>
 
+    <div class="tet-bar" id="tetBar">
+      <span>🧧 IPV TẾT EDITION • Chúc mừng năm mới 2027 — <span id="tetTrackName">Nhạc Tết sẵn sàng</span></span>
+      <div class="tet-controls">
+        <button type="button" id="tetPlayBtn">▶ Nhạc Tết</button>
+        <button type="button" id="tetThemeBtn">🧧 Giao diện Tết: Bật</button>
+        <input type="range" id="tetVol" min="0" max="1" step="0.05" value="0.65" title="Âm lượng" />
+      </div>
+      <audio id="tetAudio" preload="none" loop>
+        <source src="./audio/tet-playlist.mp3" type="audio/mpeg" />
+        <source src="./Kituchat_Playlist_-_Nhạc_Tết_-_Tết_đong_đầy_tết_đi_lên_cùng_nhau_tết_này_con_sẽ_về_đi_về_nhà_320kbps [Rsvl1HCS6Gc]_2.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
     <section class="lobby" id="lobby">
       <div class="profile-card">
         <div class="profile-grid">
@@ -232,7 +308,6 @@
           </div>
         </div>
       </div>
-
       <div class="exam-card">
         <div class="section-head">
           <strong>Bộ 8 đề IPV Tiếng Việt Lớp 5 (2 Giữa HK2 + 2 Cuối HK2 • Mỗi đề 2 bản: 1 Hiện / 1 Ẩn)</strong>
@@ -259,7 +334,6 @@
         <button class="btn" id="reviewWrongBtn" type="button" style="display:none;">Ôn câu sai</button>
         <button class="btn" id="retryBtn" type="button">Làm lại đề</button>
       </aside>
-
       <main class="quiz-card">
         <div class="quiz-top">
           <div class="quiz-meta">
@@ -271,12 +345,10 @@
             <button class="btn btn-orange" id="submitBtn" type="button">Nộp bài</button>
           </div>
         </div>
-
         <div class="passage-box" id="passageBox">
           <div class="passage-title" id="passageTitle">NGỮ LIỆU ĐỌC HIỂU (NGOÀI SGK)</div>
           <div id="passageText"></div>
         </div>
-
         <div class="q-stage" id="qStage">
           <div class="q-text" id="qText"></div>
           <div class="opts" id="optsBox"></div>
@@ -286,7 +358,6 @@
           </div>
           <div class="explain" id="explainBox"></div>
         </div>
-
         <div class="quiz-foot">
           <button class="btn" id="prevBtn" type="button">← Câu trước</button>
           <button class="btn btn-primary" id="nextBtn" type="button">Câu tiếp →</button>
@@ -294,12 +365,10 @@
       </main>
     </section>
   </div>
-
   <div class="dock" id="dock">Sẵn sàng làm bài</div>
 
   <script>
     const STORAGE_KEY = "ipv_gdpt2026_8decks_state";
-
     const PASSAGES = {
       readMid1: {
         title: "NGỮ LIỆU NGOÀI SGK • MÙA GIÓ CHƯỚNG Ở XÓM BIỂN",
@@ -318,9 +387,7 @@
         text: "Ở góc trạm y tế xã, luống húng chanh, sả, tía tô xanh mướt quanh năm. Bác y sĩ kiên nhẫn hướng dẫn bà con cách trồng và chăm sóc cây xanh để bảo vệ sức khỏe cộng đồng."
       }
     };
-
     function readingQuestions(prefix, pKey) {
-      const p = PASSAGES[pKey];
       return [
         [`[${prefix}] Ý chính của đoạn văn trên là gì?`, ["Ca ngợi vẻ đẹp và trách nhiệm gìn giữ", "Kể chuyện đi du lịch xa", "Hướng dẫn nấu ăn", "Mô tả thời tiết bão lũ"], 0, "Đoạn văn nhấn mạnh vẻ đẹp và ý thức giữ gìn."],
         [`[${prefix}] Từ ngữ nào gợi hình ảnh sinh động nhất trong đoạn?`, ["Rộn ràng tiếng lưới kéo", "Hôm qua", "Một số", "Vì vậy"], 0, "Cụm từ gợi âm thanh và nhịp sống."],
@@ -339,7 +406,6 @@
         [`[${prefix}] Nghĩa của từ 'báu vật' trong ngữ cảnh là:`, ["Thứ vô cùng quý giá", "Đồ bỏ đi", "Dụng cụ đo đạc", "Tiền lẻ"], 0, "'Báu vật' chỉ điều rất đáng trân quý."]
       ];
     }
-
     function writingQuestions(prefix, topic, rubric) {
       const base = [
         [`[${prefix}] Yêu cầu trọng tâm của bài làm văn (${topic}) là gì?`, ["Đúng thể loại, đủ 3 phần, có cảm xúc", "Viết thật ngắn 1 câu", "Chỉ liệt kê gạch đầu dòng", "Không cần mở bài"], 0, "Bài văn SGK lớp 5 cần mở - thân - kết rõ ràng."],
@@ -360,21 +426,16 @@
       ];
       return base.map((item, idx) => idx >= 10 ? { ...item, isEssay: true, rubric } : item);
     }
-
     const EXAMS = [
       { id: "mid-r-show", pair: "mid-r", period: "mid", mode: "reading", visibility: "show", badge: "ĐỀ 1 • GIỮA HK2 • ĐỌC HIỂU (NGOÀI SGK)", title: "Đề 1 (Hiện) – Đọc hiểu Giữa HK2", passageKey: "readMid1", questions: readingQuestions("Đ1-Hiện", "readMid1") },
       { id: "mid-r-hide", pair: "mid-r", period: "mid", mode: "reading", visibility: "hide", badge: "ĐỀ 1 • GIỮA HK2 • ĐỌC HIỂU (ẨN)", title: "Đề 1 (Ẩn) – Đọc hiểu Giữa HK2", passageKey: "readMid1", questions: readingQuestions("Đ1-Ẩn", "readMid1") },
-
       { id: "mid-w-show", pair: "mid-w", period: "mid", mode: "writing", visibility: "show", badge: "ĐỀ 2 • GIỮA HK2 • LÀM VĂN (THEO SGK)", title: "Đề 2 (Hiện) – Làm văn Giữa HK2", passageKey: null, topic: "Tả người thân hoặc thầy cô", rubric: "Đủ 3 phần (Mở - Thân - Kết), tả ngoại hình gắn với hoạt động và tình cảm.", questions: writingQuestions("Đ2-Hiện", "Tả người thân / thầy cô", "Đủ 3 phần, có chi tiết ngoại hình - hoạt động - cảm xúc.") },
       { id: "mid-w-hide", pair: "mid-w", period: "mid", mode: "writing", visibility: "hide", badge: "ĐỀ 2 • GIỮA HK2 • LÀM VĂN (ẨN)", title: "Đề 2 (Ẩn) – Làm văn Giữa HK2", passageKey: null, topic: "Tả người thân hoặc thầy cô", rubric: "Bản dự phòng: nhấn mạnh hình ảnh so sánh và kết bài mở rộng.", questions: writingQuestions("Đ2-Ẩn", "Tả người thân / thầy cô", "Bản dự phòng: nhấn mạnh hình ảnh so sánh và kết bài mở rộng.") },
-
       { id: "end-r-show", pair: "end-r", period: "end", mode: "reading", visibility: "show", badge: "ĐỀ 3 • CUỐI HK2 • ĐỌC HIỂU (NGOÀI SGK)", title: "Đề 3 (Hiện) – Đọc hiểu Cuối HK2", passageKey: "readEnd1", questions: readingQuestions("Đ3-Hiện", "readEnd1") },
       { id: "end-r-hide", pair: "end-r", period: "end", mode: "reading", visibility: "hide", badge: "ĐỀ 3 • CUỐI HK2 • ĐỌC HIỂU (ẨN)", title: "Đề 3 (Ẩn) – Đọc hiểu Cuối HK2", passageKey: "readEnd2", questions: readingQuestions("Đ3-Ẩn", "readEnd2") },
-
       { id: "end-w-show", pair: "end-w", period: "end", mode: "writing", visibility: "show", badge: "ĐỀ 4 • CUỐI HK2 • LÀM VĂN (THEO SGK)", title: "Đề 4 (Hiện) – Làm văn Cuối HK2", passageKey: null, topic: "Tả phong cảnh quê hương hoặc viết bài nêu ý kiến", rubric: "Trình bày mạch lạc, dùng từ nối chuyển ý, đảm bảo chính tả GDPT 2026.", questions: writingQuestions("Đ4-Hiện", "Tả cảnh / Nêu ý kiến", "Trình bày mạch lạc, dùng từ nối chuyển ý, đảm bảo chính tả.") },
       { id: "end-w-hide", pair: "end-w", period: "end", mode: "writing", visibility: "hide", badge: "ĐỀ 4 • CUỐI HK2 • LÀM VĂN (ẨN)", title: "Đề 4 (Ẩn) – Làm văn Cuối HK2", passageKey: null, topic: "Tả phong cảnh quê hương hoặc viết bài nêu ý kiến", rubric: "Bản dự phòng: tăng yêu cầu dẫn chứng thực tế và liên hệ bản thân.", questions: writingQuestions("Đ4-Ẩn", "Tả cảnh / Nêu ý kiến", "Bản dự phòng: tăng yêu cầu dẫn chứng thực tế và liên hệ bản thân.") }
     ];
-
     const state = {
       name: "", school: "",
       examId: "mid-r-show",
@@ -389,24 +450,19 @@
       secondsLeft: 2100,
       inArena: false
     };
-
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (saved) Object.assign(state, saved);
     } catch (_) {}
-
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
-
     function currentExam() {
       return EXAMS.find(e => e.id === state.examId) || EXAMS[0];
     }
-
     function renderLobby() {
       document.getElementById("studentName").value = state.name || "";
       document.getElementById("studentSchool").value = state.school || "";
-
       const filtered = EXAMS.filter(ex => {
         if (!state.showHiddenInLobby && ex.visibility === "hide") return false;
         if (state.filter === "mid") return ex.period === "mid";
@@ -415,11 +471,9 @@
         if (state.filter === "writing") return ex.mode === "writing";
         return true;
       });
-
       document.getElementById("pairSummary").textContent = state.showHiddenInLobby
         ? "Đang hiển thị: 8/8 bản (Hiện + Ẩn)"
         : "Đang hiển thị: 4 bản Hiện (bấm 'Hiện cả bản Ẩn' để mở 4 bản Ẩn)";
-
       const grid = document.getElementById("examsGrid");
       grid.innerHTML = filtered.map(ex => {
         const ans = state.answers[ex.id] || {};
@@ -444,7 +498,6 @@
           </div>
         `;
       }).join("");
-
       grid.querySelectorAll("[data-open]").forEach(btn => {
         btn.addEventListener("click", () => openExam(btn.dataset.open));
       });
@@ -460,7 +513,6 @@
         });
       });
     }
-
     function openExam(examId) {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       state.examId = examId;
@@ -470,7 +522,6 @@
       saveState();
       syncView();
     }
-
     function getQuestionIndices() {
       const ex = currentExam();
       const all = ex.questions.map((_, i) => i);
@@ -479,7 +530,6 @@
       const wrong = all.filter((q, i) => !q.isEssay && ans[i] !== q[2]);
       return wrong.length ? wrong : all;
     }
-
     function renderArena(animate = false) {
       const ex = currentExam();
       const indices = getQuestionIndices();
@@ -487,13 +537,11 @@
       const realIdx = indices[state.qIndex];
       const item = ex.questions[realIdx];
       const isEssay = !!item.isEssay;
-
       const ansMap = state.answers[ex.id] || {};
       const essayMap = state.essays[ex.id] || {};
       const isSub = !!state.submitted[ex.id];
       const doneCount = Object.keys(ansMap).length;
       const best = state.bestScores[ex.id];
-
       document.getElementById("hudDone").textContent = `Đã làm: ${doneCount}/15`;
       document.getElementById("hudStudent").textContent = state.name ? `${state.name} • Học sinh IPV` : "Học sinh IPV";
       document.getElementById("hudBest").textContent = best !== undefined ? `Kỷ lục: ${best}/15` : "Kỷ lục: --/15";
@@ -501,7 +549,6 @@
       document.getElementById("qCounter").textContent = `Câu ${realIdx + 1}/15 • 10 điểm`;
       document.getElementById("reviewWrongBtn").style.display = isSub ? "block" : "none";
       document.getElementById("reviewWrongBtn").textContent = state.reviewWrongOnly ? "Xem đủ 15 câu" : "Ôn câu sai";
-
       const pBox = document.getElementById("passageBox");
       if (ex.passageKey && PASSAGES[ex.passageKey]) {
         pBox.style.display = "block";
@@ -510,16 +557,12 @@
       } else {
         pBox.style.display = "none";
       }
-
       const stage = document.getElementById("qStage");
       const apply = () => {
-        const qText = isEssay ? item[0] : item[0];
-        document.getElementById("qText").textContent = qText;
-
+        document.getElementById("qText").textContent = item[0];
         const optsBox = document.getElementById("optsBox");
         const essayBox = document.getElementById("essayBox");
         const exp = document.getElementById("explainBox");
-
         if (isEssay) {
           optsBox.style.display = "none";
           essayBox.style.display = "block";
@@ -542,7 +585,6 @@
           const correctIdx = item[2];
           const explain = item[3];
           const keys = ["A", "B", "C", "D"];
-
           optsBox.innerHTML = opts.map((opt, idx) => {
             let cls = "opt";
             if (isSub) {
@@ -553,7 +595,6 @@
             }
             return `<button class="${cls}" type="button" data-idx="${idx}"><span class="opt-key">${keys[idx]}</span><span>${opt}</span></button>`;
           }).join("");
-
           optsBox.querySelectorAll(".opt").forEach(btn => {
             btn.addEventListener("click", () => {
               if (isSub) return;
@@ -563,7 +604,6 @@
               renderArena(false);
             });
           });
-
           if (isSub) {
             exp.style.display = "block";
             exp.innerHTML = `<strong>Giải thích:</strong> ${explain}`;
@@ -572,17 +612,14 @@
           }
         }
       };
-
       if (animate) {
         stage.classList.add("swap");
         setTimeout(() => { apply(); stage.classList.remove("swap"); }, 120);
       } else {
         apply();
       }
-
       document.getElementById("prevBtn").disabled = state.qIndex === 0;
       document.getElementById("nextBtn").disabled = state.qIndex >= indices.length - 1;
-
       if (isSub) {
         let score = 0;
         ex.questions.forEach((q, i) => {
@@ -597,7 +634,6 @@
         document.getElementById("dock").textContent = `${ex.title} • Đã làm ${doneCount}/15`;
       }
     }
-
     function syncView() {
       const lobby = document.getElementById("lobby");
       const arena = document.getElementById("arena");
@@ -614,7 +650,6 @@
         renderLobby();
       }
     }
-
     document.getElementById("studentName").addEventListener("input", e => { state.name = e.target.value; saveState(); });
     document.getElementById("studentSchool").addEventListener("input", e => { state.school = e.target.value; saveState(); });
     document.getElementById("toggleHiddenBtn").addEventListener("click", () => {
@@ -686,7 +721,6 @@
       u.lang = "vi-VN";
       window.speechSynthesis.speak(u);
     });
-
     setInterval(() => {
       if (!state.inArena || state.submitted[state.examId]) return;
       if (state.secondsLeft > 0) state.secondsLeft--;
@@ -694,9 +728,65 @@
       const s = String(state.secondsLeft % 60).padStart(2, "0");
       document.getElementById("timerText").textContent = `${m}:${s}`;
     }, 1000);
-
     document.getElementById("toggleHiddenBtn").textContent = state.showHiddenInLobby ? "Chỉ hiện bản Hiện" : "Hiện cả bản Ẩn";
     syncView();
+  </script>
+
+  <script>
+    (() => {
+      const audio = document.getElementById("tetAudio");
+      const playBtn = document.getElementById("tetPlayBtn");
+      const themeBtn = document.getElementById("tetThemeBtn");
+      const vol = document.getElementById("tetVol");
+      const trackName = document.getElementById("tetTrackName");
+      let tetOn = true;
+      let timer = null;
+
+      function spawnPetal() {
+        if (!tetOn || document.hidden) return;
+        const p = document.createElement("div");
+        p.className = "tet-petal";
+        p.textContent = Math.random() > 0.45 ? "🌸" : "🌼";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.setProperty("--dx", (Math.random() * 140 - 70) + "px");
+        p.style.animationDuration = (6 + Math.random() * 5) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 11500);
+      }
+
+      function setTheme(on) {
+        tetOn = on;
+        document.body.classList.toggle("tet-mode", on);
+        themeBtn.textContent = on ? "🧧 Giao diện Tết: Bật" : "🧧 Giao diện Tết: Tắt";
+        clearInterval(timer);
+        if (on) {
+          for (let i = 0; i < 5; i++) setTimeout(spawnPetal, i * 250);
+          timer = setInterval(spawnPetal, 950);
+        }
+      }
+
+      audio.volume = Number(vol.value);
+      vol.addEventListener("input", () => { audio.volume = Number(vol.value); });
+
+      playBtn.addEventListener("click", async () => {
+        try {
+          if (audio.paused) {
+            await audio.play();
+            playBtn.textContent = "❚❚ Tắt nhạc";
+            trackName.textContent = "Đang phát Playlist Nhạc Tết";
+          } else {
+            audio.pause();
+            playBtn.textContent = "▶ Nhạc Tết";
+            trackName.textContent = "Đã tạm dừng nhạc Tết";
+          }
+        } catch (e) {
+          trackName.textContent = "Không tải được MP3 — kiểm tra ./audio/tet-playlist.mp3";
+        }
+      });
+
+      themeBtn.addEventListener("click", () => setTheme(!tetOn));
+      setTheme(true);
+    })();
   </script>
 </body>
 </html>
